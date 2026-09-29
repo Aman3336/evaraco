@@ -14,6 +14,7 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminHotelIdRouteImport } from './routes/admin.hotel.$id'
+import { Route as ApiPublicStayMatchRouteImport } from './routes/api/public/stay-match'
 import { Route as HotelIdIndexRouteImport } from './routes/hotel.$id.index'
 import { Route as HotelIdHighlightSlugRouteImport } from './routes/hotel.$id.$highlightSlug'
 
@@ -42,6 +43,11 @@ const AdminHotelIdRoute = AdminHotelIdRouteImport.update({
   path: '/admin/hotel/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicStayMatchRoute = ApiPublicStayMatchRouteImport.update({
+  id: '/api/public/stay-match',
+  path: '/api/public/stay-match',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HotelIdIndexRoute = HotelIdIndexRouteImport.update({
   id: '/hotel/$id/',
   path: '/hotel/$id/',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/hotel/$id': typeof AdminHotelIdRoute
+  '/api/public/stay-match': typeof ApiPublicStayMatchRoute
   '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
   '/hotel/$id/': typeof HotelIdIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin': typeof AdminIndexRoute
   '/admin/hotel/$id': typeof AdminHotelIdRoute
+  '/api/public/stay-match': typeof ApiPublicStayMatchRoute
   '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
   '/hotel/$id': typeof HotelIdIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/hotel/$id': typeof AdminHotelIdRoute
+  '/api/public/stay-match': typeof ApiPublicStayMatchRoute
   '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
   '/hotel/$id/': typeof HotelIdIndexRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/'
     | '/admin/hotel/$id'
+    | '/api/public/stay-match'
     | '/hotel/$id/$highlightSlug'
     | '/hotel/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin'
     | '/admin/hotel/$id'
+    | '/api/public/stay-match'
     | '/hotel/$id/$highlightSlug'
     | '/hotel/$id'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/'
     | '/admin/hotel/$id'
+    | '/api/public/stay-match'
     | '/hotel/$id/$highlightSlug'
     | '/hotel/$id/'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminHotelIdRoute: typeof AdminHotelIdRoute
+  ApiPublicStayMatchRoute: typeof ApiPublicStayMatchRoute
   HotelIdHighlightSlugRoute: typeof HotelIdHighlightSlugRoute
   HotelIdIndexRoute: typeof HotelIdIndexRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminHotelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/stay-match': {
+      id: '/api/public/stay-match'
+      path: '/api/public/stay-match'
+      fullPath: '/api/public/stay-match'
+      preLoaderRoute: typeof ApiPublicStayMatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hotel/$id/': {
       id: '/hotel/$id/'
       path: '/hotel/$id'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminHotelIdRoute: AdminHotelIdRoute,
+  ApiPublicStayMatchRoute: ApiPublicStayMatchRoute,
   HotelIdHighlightSlugRoute: HotelIdHighlightSlugRoute,
   HotelIdIndexRoute: HotelIdIndexRoute,
 }
