@@ -87,7 +87,7 @@ const HighlightPage = () => {
 
 
   return (
-    <div className="hotel-grand-highlight min-h-screen bg-background text-foreground font-body">
+    <div className="min-h-screen bg-background text-foreground font-body">
       {/* Nav */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
@@ -103,7 +103,7 @@ const HighlightPage = () => {
       </nav>
 
       {/* Hero */}
-      <section className="hotel-highlight-hero relative h-[45vh] sm:h-[50vh] md:h-[65vh] overflow-hidden">
+      <section className="relative h-[45vh] sm:h-[50vh] md:h-[65vh] overflow-hidden">
         <img src={highlight.image} alt={highlight.title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 via-foreground/15 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-14">
@@ -113,7 +113,7 @@ const HighlightPage = () => {
             ))}
           </div>
           <span className="text-[9px] tracking-[0.3em] uppercase text-primary-foreground/40 font-body" style={{ fontWeight: 300 }}>{hotel.name}</span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display text-primary-foreground mt-1" style={{ fontWeight: 500 }}>
+          <h1 className="text-xl sm:text-2xl md:text-4xl font-display text-primary-foreground mt-1 tracking-wide" style={{ fontWeight: 300 }}>
             {highlight.title}
           </h1>
         </div>
@@ -122,7 +122,7 @@ const HighlightPage = () => {
       {/* Quick Info Bar */}
       {details && (
         <section className="bg-secondary border-b border-border">
-           <div className="hotel-highlight-info max-w-4xl mx-auto px-4 sm:px-6 md:px-10 py-4 flex flex-wrap gap-4 md:gap-6 justify-center text-center">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-10 py-4 flex flex-wrap gap-4 md:gap-6 justify-center text-center">
             {details.hours && (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Clock className="w-3.5 h-3.5 text-primary/50" />
@@ -140,7 +140,7 @@ const HighlightPage = () => {
       )}
 
       {/* Content Sections */}
-       <section className="hotel-highlight-content section-padding max-w-4xl mx-auto">
+      <section className="section-padding max-w-4xl mx-auto">
         {details?.sections?.map((section, i) => (
           <motion.div
             key={i}

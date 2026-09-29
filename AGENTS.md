@@ -13,4 +13,3 @@
 - Pages live in `src/pages` and are mounted by thin route files in `src/routes` — keeps the imported codebase close to its original structure.
 - Page/component code imports routing helpers from `@/lib/router-compat` (a React Router-shaped wrapper over TanStack Router) so imported code stays unchanged.
 - The AI stay matcher runs as a server route at `src/routes/api/public/stay-match.ts` (replaces the original edge function).
-- The Grand Editorial hotel presentation is scoped to `.hotel-grand` and `.hotel-grand-highlight` with semantic hotel tokens, preserving the selectable royal theme and the rest of the site.
