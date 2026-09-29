@@ -24,7 +24,10 @@ export function useNavigate() {
 }
 
 export function useParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>() {
-  return useTanstackParams({ strict: false }) as T;
+  const params = (useTanstackParams as unknown as (opts: { strict: boolean }) => unknown)({
+    strict: false,
+  });
+  return params as T;
 }
 
 export function useLocation() {

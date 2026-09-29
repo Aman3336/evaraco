@@ -57,7 +57,9 @@ const AdminLogin = () => {
           {digits.map((d, i) => (
             <input
               key={i}
-              ref={(el) => (inputs.current[i] = el)}
+              ref={(el) => {
+                inputs.current[i] = el;
+              }}
               type="password"
               inputMode="numeric"
               autoComplete="one-time-code"
