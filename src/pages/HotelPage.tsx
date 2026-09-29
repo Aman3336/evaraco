@@ -864,6 +864,7 @@ const HotelPage = () => {
 
             ))}
           </div>
+          </div>
         </section>
       </FadeSection>
 
