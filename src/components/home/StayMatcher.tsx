@@ -19,7 +19,7 @@ export default function StayMatcher() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<Recommendation | null>(null);
   const today = new Date().toLocaleDateString("en-CA");
-  const functionUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/stay-match`;
+  const functionUrl = "/api/public/stay-match";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,7 +28,7 @@ export default function StayMatcher() {
     try {
       const response = await fetch(functionUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ destination, checkIn, checkOut, budget: Number(budget), preferences }),
       });
       if (!response.ok) {
