@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate } from "@/lib/router-compat";
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useInView, useReducedMotion } from "framer-motion";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -61,14 +61,15 @@ const toSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 // Fade-in section wrapper
 const FadeSection = ({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => {
   const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
   const isInView = useInView(ref, { once: true, margin: "-60px" });
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 50 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: reduceMotion ? 0 : 0.48, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -78,7 +79,7 @@ const FadeSection = ({ children, className = "", delay = 0 }: { children: React.
 const ParallaxImage = ({ src, alt, className }: { src: string; alt: string; className?: string }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
 
   return (
     <div ref={ref} className={`overflow-hidden ${className || ""}`}>
@@ -107,16 +108,16 @@ const HighlightCard = ({
       <div className="section-padding">
         <div className={`max-w-6xl mx-auto flex flex-col ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-6 md:gap-14 items-center`}>
           <div className="flex-1 w-full relative group">
-            <ParallaxImage src={mainImage} alt={highlight.title} className="rounded-xl md:rounded-2xl aspect-[4/3]" />
+            <ParallaxImage src={mainImage} alt={highlight.title} className="hotel-grand-media aspect-[4/3]" />
             <div className="absolute top-4 left-4 w-10 h-10 rounded-full flex items-center justify-center text-xs font-display" style={{ background: "hsl(var(--background) / 0.9)", border: "1px solid hsl(var(--gold) / 0.2)" }}>
               <span style={{ color: "hsl(var(--gold))" }}>0{index + 1}</span>
             </div>
           </div>
           <div className="flex-1">
             <span className="text-[9px] tracking-[0.3em] uppercase text-primary/50 font-body" style={{ fontWeight: 300 }}>Experience</span>
-            <h3 className="text-lg sm:text-xl md:text-3xl font-display mt-1 text-foreground tracking-wide" style={{ fontWeight: 500 }}>{highlight.title}</h3>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-display mt-2 text-foreground" style={{ fontWeight: 500 }}>{highlight.title}</h3>
             <div className="w-10 h-px mt-2 mb-3" style={{ background: "hsl(var(--gold) / 0.4)" }} />
-            <p className="text-muted-foreground font-body leading-relaxed text-sm" style={{ fontWeight: 300 }}>{highlight.description}</p>
+            <p className="text-muted-foreground font-body leading-relaxed text-base" style={{ fontWeight: 300 }}>{highlight.description}</p>
             <button
               onClick={onNavigate}
               className="mt-5 group inline-flex items-center gap-2 text-[9px] tracking-[0.25em] uppercase text-primary font-body hover:gap-3 transition-all"
@@ -140,8 +141,15 @@ const HighlightCard = ({
 
 const HotelPage = () => {
   const { id } = useParams();
-  const navigateTo = useNavigate();
-  const navigateWithTransition = (path: string) => navigateTo(path);
+  const navigateRaw = useNavigate();
+  const navigateTo = (path: string) => {
+    if (typeof document !== "undefined" && document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.startViewTransition(() => navigateRaw(path));
+    } else {
+      navigateRaw(path);
+    }
+  };
+  const navigateWithTransition = navigateTo;
   const hotel = hotels.find((h) => h.id === id);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -244,17 +252,11 @@ const HotelPage = () => {
 
   return (
     <motion.div
-      className="min-h-screen bg-background text-foreground font-body relative"
+      className="hotel-grand min-h-screen bg-background text-foreground font-body relative"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
     >
-      {/* Luxury SVG pattern background */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.02]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8860B' stroke-width='0.5'/%3E%3C/svg%3E")`,
-        backgroundSize: '60px 60px',
-      }} />
-
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
@@ -281,7 +283,7 @@ const HotelPage = () => {
           </div>
 
 
-          <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-foreground">
+          <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-foreground" aria-label={menuOpen ? "Close menu" : "Open menu"}>
             {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
@@ -318,140 +320,50 @@ const HotelPage = () => {
         </AnimatePresence>
       </nav>
 
-      {/* ===== EDITORIAL HERO — responsive split layout ===== */}
-      <section ref={heroRef} className="relative w-full overflow-hidden bg-background pt-16 md:pt-20 hero-frame">
-        {/* Subtle gold pattern wash */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8860B' stroke-width='0.5'/%3E%3C/svg%3E")`,
-          backgroundSize: '60px 60px',
-        }} />
-
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Image — portrait shown in full, never cropped */}
-            <motion.div
-              className="lg:col-span-7 order-1 relative"
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <div className="relative w-full mx-auto" style={{ maxWidth: "min(100%, 640px)" }}>
-                {/* Gold frame accents */}
-                <div className="absolute -inset-2 sm:-inset-3 border border-[hsl(var(--gold)/0.35)] pointer-events-none" />
-                <div className="absolute -top-3 -left-3 w-8 h-8 sm:w-10 sm:h-10 border-l-2 border-t-2 border-[hsl(var(--gold))] pointer-events-none" />
-                <div className="absolute -bottom-3 -right-3 w-8 h-8 sm:w-10 sm:h-10 border-r-2 border-b-2 border-[hsl(var(--gold))] pointer-events-none" />
-
-                <motion.div className="relative overflow-hidden bg-[hsl(var(--muted))]" style={{ y: heroY }}>
-                  <img
-                    src={heroImageOverride || hotel.heroImage}
-                    alt={`${hotel.name} — facade`}
-                    className="block w-full h-auto object-cover object-center"
-                    style={{ aspectRatio: "4 / 5" }}
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
-                </motion.div>
-
-                {/* Floating rating plate */}
-                <motion.div
-                  className="absolute -bottom-5 left-1/2 -translate-x-1/2 lg:left-auto lg:right-4 lg:translate-x-0 flex items-center gap-2 px-4 py-2 bg-background border border-[hsl(var(--gold)/0.4)] shadow-lg"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8, duration: 0.6 }}
-                >
-                  {Array.from({ length: hotel.rating }).map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-current" style={{ color: "hsl(var(--gold))" }} />
-                  ))}
-                  <span className="text-[9px] tracking-[0.3em] uppercase font-body text-muted-foreground ml-1" style={{ fontWeight: 400 }}>Est. 2024</span>
-                </motion.div>
-              </div>
-            </motion.div>
-
-            {/* Content */}
-            <motion.div
-              className="lg:col-span-5 order-2 text-center lg:text-left"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
-                <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.75)" }} />
-                <span className="text-[10px] tracking-[0.45em] uppercase font-body" style={{ color: "hsl(var(--gold))", fontWeight: 400 }}>
-                  {hotel.tagline}
-                </span>
-                <span className="h-px w-10 lg:hidden" style={{ background: "hsl(var(--gold) / 0.75)" }} />
-              </div>
-
-              <h1
-                className="font-display text-foreground leading-[1.02] tracking-wide"
-                style={{
-                  fontWeight: 300,
-                  fontSize: "clamp(1.85rem, 5.4vw, 4rem)",
-                }}
-              >
-                {hotel.name}
-              </h1>
-
-              <div className="mt-4 sm:mt-5 flex items-start justify-center lg:justify-start gap-2 text-muted-foreground max-w-md mx-auto lg:mx-0">
-                <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style={{ color: "hsl(var(--gold))" }} />
-                <span
-                  className="font-body tracking-wide leading-relaxed"
-                  style={{ fontWeight: 300, fontSize: "clamp(10.5px, 1.4vw, 13px)" }}
-                >
-                  {hotel.address}
-                </span>
-              </div>
-
-              <p
-                className="mt-5 sm:mt-6 text-muted-foreground/90 leading-relaxed font-body max-w-md mx-auto lg:mx-0"
-                style={{ fontWeight: 300, fontSize: "clamp(13px, 1.55vw, 15px)" }}
-              >
-                A boutique five-star retreat in the heart of Darbhanga, pairing modern elegance with warm Bihari hospitality.
-              </p>
-
-              <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
-                <a
-                  href="#booking"
-                  className="luxe-shimmer inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90 font-body"
-                  style={{
-                    background: "hsl(var(--gold))",
-                    color: "hsl(var(--background))",
-                    fontWeight: 400,
-                    padding: "clamp(10px, 1.2vw, 14px) clamp(20px, 2.4vw, 28px)",
-                    fontSize: "clamp(9px, 1.05vw, 10.5px)",
-                    letterSpacing: "0.28em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Reserve a Stay <ArrowRight className="w-3 h-3" />
-                </a>
-                <a
-                  href="#about"
-                  className="btn-ghost-line"
-                  style={{
-                    padding: "clamp(10px, 1.2vw, 14px) clamp(20px, 2.4vw, 28px)",
-                    fontSize: "clamp(9px, 1.05vw, 10.5px)",
-                  }}
-                >
-                  Discover
-                </a>
-              </div>
-
-            </motion.div>
-          </div>
+      {/* Grand editorial opening: authentic facade followed by the hotel story. */}
+      <section ref={heroRef} className="hotel-grand-hero relative overflow-hidden pt-16 md:pt-20">
+        <div className="hotel-grand-hero-inner max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <motion.div
+            className="hotel-grand-hero-media"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              src={heroImageOverride || hotel.heroImage}
+              alt={`${hotel.name} — facade`}
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+              decoding="async"
+            />
+          </motion.div>
+          <motion.div
+            className="hotel-grand-hero-copy"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hotel-grand-kicker"><span />{hotel.city} · Bihar</div>
+            <h1>{hotel.name}</h1>
+            <p className="hotel-grand-tagline">{hotel.tagline}</p>
+            <p className="hotel-grand-intro">A boutique five-star retreat in the heart of Darbhanga, pairing modern elegance with warm Bihari hospitality.</p>
+            <div className="hotel-grand-actions">
+              <a href="#booking" className="hotel-grand-primary">Reserve a Stay <ArrowRight className="w-4 h-4" /></a>
+              <a href="#about" className="hotel-grand-secondary">Discover <ArrowUpRight className="w-4 h-4" /></a>
+            </div>
+            <div className="hotel-grand-address"><MapPin className="w-4 h-4 shrink-0" />{hotel.address}</div>
+          </motion.div>
         </div>
       </section>
-
 
       {/* Botanical divider between hero and About */}
       <BotanicalDivider spacing="md" width={200} />
 
       {/* About — single column editorial copy (facade picture removed per request) */}
       <FadeSection>
-        <section id="about" className="section-padding pt-0">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
+        <section id="about" className="section-padding pt-0 hotel-grand-about">
+          <div className="max-w-4xl mx-auto text-left">
+            <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.7)" }} />
               <span className="text-[10px] tracking-[0.45em] uppercase font-body" style={{ color: "hsl(var(--gold))", fontWeight: 400 }}>
                 Welcome to
@@ -469,13 +381,13 @@ const HotelPage = () => {
               </span>
             </h2>
 
-            <div className="w-16 h-px my-6 mx-auto" style={{ background: "hsl(var(--gold) / 0.5)" }} />
+            <div className="w-16 h-px my-6" style={{ background: "hsl(var(--gold) / 0.5)" }} />
 
-            <p className="text-muted-foreground font-body leading-[1.85] text-[15px] max-w-2xl mx-auto" style={{ fontWeight: 300 }}>
+            <p className="text-muted-foreground font-body leading-[1.85] text-base max-w-2xl" style={{ fontWeight: 300 }}>
               {hotel.description}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-9 max-w-2xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-9 max-w-2xl">
               {[
                 { icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" },
                 { icon: Car, label: "Valet Parking", value: "Available" },
@@ -493,7 +405,7 @@ const HotelPage = () => {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-9">
+            <div className="flex flex-wrap items-center gap-4 mt-9">
               <a
                 href="#booking"
                 className="px-7 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90"
@@ -707,7 +619,7 @@ const HotelPage = () => {
             {hotel.amenities.map((amenity, i) => (
               <motion.div
                 key={i}
-                className="flex flex-col items-center gap-1.5 p-3 md:p-4 glass-card rounded-lg hover-gold-border luxe-fog text-center transition-all duration-300"
+                className="flex flex-col items-center gap-2 p-4 md:p-5 glass-card hover-gold-border text-center transition-all duration-300"
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
