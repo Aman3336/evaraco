@@ -125,13 +125,13 @@ const HighlightPage = () => {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-10 py-4 flex flex-wrap gap-4 md:gap-6 justify-center text-center">
             {details.hours && (
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Clock className="w-3.5 h-3.5 text-primary/50" />
+                <Clock className="w-3.5 h-3.5 text-primary/70" />
                 <span className="text-[9px] sm:text-[10px] font-body" style={{ fontWeight: 300 }}>{details.hours}</span>
               </div>
             )}
             {details.capacity && (
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Users className="w-3.5 h-3.5 text-primary/50" />
+                <Users className="w-3.5 h-3.5 text-primary/70" />
                 <span className="text-[9px] sm:text-[10px] font-body" style={{ fontWeight: 300 }}>{details.capacity}</span>
               </div>
             )}
@@ -150,7 +150,7 @@ const HighlightPage = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.1 }}
           >
-            <span className="text-[9px] tracking-[0.3em] uppercase text-primary/40 font-body" style={{ fontWeight: 300 }}>0{i + 1}</span>
+            <span className="text-[9px] tracking-[0.3em] uppercase text-primary/60 font-body" style={{ fontWeight: 300 }}>0{i + 1}</span>
             <h2 className="text-lg sm:text-xl md:text-2xl font-display text-foreground tracking-wide mt-1" style={{ fontWeight: 300 }}>{section.title}</h2>
             <div className="gold-divider-left mt-2 mb-4" />
             <p className="text-sm text-muted-foreground font-body leading-relaxed" style={{ fontWeight: 300 }}>{section.content}</p>
@@ -207,10 +207,10 @@ const HighlightPage = () => {
 
       {/* CTA */}
       <section className="section-padding text-center" style={{ background: "hsl(var(--foreground))" }}>
-        <span className="text-[9px] tracking-[0.3em] uppercase text-primary/60 font-body" style={{ fontWeight: 300 }}>Interested?</span>
+        <span className="text-[9px] tracking-[0.3em] uppercase text-primary/75 font-body" style={{ fontWeight: 300 }}>Interested?</span>
         <h2 className="text-lg sm:text-xl md:text-2xl font-display mt-2 text-background tracking-wide" style={{ fontWeight: 300 }}>Make a Reservation</h2>
         <div className="gold-divider mt-3 mb-5" />
-        <p className="text-background/30 font-body max-w-sm mx-auto text-sm" style={{ fontWeight: 300 }}>
+        <p className="text-background/50 font-body max-w-sm mx-auto text-sm" style={{ fontWeight: 300 }}>
           Contact us to book or learn more about {highlight.title}.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
@@ -227,7 +227,7 @@ const HighlightPage = () => {
       <footer style={{ background: "hsl(var(--foreground))" }} className="border-t border-background/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 py-8 text-center">
           <span className="text-base tracking-[0.25em] uppercase font-display text-background" style={{ fontWeight: 300 }}>EVARA Co.</span>
-          <p className="text-[9px] text-background/20 font-body mt-3" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
+          <p className="text-[9px] text-background/40 font-body mt-3" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
         </div>
       </footer>
     </div>

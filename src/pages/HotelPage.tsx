@@ -113,7 +113,7 @@ const HighlightCard = ({
             </div>
           </div>
           <div className="flex-1">
-            <span className="text-[9px] tracking-[0.3em] uppercase text-primary/50 font-body" style={{ fontWeight: 300 }}>Experience</span>
+            <span className="text-[9px] tracking-[0.3em] uppercase text-primary/70 font-body" style={{ fontWeight: 300 }}>Experience</span>
             <h3 className="text-lg sm:text-xl md:text-3xl font-display mt-1 text-foreground tracking-wide" style={{ fontWeight: 500 }}>{highlight.title}</h3>
             <div className="w-10 h-px mt-2 mb-3" style={{ background: "hsl(var(--gold) / 0.4)" }} />
             <p className="text-muted-foreground font-body leading-relaxed text-sm" style={{ fontWeight: 300 }}>{highlight.description}</p>
@@ -341,13 +341,13 @@ const HotelPage = () => {
               style={{ background: "hsl(var(--background))" }}
             >
               <div className="px-6 py-5 flex flex-col gap-4">
-                <span className="text-[8px] tracking-[0.4em] uppercase text-muted-foreground/40 font-body">Navigate</span>
+                <span className="text-[8px] tracking-[0.4em] uppercase text-muted-foreground/65 font-body">Navigate</span>
                 {["About", "Experience", "Rooms", "Gallery", "Booking", "Amenities"].map((item, i) => (
                   <motion.a
                     key={i}
                     href={`#${item.toLowerCase()}`}
                     onClick={() => setMenuOpen(false)}
-                    className="text-foreground/50 hover:text-primary transition-colors"
+                    className="text-foreground/70 hover:text-primary transition-colors"
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.06 }}
@@ -530,7 +530,7 @@ const HotelPage = () => {
                     <item.icon className="w-3.5 h-3.5" style={{ color: "hsl(var(--gold))" }} />
                   </div>
                   <div className="text-left min-w-0">
-                    <span className="text-[8px] tracking-[0.25em] uppercase text-muted-foreground/60 font-body block">{item.label}</span>
+                    <span className="text-[8px] tracking-[0.25em] uppercase text-muted-foreground/75 font-body block">{item.label}</span>
                     <span className="text-xs font-body text-foreground block mt-0.5" style={{ fontWeight: 400 }}>{item.value}</span>
                   </div>
                 </div>
@@ -769,7 +769,7 @@ const HotelPage = () => {
                 transition={{ delay: i * 0.04, duration: 0.4 }}
                 whileHover={{ y: -3 }}
               >
-                <div className="text-primary/60 transition-transform duration-300 group-hover:scale-110">
+                <div className="text-primary/75 transition-transform duration-300 group-hover:scale-110">
                   {amenityIcons[amenity] || <Wifi className="w-4 h-4" />}
                 </div>
                 <span className="text-[9px] sm:text-[10px] text-muted-foreground font-body" style={{ fontWeight: 300 }}>{amenity}</span>
@@ -799,7 +799,7 @@ const HotelPage = () => {
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
                 <span className="text-3xl md:text-4xl font-display text-foreground" style={{ fontWeight: 300 }}>{stat.value}</span>
-                <span className="block text-[9px] tracking-[0.2em] uppercase text-muted-foreground/60 mt-1 font-body">{stat.label}</span>
+                <span className="block text-[9px] tracking-[0.2em] uppercase text-muted-foreground/75 mt-1 font-body">{stat.label}</span>
               </motion.div>
             ))}
           </div>
@@ -830,7 +830,7 @@ const HotelPage = () => {
             tone="light"
             className="mb-2"
           />
-          <p className="text-background/40 font-body max-w-sm mx-auto text-sm mt-3" style={{ fontWeight: 300 }}>
+          <p className="text-background/55 font-body max-w-sm mx-auto text-sm mt-3" style={{ fontWeight: 300 }}>
             Reserve your stay and discover unparalleled luxury.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-7">
@@ -894,14 +894,14 @@ const HotelPage = () => {
                 { href: "mailto:info@hotelevara.in", icon: Mail },
                 { href: "tel:+919031027961", icon: Phone },
               ].map((link, i) => (
-                <a key={i} href={link.href} className="w-9 h-9 rounded-full flex items-center justify-center text-background/30 hover:text-background/70 transition-all duration-300" style={{ border: "1px solid hsl(var(--gold) / 0.15)" }}>
+                <a key={i} href={link.href} className="w-9 h-9 rounded-full flex items-center justify-center text-background/50 hover:text-background/70 transition-all duration-300" style={{ border: "1px solid hsl(var(--gold) / 0.15)" }}>
                   <link.icon className="w-3.5 h-3.5" />
                 </a>
               ))}
             </div>
           </div>
           <div className="mt-8 pt-5 text-center" style={{ borderTop: "1px solid hsl(var(--gold) / 0.08)" }}>
-            <p className="text-[9px] text-background/20 font-body" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
+            <p className="text-[9px] text-background/40 font-body" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
           </div>
         </div>
         <div className="absolute top-6 left-6 w-10 h-10 border-l border-t opacity-[0.06]" style={{ borderColor: "hsl(var(--gold))" }} />

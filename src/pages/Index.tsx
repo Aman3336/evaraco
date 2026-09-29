@@ -45,7 +45,7 @@ const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; in
             {hotel.name}
           </h3>
           {hotel.id !== "evara-exotica" && (
-            <span className="text-[9px] tracking-[0.15em] uppercase text-muted-foreground/60 font-body mt-0.5 block" style={{ fontWeight: 300 }}>
+            <span className="text-[9px] tracking-[0.15em] uppercase text-muted-foreground/75 font-body mt-0.5 block" style={{ fontWeight: 300 }}>
               {hotel.city}
             </span>
           )}
@@ -298,7 +298,7 @@ const Index = () => {
               style={{ background: "hsl(var(--background) / 0.98)", backdropFilter: "blur(24px)" }}
             >
               <div className="px-6 py-6 flex flex-col gap-5">
-                <span className="text-[8px] tracking-[0.5em] uppercase text-muted-foreground/40 font-body">Menu</span>
+                <span className="text-[8px] tracking-[0.5em] uppercase text-muted-foreground/65 font-body">Menu</span>
                 {[
                   { href: "tel:+919031027961", icon: Phone, label: "Contact Us" },
                   { href: "mailto:info@hotelevara.in", icon: Mail, label: "Send Email" },
@@ -348,7 +348,7 @@ const Index = () => {
           >
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-px" style={{ background: "hsl(var(--muted-foreground) / 0.3)" }} />
-              <span className="text-[9px] tracking-[0.4em] uppercase text-muted-foreground/60 font-body" style={{ fontWeight: 400 }}>
+              <span className="text-[9px] tracking-[0.4em] uppercase text-muted-foreground/75 font-body" style={{ fontWeight: 400 }}>
                 The Evara Collection
               </span>
             </div>
@@ -410,9 +410,9 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
             {/* Properties */}
             <div className="text-center md:text-left">
-              <span className="text-[8px] tracking-[0.4em] uppercase text-background/30 font-body block mb-4" style={{ fontWeight: 500 }}>Our Properties</span>
+              <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Our Properties</span>
               {hotels.map((h) => (
-                <a key={h.id} onClick={() => navigate(`/hotel/${h.id}`)} className="block text-[11px] text-background/35 hover:text-background/70 transition-colors font-body mb-2 cursor-pointer" style={{ fontWeight: 300, letterSpacing: "0.05em" }}>
+                <a key={h.id} onClick={() => navigate(`/hotel/${h.id}`)} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2 cursor-pointer" style={{ fontWeight: 300, letterSpacing: "0.05em" }}>
                   {h.name}
                 </a>
               ))}
@@ -420,15 +420,15 @@ const Index = () => {
 
             {/* Contact */}
             <div className="text-center">
-              <span className="text-[8px] tracking-[0.4em] uppercase text-background/30 font-body block mb-4" style={{ fontWeight: 500 }}>Get in Touch</span>
-              <a href="tel:+919031027961" className="block text-[11px] text-background/35 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>+91 9031027961</a>
-              <a href="mailto:info@hotelevara.in" className="block text-[11px] text-background/35 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>info@hotelevara.in</a>
-              <p className="text-[10px] text-background/25 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>Darbhanga, Bihar, India</p>
+              <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Get in Touch</span>
+              <a href="tel:+919031027961" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>+91 9031027961</a>
+              <a href="mailto:info@hotelevara.in" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>info@hotelevara.in</a>
+              <p className="text-[10px] text-background/45 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>Darbhanga, Bihar, India</p>
             </div>
 
             {/* Social */}
             <div className="text-center md:text-right">
-              <span className="text-[8px] tracking-[0.4em] uppercase text-background/30 font-body block mb-4" style={{ fontWeight: 500 }}>Follow Us</span>
+              <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Follow Us</span>
               <div className="flex gap-3 justify-center md:justify-end">
                 {[
                   { href: "https://instagram.com", icon: Instagram, label: "Instagram" },
@@ -439,7 +439,7 @@ const Index = () => {
                     key={i}
                     href={link.href}
                     {...(link.label === "Instagram" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-background/30 hover:text-background/70 transition-all duration-300"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-background/50 hover:text-background/70 transition-all duration-300"
                     style={{ border: "1px solid hsl(var(--gold) / 0.15)" }}
                   >
                     <link.icon className="w-3.5 h-3.5" />
@@ -451,10 +451,10 @@ const Index = () => {
 
           {/* Bottom bar */}
           <div className="mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3" style={{ borderTop: "1px solid hsl(var(--gold) / 0.08)" }}>
-            <p className="text-[9px] text-background/20 font-body" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
+            <p className="text-[9px] text-background/40 font-body" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
             <div className="flex gap-6">
-              <span className="text-[9px] text-background/20 hover:text-background/40 transition-colors cursor-pointer font-body" style={{ fontWeight: 300 }}>Privacy Policy</span>
-              <span className="text-[9px] text-background/20 hover:text-background/40 transition-colors cursor-pointer font-body" style={{ fontWeight: 300 }}>Terms of Service</span>
+              <span className="text-[9px] text-background/40 hover:text-background/55 transition-colors cursor-pointer font-body" style={{ fontWeight: 300 }}>Privacy Policy</span>
+              <span className="text-[9px] text-background/40 hover:text-background/55 transition-colors cursor-pointer font-body" style={{ fontWeight: 300 }}>Terms of Service</span>
             </div>
           </div>
         </div>
