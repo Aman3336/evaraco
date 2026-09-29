@@ -14,6 +14,8 @@ export const Route = createFileRoute("/hotel/$id/")({
         property: "og:description",
         content: "Explore rooms, dining, banquets and experiences at this Evara Group property.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: HotelPage,

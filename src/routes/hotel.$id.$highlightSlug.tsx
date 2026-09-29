@@ -14,6 +14,8 @@ export const Route = createFileRoute("/hotel/$id/$highlightSlug")({
         property: "og:description",
         content: "A closer look at the signature spaces and experiences of this Evara Group property.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: HighlightPage,
