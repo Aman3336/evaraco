@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminHotelIdRouteImport } from './routes/admin.hotel.$id'
+import { Route as ApiPublicStayMatchRouteImport } from './routes/api/public/stay-match'
+import { Route as HotelIdIndexRouteImport } from './routes/hotel.$id.index'
+import { Route as HotelIdHighlightSlugRouteImport } from './routes/hotel.$id.$highlightSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminHotelIdRoute = AdminHotelIdRouteImport.update({
+  id: '/admin/hotel/$id',
+  path: '/admin/hotel/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStayMatchRoute = ApiPublicStayMatchRouteImport.update({
+  id: '/api/public/stay-match',
+  path: '/api/public/stay-match',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelIdIndexRoute = HotelIdIndexRouteImport.update({
+  id: '/hotel/$id/',
+  path: '/hotel/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelIdHighlightSlugRoute = HotelIdHighlightSlugRouteImport.update({
+  id: '/hotel/$id/$highlightSlug',
+  path: '/hotel/$id/$highlightSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/hotel/$id': typeof AdminHotelIdRoute
+  '/api/public/stay-match': typeof ApiPublicStayMatchRoute
+  '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
+  '/hotel/$id/': typeof HotelIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/hotel/$id': typeof AdminHotelIdRoute
+  '/api/public/stay-match': typeof ApiPublicStayMatchRoute
+  '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
+  '/hotel/$id': typeof HotelIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/hotel/$id': typeof AdminHotelIdRoute
+  '/api/public/stay-match': typeof ApiPublicStayMatchRoute
+  '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
+  '/hotel/$id/': typeof HotelIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$'
+    | '/admin/login'
+    | '/admin/'
+    | '/admin/hotel/$id'
+    | '/api/public/stay-match'
+    | '/hotel/$id/$highlightSlug'
+    | '/hotel/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$'
+    | '/admin/login'
+    | '/admin'
+    | '/admin/hotel/$id'
+    | '/api/public/stay-match'
+    | '/hotel/$id/$highlightSlug'
+    | '/hotel/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/$'
+    | '/admin/login'
+    | '/admin/'
+    | '/admin/hotel/$id'
+    | '/api/public/stay-match'
+    | '/hotel/$id/$highlightSlug'
+    | '/hotel/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminHotelIdRoute: typeof AdminHotelIdRoute
+  ApiPublicStayMatchRoute: typeof ApiPublicStayMatchRoute
+  HotelIdHighlightSlugRoute: typeof HotelIdHighlightSlugRoute
+  HotelIdIndexRoute: typeof HotelIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/hotel/$id': {
+      id: '/admin/hotel/$id'
+      path: '/admin/hotel/$id'
+      fullPath: '/admin/hotel/$id'
+      preLoaderRoute: typeof AdminHotelIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stay-match': {
+      id: '/api/public/stay-match'
+      path: '/api/public/stay-match'
+      fullPath: '/api/public/stay-match'
+      preLoaderRoute: typeof ApiPublicStayMatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hotel/$id/': {
+      id: '/hotel/$id/'
+      path: '/hotel/$id'
+      fullPath: '/hotel/$id/'
+      preLoaderRoute: typeof HotelIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hotel/$id/$highlightSlug': {
+      id: '/hotel/$id/$highlightSlug'
+      path: '/hotel/$id/$highlightSlug'
+      fullPath: '/hotel/$id/$highlightSlug'
+      preLoaderRoute: typeof HotelIdHighlightSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminHotelIdRoute: AdminHotelIdRoute,
+  ApiPublicStayMatchRoute: ApiPublicStayMatchRoute,
+  HotelIdHighlightSlugRoute: HotelIdHighlightSlugRoute,
+  HotelIdIndexRoute: HotelIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Imported Evara app conventions
+- Pages live in `src/pages` and are mounted by thin route files in `src/routes` — keeps the imported codebase close to its original structure.
+- Page/component code imports routing helpers from `@/lib/router-compat` (a React Router-shaped wrapper over TanStack Router) so imported code stays unchanged.
+- The AI stay matcher runs as a server route at `src/routes/api/public/stay-match.ts` (replaces the original edge function).
