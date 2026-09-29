@@ -491,67 +491,114 @@ const HotelPage = () => {
       {/* Botanical divider between hero and About */}
       <BotanicalDivider spacing="md" width={200} />
 
-      {/* About — single column editorial copy (facade picture removed per request) */}
+      {/* About — Modernist gold-framed welcome card (futuristic redesign) */}
       <FadeSection>
         <section id="about" className="section-padding pt-0">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.7)" }} />
-              <span className="text-[10px] tracking-[0.45em] uppercase font-body" style={{ color: "hsl(var(--gold))", fontWeight: 400 }}>
-                Welcome to
-              </span>
-              <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.7)" }} />
-            </div>
+          <div className="relative max-w-2xl mx-auto px-2">
+            {/* Offset gold corner frames */}
+            <span className="absolute -top-2 -left-2 w-12 h-12 border-t border-l pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
+            <span className="absolute -bottom-2 -right-2 w-12 h-12 border-b border-r pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
 
-            <h2
-              className="font-display text-foreground leading-[1.05] tracking-wide"
-              style={{ fontWeight: 300, fontSize: "clamp(1.85rem, 4.6vw, 3.25rem)" }}
+            <div
+              className="relative bg-background p-1"
+              style={{ boxShadow: "0 24px 60px -18px hsl(var(--gold) / 0.18)" }}
             >
-              {hotel.name}
-              <span className="block italic mt-1" style={{ color: "hsl(var(--gold))", fontWeight: 300 }}>
-                Stay · Dine · Celebrate
-              </span>
-            </h2>
-
-            <div className="w-16 h-px my-6 mx-auto" style={{ background: "hsl(var(--gold) / 0.5)" }} />
-
-            <p className="text-muted-foreground font-body leading-[1.85] text-[15px] max-w-2xl mx-auto" style={{ fontWeight: 300 }}>
-              {hotel.description}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-9 max-w-2xl mx-auto">
-              {[
-                { icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" },
-                { icon: Car, label: "Valet Parking", value: "Available" },
-                { icon: Phone, label: "Concierge", value: "24 / 7" },
-              ].map((item, i) => (
-                <div key={i} className="flex items-center justify-center gap-3">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ background: "hsl(var(--gold) / 0.08)", border: "1px solid hsl(var(--gold) / 0.2)" }}>
-                    <item.icon className="w-3.5 h-3.5" style={{ color: "hsl(var(--gold))" }} />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <span className="text-[8px] tracking-[0.25em] uppercase text-muted-foreground/75 font-body block">{item.label}</span>
-                    <span className="text-xs font-body text-foreground block mt-0.5" style={{ fontWeight: 400 }}>{item.value}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-9">
-              <a
-                href="#booking"
-                className="px-7 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90"
-                style={{ background: "hsl(var(--gold))", color: "hsl(var(--background))", fontWeight: 400 }}
+              <div
+                className="relative border flex flex-col items-center text-center px-6 py-9 sm:px-10 sm:py-12"
+                style={{ borderColor: "hsl(var(--gold) / 0.3)" }}
               >
-                Reserve a Stay <ArrowRight className="w-3 h-3" />
-              </a>
-              <a
-                href="#experience"
-                className="text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 text-foreground/80 hover:text-primary transition-colors"
-                style={{ fontWeight: 400 }}
-              >
-                Explore Experiences <ArrowUpRight className="w-3 h-3" />
-              </a>
+                <motion.span
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="text-[10px] tracking-[0.4em] uppercase font-body"
+                  style={{ color: "hsl(var(--gold))", fontWeight: 500 }}
+                >
+                  Welcome to
+                </motion.span>
+
+                <motion.h2
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="font-display italic text-foreground leading-tight mt-3 mb-2"
+                  style={{ fontWeight: 300, fontSize: "clamp(2.2rem, 6vw, 3.5rem)" }}
+                >
+                  {hotel.name}
+                </motion.h2>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  className="flex items-center gap-3 mb-6"
+                >
+                  <span className="h-px w-4" style={{ background: "hsl(var(--gold) / 0.4)" }} />
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-muted-foreground font-body" style={{ fontWeight: 400 }}>
+                    Stay · Dine · Celebrate
+                  </span>
+                  <span className="h-px w-4" style={{ background: "hsl(var(--gold) / 0.4)" }} />
+                </motion.div>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="text-muted-foreground font-body leading-[1.8] text-sm sm:text-[15px] max-w-xl px-1 mb-9"
+                  style={{ fontWeight: 300 }}
+                >
+                  {hotel.description}
+                </motion.p>
+
+                {/* Amenities — bare gold icons, tight editorial row */}
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="grid grid-cols-3 w-full gap-4 mb-9"
+                >
+                  {[
+                    { icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" },
+                    { icon: Car, label: "Valet Parking", value: "Available" },
+                    { icon: Phone, label: "Concierge", value: "24 / 7" },
+                  ].map((item, i) => (
+                    <div key={i} className="flex flex-col items-center min-w-0">
+                      <item.icon className="w-5 h-5 mb-2 shrink-0" style={{ color: "hsl(var(--gold))" }} strokeWidth={1} />
+                      <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.15em] text-muted-foreground font-body">{item.label}</span>
+                      <span className="text-[10px] sm:text-[11px] font-body text-foreground mt-0.5" style={{ fontWeight: 400 }}>{item.value}</span>
+                    </div>
+                  ))}
+                </motion.div>
+
+                {/* Actions — stacked framed buttons on mobile, row on larger screens */}
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4"
+                >
+                  <a
+                    href="#booking"
+                    className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] hover:opacity-90"
+                    style={{ background: "hsl(var(--foreground))", color: "hsl(var(--gold))", fontWeight: 500, border: "1px solid hsl(var(--foreground))" }}
+                  >
+                    Reserve a Stay <ArrowRight className="w-3 h-3" />
+                  </a>
+                  <a
+                    href="#experience"
+                    className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 text-foreground transition-all duration-300 active:scale-[0.98] hover:opacity-80"
+                    style={{ border: "1px solid hsl(var(--gold) / 0.4)", fontWeight: 500 }}
+                  >
+                    Explore Experiences <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </motion.div>
+              </div>
             </div>
           </div>
         </section>
