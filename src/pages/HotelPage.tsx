@@ -153,12 +153,8 @@ const EvaraExperience = ({
   ][index];
 
   return (
-    <motion.article
+    <article
       className={`evara-experience ${index % 2 === 1 ? "evara-experience--reverse" : ""}`}
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div className="evara-experience__copy">
         <div className="evara-experience__eyebrow">{feature.label}<span aria-hidden="true" /></div>
@@ -175,7 +171,7 @@ const EvaraExperience = ({
         <div className="evara-experience__frame" aria-hidden="true" />
         <img src={image} alt={highlight.title} loading="lazy" />
       </div>
-    </motion.article>
+    </article>
   );
 };
 
