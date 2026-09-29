@@ -131,10 +131,39 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    // Apply the admin-selected site theme for every visitor.
+    syncThemeFromServer();
+
+    // Prefetch the transition video into HTTP cache so navigation plays instantly.
+    const prefetch = () => {
+      try {
+        fetch("/transitions/evara-transition-fast.mp4", {
+          cache: "force-cache",
+          priority: "low" as RequestPriority,
+        }).catch(() => {});
+      } catch {
+        /* ignore */
+      }
+    };
+    if ("requestIdleCallback" in window) {
+      (window as unknown as { requestIdleCallback: (cb: () => void, o?: object) => void }).requestIdleCallback(
+        prefetch,
+        { timeout: 2000 },
+      );
+    } else {
+      setTimeout(prefetch, 800);
+    }
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
