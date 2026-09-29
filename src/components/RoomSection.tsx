@@ -36,10 +36,10 @@ const RoomSection = ({
   const reverse = index % 2 === 1;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="flex items-baseline gap-4 mb-6">
         <span className="text-3xl md:text-4xl font-display" style={{ color: "hsl(var(--gold))", fontWeight: 300 }}>
@@ -49,7 +49,7 @@ const RoomSection = ({
           <span className="text-[10px] tracking-[0.45em] uppercase font-body text-muted-foreground" style={{ fontWeight: 400 }}>
             Residence
           </span>
-          <h3 className="text-2xl md:text-4xl font-display tracking-wide text-foreground" style={{ fontWeight: 400 }}>
+          <h3 className="text-3xl md:text-4xl font-display text-foreground" style={{ fontWeight: 500 }}>
             {room.name}
           </h3>
         </div>
@@ -58,14 +58,14 @@ const RoomSection = ({
 
       <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <div className="lg:col-span-7 relative">
-          <div className="relative overflow-hidden rounded-2xl shadow-xl">
+           <div className="relative overflow-hidden rounded-sm shadow-xl">
             <img src={mainImage} alt={room.name} className="w-full aspect-[4/3] object-cover" loading="lazy" />
             <span className="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold) / 0.7)" }} />
             <span className="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold) / 0.7)" }} />
           </div>
         </div>
         <div className="lg:col-span-5">
-          <p className="text-[15px] text-muted-foreground leading-[1.85] font-body" style={{ fontWeight: 300 }}>
+           <p className="text-base text-muted-foreground leading-[1.85] font-body" style={{ fontWeight: 400 }}>
             {room.description}
           </p>
 

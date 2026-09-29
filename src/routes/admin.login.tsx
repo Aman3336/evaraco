@@ -9,6 +9,8 @@ export const Route = createFileRoute("/admin/login")({
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Admin sign in | The Evara Group" },
       { property: "og:description", content: "Sign in to manage Evara Group hotel content." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AdminLogin,
