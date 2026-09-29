@@ -45,7 +45,7 @@ const SectionHeader = ({
           fontSize: "10px",
           fontWeight: 400,
           letterSpacing: "0.45em",
-          color: isLight ? "hsl(var(--background) / 0.55)" : "hsl(var(--muted-foreground) / 0.7)",
+          color: isLight ? "hsl(var(--background) / 0.55)" : "hsl(var(--muted-foreground) / 0.85)",
         }}
       >
         {eyebrow}

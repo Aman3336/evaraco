@@ -119,7 +119,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
                   className="text-[9px] tracking-[0.25em] uppercase font-body hidden sm:inline"
                   style={{
                     fontWeight: 400,
-                    color: active || done ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground) / 0.6)",
+                    color: active || done ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground) / 0.75)",
                   }}
                 >
                   {label}
@@ -172,7 +172,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
                           <BedDouble className="w-3.5 h-3.5" style={{ color: active ? "hsl(var(--gold))" : "hsl(var(--muted-foreground))" }} />
                           <span className="text-[11px] font-body tracking-wide uppercase" style={{ fontWeight: 500, letterSpacing: "0.1em" }}>{r.name}</span>
                         </div>
-                        <span className="text-[10px] text-muted-foreground/70 font-body block mt-1.5" style={{ fontWeight: 300 }}>{r.price} <span className="opacity-60">/ night</span></span>
+                        <span className="text-[10px] text-muted-foreground/85 font-body block mt-1.5" style={{ fontWeight: 300 }}>{r.price} <span className="opacity-60">/ night</span></span>
                       </button>
                     );
                   })}
@@ -323,7 +323,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
                     )}
                   </div>
 
-                  <p className="text-[10px] text-muted-foreground/70 font-body leading-relaxed text-center" style={{ fontWeight: 300 }}>
+                  <p className="text-[10px] text-muted-foreground/85 font-body leading-relaxed text-center" style={{ fontWeight: 300 }}>
                     A concierge will personally confirm your reservation within 24 hours. No payment is taken at this step.
                   </p>
 
@@ -410,7 +410,7 @@ const Field = ({
   <div className="space-y-1.5">
     <Label>{label}</Label>
     <div className="relative">
-      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50">{icon}</span>
+      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/70">{icon}</span>
       {children}
     </div>
     {error && <p className="text-[10px] text-destructive font-body">{error}</p>}
@@ -452,7 +452,7 @@ const DateField = ({
 
 const SummaryItem = ({ label, value }: { label: string; value: string }) => (
   <div>
-    <span className="text-[8px] tracking-[0.3em] uppercase text-muted-foreground/60 font-body block mb-1">{label}</span>
+    <span className="text-[8px] tracking-[0.3em] uppercase text-muted-foreground/75 font-body block mb-1">{label}</span>
     <span className="text-xs md:text-sm font-body text-foreground" style={{ fontWeight: 400 }}>{value || "—"}</span>
   </div>
 );

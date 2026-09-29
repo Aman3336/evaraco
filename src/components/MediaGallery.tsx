@@ -54,7 +54,7 @@ const MediaGallery = ({ items, title, className = "" }: Props) => {
           <h4 className="text-sm md:text-base font-display tracking-[0.15em] uppercase text-foreground" style={{ fontWeight: 500 }}>
             {title}
           </h4>
-          <span className="text-[9px] tracking-[0.3em] uppercase font-body text-muted-foreground/60">
+          <span className="text-[9px] tracking-[0.3em] uppercase font-body text-muted-foreground/75">
             {sorted.length} {sorted.length === 1 ? "Item" : "Items"}
           </span>
         </div>
@@ -115,7 +115,7 @@ const MediaGallery = ({ items, title, className = "" }: Props) => {
             />
           ))}
         </div>
-        <p className="text-center text-[9px] tracking-[0.3em] uppercase text-muted-foreground/50 font-body mt-3">
+        <p className="text-center text-[9px] tracking-[0.3em] uppercase text-muted-foreground/70 font-body mt-3">
           Swipe to view more
         </p>
       </div>

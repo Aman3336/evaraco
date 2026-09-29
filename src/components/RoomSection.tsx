@@ -94,14 +94,14 @@ const RoomSection = ({
               <span className="text-xl font-display text-foreground mt-1 block" style={{ fontWeight: 500 }}>
                 {price.single || price.display}
               </span>
-              <span className="text-[9px] text-muted-foreground/60 font-body">/night</span>
+              <span className="text-[9px] text-muted-foreground/75 font-body">/night</span>
             </div>
             <div className="p-4 rounded-xl" style={{ background: "hsl(var(--gold) / 0.08)", border: "1px solid hsl(var(--gold) / 0.3)" }}>
               <span className="text-[9px] tracking-[0.3em] uppercase font-body block" style={{ color: "hsl(var(--gold))" }}>Double</span>
               <span className="text-xl font-display mt-1 block" style={{ fontWeight: 500, color: "hsl(var(--gold))" }}>
                 {price.double || price.display}
               </span>
-              <span className="text-[9px] text-muted-foreground/60 font-body">/night</span>
+              <span className="text-[9px] text-muted-foreground/75 font-body">/night</span>
             </div>
           </div>
 

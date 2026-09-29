@@ -84,7 +84,7 @@ const AdminLogin = () => {
           </p>
         )}
 
-        <p className="text-[9px] mt-10 leading-relaxed" style={{ color: "hsl(var(--muted-foreground) / 0.6)" }}>
+        <p className="text-[9px] mt-10 leading-relaxed" style={{ color: "hsl(var(--muted-foreground) / 0.75)" }}>
           Owner access only. This gate protects the content manager for EVARA properties.
         </p>
       </div>
