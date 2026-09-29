@@ -131,6 +131,54 @@ const HighlightCard = ({
   );
 };
 
+// The Evara experience sequence follows the hotel's editorial feature layout.
+const EvaraExperience = ({
+  hotelId,
+  highlight,
+  index,
+  premiumImage,
+  onNavigate,
+}: {
+  hotelId: string;
+  highlight: (typeof hotels)[number]["highlights"][number];
+  index: number;
+  premiumImage: string;
+  onNavigate: () => void;
+}) => {
+  const image = useMediaUrl(hotelId, `highlight-${highlight.key}-main`, index === 2 ? premiumImage : highlight.image);
+  const feature = [
+    { label: "Experience", first: "CHAUKAA", second: "Restaurant", description: "A multi-cuisine restaurant with a warm ambience, perfect for family dining and celebrations.", action: "Explore" },
+    { label: "Experience", first: "Mandap", second: "Banquet Hall", description: "An elegant space for weddings, engagements, birthday parties and corporate events.", action: "Explore" },
+    { label: "Rooms & Suites", first: "Premium", second: "Room", description: "Spacious interiors, hand-finished textures and a serene retreat with city views.", action: "Explore room" },
+  ][index];
+
+  return (
+    <motion.article
+      className={`evara-experience ${index % 2 === 1 ? "evara-experience--reverse" : ""}`}
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
+    >
+      <div className="evara-experience__copy">
+        <div className="evara-experience__eyebrow">{feature.label}<span aria-hidden="true" /></div>
+        <h3 className="evara-experience__title">{feature.first}<br /><em>{feature.second}</em></h3>
+        <span className="evara-experience__rule" aria-hidden="true" />
+        <p className="evara-experience__description">{feature.description}</p>
+        <Button variant="ghost" onClick={onNavigate} className="evara-experience__action" aria-label={`${feature.action} ${highlight.title}`}>
+          <span className="evara-experience__action-icon"><ArrowRight aria-hidden="true" /></span>
+          <span className="evara-experience__action-label">{feature.action}</span>
+        </Button>
+        <div className="evara-experience__index" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><i /></div>
+      </div>
+      <div className="evara-experience__visual">
+        <div className="evara-experience__frame" aria-hidden="true" />
+        <img src={image} alt={highlight.title} loading="lazy" />
+      </div>
+    </motion.article>
+  );
+};
+
 
 
 
@@ -534,15 +582,26 @@ const HotelPage = () => {
 
 
       {/* Highlights */}
-      <section id="experience" className="bg-secondary">
+      <section id="experience" className={hotel.id === "evara" ? "evara-experiences" : "bg-secondary"}>
         {hotel.highlights.map((highlight, i) => (
-          <HighlightCard
-            key={highlight.key || i}
-            hotelId={hotel.id}
-            highlight={highlight}
-            index={i}
-            onNavigate={() => navigateTo(`/hotel/${id}/${toSlug(highlight.title)}`)}
-          />
+          hotel.id === "evara" ? (
+            <EvaraExperience
+              key={highlight.key || i}
+              hotelId={hotel.id}
+              highlight={highlight}
+              index={i}
+              premiumImage={hotel.rooms[0]?.image || highlight.image}
+              onNavigate={() => navigateTo(`/hotel/${id}/${toSlug(highlight.title)}`)}
+            />
+          ) : (
+            <HighlightCard
+              key={highlight.key || i}
+              hotelId={hotel.id}
+              highlight={highlight}
+              index={i}
+              onNavigate={() => navigateTo(`/hotel/${id}/${toSlug(highlight.title)}`)}
+            />
+          )
         ))}
       </section>
 
