@@ -7,7 +7,7 @@
   :root {
     /* Ivory, forest glass and bronze — futuristic hospitality */
     --background: 50 33% 97%;
-    --foreground: 157 28% 20%;
+    --foreground: 157 30% 15%;
 
     --card: 0 0% 100%;
     --card-foreground: 157 28% 20%;
@@ -23,7 +23,7 @@
     --secondary-foreground: 145 22% 12%;
 
     --muted: 130 14% 91%;
-    --muted-foreground: 155 10% 43%;
+    --muted-foreground: 155 12% 32%;
 
     /* Warm bronze accent */
     --accent: 38 37% 51%;
@@ -39,7 +39,7 @@
     --radius: 0.5rem;
 
     /* Bronze / gold accent scale (kept "gold-*" names for compatibility) */
-    --gold: 38 37% 51%;
+    --gold: 38 41% 45%;
     --gold-light: 38 46% 60%;
     --gold-dark: 32 48% 28%;
     --cream: 42 30% 97%;
@@ -590,21 +590,37 @@
 .evara-experience--reverse .evara-experience__frame { border-radius: 0 42% 32% 0 / 0 58% 25% 0; }
 .evara-experience--reverse .evara-experience__frame { left: 1.1rem; }
 @media (max-width: 767px) {
-  .evara-experiences { padding: 2.5rem 0 4rem; }
-  .evara-experience, .evara-experience--reverse { grid-template-columns: minmax(0, 1fr); margin-bottom: 3.5rem; }
+  .evara-experiences { padding: 1.75rem 0 2.75rem; }
+  .evara-experience, .evara-experience--reverse {
+    grid-template-columns: minmax(0, 1fr); min-height: 0; margin-bottom: 2.25rem;
+  }
   .evara-experience__copy, .evara-experience--reverse .evara-experience__copy {
-    grid-column: 1; grid-row: 1; padding: 1.5rem 1.5rem 0;
+    grid-column: 1; grid-row: 1; padding: 1.1rem 1.15rem 0;
   }
-  .evara-experience__title { font-size: clamp(2.7rem, 11vw, 4.3rem); }
-  .evara-experience__index { padding-top: 1.5rem; }
+  .evara-experience__eyebrow { font-size: .58rem; gap: .5rem; }
+  .evara-experience__eyebrow span { width: 1.7rem; }
+  .evara-experience__title {
+    margin-top: .7rem; font-size: clamp(1.85rem, 8.5vw, 2.5rem); line-height: .96;
+  }
+  .evara-experience__rule { width: 2rem; margin-top: 1rem; }
+  .evara-experience__description {
+    max-width: 24rem; margin-top: .8rem; font-size: .84rem; line-height: 1.5;
+  }
+  .evara-experience__action { margin-top: 1rem; gap: .85rem; font-size: .6rem; }
+  .evara-experience__action-icon { width: 2.15rem; height: 2.15rem; border-width: 2px; }
+  .evara-experience__action-icon svg { width: .95rem; height: .95rem; }
+  .evara-experience__action-label { padding-bottom: .3rem; }
+  .evara-experience__index { padding-top: 1.1rem; gap: .7rem; }
+  .evara-experience__index span { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+  .evara-experience__index i { width: min(5rem, 32%); }
   .evara-experience__visual, .evara-experience--reverse .evara-experience__visual {
-    grid-column: 1; grid-row: 2; height: auto; min-height: 0; aspect-ratio: 1.33;
-    margin: .5rem 0 0 1.5rem;
+    grid-column: 1; grid-row: 2; height: auto; min-height: 0; aspect-ratio: 1.5;
+    width: 84%; margin: .7rem auto 0 0;
   }
-  .evara-experience--reverse .evara-experience__visual { margin: .5rem 1.5rem 0 0; }
-  .evara-experience__visual img, .evara-experience__frame { height: 93%; }
-  .evara-experience__frame { left: -.6rem; }
-  .evara-experience--reverse .evara-experience__frame { left: .6rem; }
+  .evara-experience--reverse .evara-experience__visual { margin: .7rem 0 0 auto; }
+  .evara-experience__visual img, .evara-experience__frame { height: 92%; }
+  .evara-experience__frame { left: -.45rem; }
+  .evara-experience--reverse .evara-experience__frame { left: .45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .evara-experience__action-icon { transition: none; }
@@ -937,8 +953,8 @@ html[data-theme="royal"] {
   --primary-foreground: 40 45% 95%;
   --secondary: 38 30% 90%;
   --secondary-foreground: 340 30% 12%;
-  --muted: 38 22% 88%;
-  --muted-foreground: 340 12% 34%;
+   --muted: 38 22% 88%;
+   --muted-foreground: 340 14% 28%;
   --accent: 42 60% 44%;                /* antique gold */
   --accent-foreground: 40 45% 95%;
   --border: 38 20% 80%;
