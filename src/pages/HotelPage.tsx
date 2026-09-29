@@ -293,37 +293,6 @@ const HotelPage = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
     >
-      {/* Luxury SVG pattern background */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.02]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8860B' stroke-width='0.5'/%3E%3C/svg%3E")`,
-        backgroundSize: '60px 60px',
-      }} />
-
-      {/* Ambient ornaments — barely-visible gold glows, hairline rings, ghost monogram */}
-      <div aria-hidden className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div
-          className="absolute -top-40 -right-48 w-[38rem] h-[38rem] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.18) 0%, transparent 65%)" }}
-        />
-        <div
-          className="absolute top-[34%] -left-52 w-[42rem] h-[42rem] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.15) 0%, transparent 65%)" }}
-        />
-        <div
-          className="absolute -bottom-56 right-[18%] w-[46rem] h-[46rem] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.12) 0%, transparent 60%)" }}
-        />
-        <div className="absolute top-[10%] right-[5%] w-72 h-72 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.16)" }} />
-        <div className="absolute top-[10%] right-[5%] w-72 h-72 scale-[1.4] rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.12)" }} />
-        <div className="absolute bottom-[6%] left-[3%] w-52 h-52 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
-        <span
-          className="absolute bottom-[3%] right-[1%] font-display italic leading-none select-none"
-          style={{ fontSize: "clamp(11rem, 30vw, 26rem)", color: "hsl(var(--gold) / 0.12)", fontWeight: 300 }}
-        >
-          {hotel.name.charAt(0)}
-        </span>
-      </div>
-
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
@@ -524,7 +493,9 @@ const HotelPage = () => {
             <div className="absolute -top-16 -left-20 w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.05) 0%, transparent 65%)" }} />
             <div className="absolute -bottom-20 -right-24 w-96 h-96 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.14) 0%, transparent 65%)" }} />
             <div className="absolute top-8 left-6 w-40 h-40 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.16)" }} />
+            <div className="absolute top-8 left-6 w-40 h-40 scale-150 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.12)" }} />
             <div className="absolute bottom-10 right-8 w-28 h-28 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
+            <span className="absolute -bottom-12 -left-6 font-display italic leading-none select-none" style={{ fontSize: "clamp(10rem, 30vw, 22rem)", color: "hsl(var(--gold) / 0.12)", fontWeight: 300 }}>{hotel.name.charAt(0)}</span>
           </div>
           <div className="relative max-w-2xl mx-auto px-2">
             {/* Offset gold corner frames */}
@@ -640,8 +611,12 @@ const HotelPage = () => {
       {/* ===== Looping Cinematic Video (replaces old static picture after Explore Experiences) ===== */}
       {hotel.id === "evara" && (
         <FadeSection>
-          <section className="section-padding" style={{ background: "hsl(var(--background))" }}>
-            <div className="max-w-6xl mx-auto">
+          <section className="section-padding relative overflow-hidden" style={{ background: "hsl(var(--background))" }}>
+            <div aria-hidden className="absolute inset-0 pointer-events-none">
+              <div className="absolute -top-48 -right-52 w-[38rem] h-[38rem] rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.16) 0%, transparent 65%)" }} />
+              <div className="absolute top-[20%] -right-20 w-72 h-72 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.15)" }} />
+            </div>
+            <div className="relative max-w-6xl mx-auto">
               <SectionHeader eyebrow="A Glimpse Inside" title="Step Into" accent="Evara" className="mb-8" />
               <div className="relative">
                 <LoopVideo src={stepIntoVideoUrl} className="rounded-2xl shadow-2xl" aspectRatio="9 / 16" />
@@ -682,8 +657,12 @@ const HotelPage = () => {
 
       {/* Plan Your Stay Section — inspired by reference pic 4 */}
       <FadeSection>
-        <section className="section-padding" style={{ background: "hsl(var(--background))" }}>
-          <div className="max-w-6xl mx-auto">
+         <section className="section-padding relative overflow-hidden" style={{ background: "hsl(var(--background))" }}>
+           <div aria-hidden className="absolute inset-0 pointer-events-none">
+             <div className="absolute -top-40 -left-52 w-[42rem] h-[42rem] rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.15) 0%, transparent 65%)" }} />
+             <div className="absolute bottom-12 -left-20 w-52 h-52 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
+           </div>
+           <div className="relative max-w-6xl mx-auto">
             <SectionHeader eyebrow="The Journey" title="Plan Your" accent="Stay" className="mb-10" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
@@ -804,7 +783,12 @@ const HotelPage = () => {
       {/* Rooms & Suites — full per-room editorial sections */}
       {hotel.rooms.length > 0 && (
         <FadeSection>
-          <section id="rooms" className="section-padding">
+           <section id="rooms" className="section-padding relative overflow-hidden">
+             <div aria-hidden className="absolute inset-0 pointer-events-none">
+               <div className="absolute top-16 -right-48 w-[40rem] h-[40rem] rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.12) 0%, transparent 65%)" }} />
+               <div className="absolute top-24 -right-16 w-64 h-64 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
+             </div>
+             <div className="relative">
             <SectionHeader
               eyebrow="Accommodations"
               title="Rooms &"
@@ -825,6 +809,7 @@ const HotelPage = () => {
                 Explore All Rooms <ArrowRight className="w-3 h-3" />
               </button>
             </div>
+             </div>
           </section>
         </FadeSection>
       )}
