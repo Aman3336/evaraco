@@ -299,6 +299,31 @@ const HotelPage = () => {
         backgroundSize: '60px 60px',
       }} />
 
+      {/* Ambient ornaments — barely-visible gold glows, hairline rings, ghost monogram */}
+      <div aria-hidden className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div
+          className="absolute -top-40 -right-48 w-[38rem] h-[38rem] rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.06) 0%, transparent 65%)" }}
+        />
+        <div
+          className="absolute top-[34%] -left-52 w-[42rem] h-[42rem] rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.045) 0%, transparent 65%)" }}
+        />
+        <div
+          className="absolute -bottom-56 right-[18%] w-[46rem] h-[46rem] rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.035) 0%, transparent 60%)" }}
+        />
+        <div className="absolute top-[10%] right-[5%] w-72 h-72 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.05)" }} />
+        <div className="absolute top-[10%] right-[5%] w-72 h-72 scale-[1.4] rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.035)" }} />
+        <div className="absolute bottom-[6%] left-[3%] w-52 h-52 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.04)" }} />
+        <span
+          className="absolute bottom-[3%] right-[1%] font-display italic leading-none select-none"
+          style={{ fontSize: "clamp(11rem, 30vw, 26rem)", color: "hsl(var(--gold) / 0.035)", fontWeight: 300 }}
+        >
+          {hotel.name.charAt(0)}
+        </span>
+      </div>
+
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
@@ -493,7 +518,14 @@ const HotelPage = () => {
 
       {/* About — Modernist gold-framed welcome card (futuristic redesign) */}
       <FadeSection>
-        <section id="about" className="section-padding pt-0">
+        <section id="about" className="section-padding pt-0 relative overflow-hidden">
+          {/* Faint ornaments behind the welcome card */}
+          <div aria-hidden className="absolute inset-0 pointer-events-none">
+            <div className="absolute -top-16 -left-20 w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.05) 0%, transparent 65%)" }} />
+            <div className="absolute -bottom-20 -right-24 w-96 h-96 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.04) 0%, transparent 65%)" }} />
+            <div className="absolute top-8 left-6 w-40 h-40 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.05)" }} />
+            <div className="absolute bottom-10 right-8 w-28 h-28 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.045)" }} />
+          </div>
           <div className="relative max-w-2xl mx-auto px-2">
             {/* Offset gold corner frames */}
             <span className="absolute -top-2 -left-2 w-12 h-12 border-t border-l pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
@@ -802,7 +834,15 @@ const HotelPage = () => {
 
       {/* Amenities */}
       <FadeSection>
-        <section id="amenities" className="section-padding bg-secondary">
+        <section id="amenities" className="section-padding bg-secondary relative overflow-hidden">
+          {/* Faint ornaments behind the amenity grid */}
+          <div aria-hidden className="absolute inset-0 pointer-events-none">
+            <div className="absolute -top-24 right-[10%] w-96 h-96 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.045) 0%, transparent 65%)" }} />
+            <div className="absolute -bottom-28 left-[6%] w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.035) 0%, transparent 65%)" }} />
+            <div className="absolute top-10 left-[4%] w-32 h-32 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.05)" }} />
+            <div className="absolute bottom-12 right-[5%] w-24 h-24 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.045)" }} />
+          </div>
+          <div className="relative">
           <SectionHeader eyebrow="Curated Experience" title="Hotel" accent="Amenities" className="mb-10" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 md:gap-3 max-w-4xl mx-auto">
@@ -823,6 +863,7 @@ const HotelPage = () => {
               </motion.div>
 
             ))}
+          </div>
           </div>
         </section>
       </FadeSection>
