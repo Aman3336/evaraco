@@ -10,6 +10,8 @@ export const Route = createFileRoute("/hotel/$id/")({
         content: "Explore rooms, dining, banquets and experiences at this Evara Group property in Darbhanga, Bihar.",
       },
       { property: "og:title", content: "Evara Hotels | Stay with The Evara Group" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Explore rooms, dining, banquets and experiences at this Evara Group property.",

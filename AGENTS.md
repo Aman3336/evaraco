@@ -13,3 +13,4 @@
 - Pages live in `src/pages` and are mounted by thin route files in `src/routes` — keeps the imported codebase close to its original structure.
 - Page/component code imports routing helpers from `@/lib/router-compat` (a React Router-shaped wrapper over TanStack Router) so imported code stays unchanged.
 - The AI stay matcher runs as a server route at `src/routes/api/public/stay-match.ts` (replaces the original edge function).
+- The hotel hero uses its own generated golden-hour image as the default but keeps the existing admin media override; this preserves media editing without changing other hotel imagery.

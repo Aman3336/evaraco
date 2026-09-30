@@ -8,7 +8,7 @@ import { format } from "date-fns";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { hotels } from "@/data/hotels";
-import { ArrowLeft, Star, X, Waves, Sparkles, UtensilsCrossed, TreePalm, Dumbbell, Wine, Car, Phone, Wifi, ArrowRight, Mail, Instagram, Coffee, Gamepad2, ParkingCircle, Droplets, Scissors, Menu, ArrowUpRight, MapPin, Clock, CheckCircle2, CalendarIcon, User, Send } from "lucide-react";
+import { ArrowLeft, Star, X, Waves, Sparkles, UtensilsCrossed, TreePalm, Dumbbell, Wine, Car, Phone, Wifi, ArrowRight, Mail, Instagram, Coffee, Gamepad2, ParkingCircle, Droplets, Scissors, Menu, ArrowUpRight, MapPin, Clock, CheckCircle2, CalendarIcon, User, Send, BedDouble, Flower2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -25,6 +25,7 @@ import LoopVideo from "@/components/LoopVideo";
 import RoomSection from "@/components/RoomSection";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import { galleryLoopVideo } from "@/data/hotels";
+import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -188,15 +189,19 @@ const HotelPage = () => {
   const navigateWithTransition = (path: string) => navigateTo(path);
   const hotel = hotels.find((h) => h.id === id);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [heroAtTop, setHeroAtTop] = useState(true);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const heroRef = useRef(null);
-  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(heroScroll, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(heroScroll, [0, 0.6], [1, 0]);
+  useEffect(() => {
+    const update = () => setHeroAtTop(window.scrollY < 48);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   // Admin overrides for main page media (always called — safe defaults when hotel missing)
-  const heroImageOverride = useMediaUrl(id || "", "hero", hotel?.heroImage || "");
+  const heroImageOverride = useMediaUrl(id || "", "hero", hotel?.id === "evara" ? goldenHourHotel : hotel?.heroImage || "");
   const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], galleryLoopVideo);
   const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || galleryLoopVideo;
 
@@ -294,7 +299,7 @@ const HotelPage = () => {
       transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
     >
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
+      <nav className={`fixed top-0 left-0 right-0 z-50 glass-nav ${heroAtTop ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
           <button onClick={() => navigateWithTransition("/")} className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
             <ArrowLeft className="w-4 h-4" />
@@ -356,128 +361,46 @@ const HotelPage = () => {
         </AnimatePresence>
       </nav>
 
-      {/* ===== EDITORIAL HERO — responsive split layout ===== */}
-      <section ref={heroRef} className="relative w-full overflow-hidden bg-background pt-16 md:pt-20 hero-frame">
-        {/* Subtle gold pattern wash */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8860B' stroke-width='0.5'/%3E%3C/svg%3E")`,
-          backgroundSize: '60px 60px',
-        }} />
-
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Image — portrait shown in full, never cropped */}
-            <motion.div
-              className="lg:col-span-7 order-1 relative"
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <div className="relative w-full mx-auto" style={{ maxWidth: "min(100%, 640px)" }}>
-                {/* Gold frame accents */}
-                <div className="absolute -inset-2 sm:-inset-3 border border-[hsl(var(--gold)/0.35)] pointer-events-none" />
-                <div className="absolute -top-3 -left-3 w-8 h-8 sm:w-10 sm:h-10 border-l-2 border-t-2 border-[hsl(var(--gold))] pointer-events-none" />
-                <div className="absolute -bottom-3 -right-3 w-8 h-8 sm:w-10 sm:h-10 border-r-2 border-b-2 border-[hsl(var(--gold))] pointer-events-none" />
-
-                <motion.div className="relative overflow-hidden bg-[hsl(var(--muted))]" style={{ y: heroY }}>
-                  <img
-                    src={heroImageOverride || hotel.heroImage}
-                    alt={`${hotel.name} — facade`}
-                    className="block w-full h-auto object-cover object-center"
-                    style={{ aspectRatio: "4 / 5" }}
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
-                </motion.div>
-
-                {/* Floating rating plate */}
-                <motion.div
-                  className="absolute -bottom-5 left-1/2 -translate-x-1/2 lg:left-auto lg:right-4 lg:translate-x-0 flex items-center gap-2 px-4 py-2 bg-background border border-[hsl(var(--gold)/0.4)] shadow-lg"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8, duration: 0.6 }}
-                >
-                  {Array.from({ length: hotel.rating }).map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-current" style={{ color: "hsl(var(--gold))" }} />
+      {/* Hotel Evara editorial hero */}
+      <section ref={heroRef} className="evara-hero" aria-label={`${hotel.name} introduction`}>
+        <div className="evara-hero__visual">
+          <img className="evara-hero__image" src={heroImageOverride || goldenHourHotel} alt={`${hotel.name} exterior at golden hour`} loading="eager" decoding="async" />
+          <header className="evara-hero__header">
+            <Button variant="ghost" className="evara-hero__brand" onClick={() => navigateWithTransition("/")} aria-label="Hotel Evara — home">
+              <span className="evara-hero__monogram" aria-hidden="true">E</span><span>{hotel.name}</span>
+            </Button>
+            <Button variant="ghost" className="evara-hero__menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
+              {menuOpen ? <X /> : <Menu />}
+            </Button>
+            <AnimatePresence>
+              {menuOpen && (
+                <motion.div className="evara-hero__menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+                  {["About", "Experience", "Rooms", "Gallery", "Booking", "Amenities"].map((item) => (
+                    <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
                   ))}
-                  <span className="text-[9px] tracking-[0.3em] uppercase font-body text-muted-foreground ml-1" style={{ fontWeight: 400 }}>Est. 2024</span>
                 </motion.div>
-              </div>
-            </motion.div>
-
-            {/* Content */}
-            <motion.div
-              className="lg:col-span-5 order-2 text-center lg:text-left"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
-                <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.75)" }} />
-                <span className="text-[10px] tracking-[0.45em] uppercase font-body" style={{ color: "hsl(var(--gold))", fontWeight: 400 }}>
-                  {hotel.tagline}
-                </span>
-                <span className="h-px w-10 lg:hidden" style={{ background: "hsl(var(--gold) / 0.75)" }} />
-              </div>
-
-              <h1
-                className="font-display text-foreground leading-[1.02] tracking-wide"
-                style={{
-                  fontWeight: 300,
-                  fontSize: "clamp(1.85rem, 5.4vw, 4rem)",
-                }}
-              >
-                {hotel.name}
-              </h1>
-
-              <div className="mt-4 sm:mt-5 flex items-start justify-center lg:justify-start gap-2 text-muted-foreground max-w-md mx-auto lg:mx-0">
-                <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style={{ color: "hsl(var(--gold))" }} />
-                <span
-                  className="font-body tracking-wide leading-relaxed"
-                  style={{ fontWeight: 300, fontSize: "clamp(10.5px, 1.4vw, 13px)" }}
-                >
-                  {hotel.address}
-                </span>
-              </div>
-
-              <p
-                className="mt-5 sm:mt-6 text-muted-foreground/90 leading-relaxed font-body max-w-md mx-auto lg:mx-0"
-                style={{ fontWeight: 300, fontSize: "clamp(13px, 1.55vw, 15px)" }}
-              >
-                A boutique five-star retreat in the heart of Darbhanga, pairing modern elegance with warm Bihari hospitality.
-              </p>
-
-              <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
-                <a
-                  href="#booking"
-                  className="luxe-shimmer inline-flex items-center gap-2 transition-all duration-300 hover:opacity-90 font-body"
-                  style={{
-                    background: "hsl(var(--gold))",
-                    color: "hsl(var(--background))",
-                    fontWeight: 400,
-                    padding: "clamp(10px, 1.2vw, 14px) clamp(20px, 2.4vw, 28px)",
-                    fontSize: "clamp(9px, 1.05vw, 10.5px)",
-                    letterSpacing: "0.28em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Reserve a Stay <ArrowRight className="w-3 h-3" />
-                </a>
-                <a
-                  href="#about"
-                  className="btn-ghost-line"
-                  style={{
-                    padding: "clamp(10px, 1.2vw, 14px) clamp(20px, 2.4vw, 28px)",
-                    fontSize: "clamp(9px, 1.05vw, 10.5px)",
-                  }}
-                >
-                  Discover
-                </a>
-              </div>
-
-            </motion.div>
+              )}
+            </AnimatePresence>
+          </header>
+          <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
+            <span className="evara-hero__top-line" aria-hidden="true" />
+            <h1><span>Hotel</span> <em>Evara</em></h1>
+            <p>WHERE COMFORT MEETS ELEGANCE</p>
+            <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
+          </motion.div>
+        </div>
+        <div className="evara-hero__details">
+          <div className="evara-hero__features">
+            {[
+              { icon: Star, label: "Luxury Hotel" },
+              { icon: BedDouble, label: "Premium Rooms" },
+              { icon: UtensilsCrossed, label: "Fine Dining" },
+              { icon: Flower2, label: "Modern Amenities" },
+            ].map(({ icon: Icon, label }) => (
+              <div className="evara-hero__feature" key={label}><Icon aria-hidden="true" strokeWidth={1.3} /><span>{label}</span></div>
+            ))}
           </div>
+          <div className="evara-hero__address"><span aria-hidden="true" /><MapPin aria-hidden="true" strokeWidth={1.5} /><p>{hotel.address}</p><span aria-hidden="true" /></div>
         </div>
       </section>
 
