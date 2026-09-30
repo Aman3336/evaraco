@@ -62,6 +62,54 @@ export type Database = {
         }
         Relationships: []
       }
+      reservation_requests: {
+        Row: {
+          check_in: string
+          check_out: string
+          created_at: string
+          email: string
+          guest_name: string
+          guests: number
+          hotel_id: string
+          id: string
+          message: string | null
+          phone: string
+          room_type: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          check_in: string
+          check_out: string
+          created_at?: string
+          email: string
+          guest_name: string
+          guests: number
+          hotel_id: string
+          id?: string
+          message?: string | null
+          phone: string
+          room_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          check_in?: string
+          check_out?: string
+          created_at?: string
+          email?: string
+          guest_name?: string
+          guests?: number
+          hotel_id?: string
+          id?: string
+          message?: string | null
+          phone?: string
+          room_type?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       room_pricing: {
         Row: {
           display_price: string | null

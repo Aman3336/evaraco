@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -16,6 +17,7 @@ import {
   CheckCircle2, BedDouble, Users, Sparkles, MapPin,
 } from "lucide-react";
 import type { HotelRoom } from "@/data/hotels";
+import { submitReservation } from "@/lib/reservations.functions";
 
 const stayDetailsSchema = z.object({
   roomType: z.string().min(1, "Please select a room type"),
@@ -25,20 +27,22 @@ const stayDetailsSchema = z.object({
 const guestDetailsSchema = z.object({
   name: z.string().trim().min(2, "Name is required").max(100),
   email: z.string().trim().email("Please enter a valid email").max(255),
-  phone: z.string().trim().min(10, "Please enter a valid phone number").max(15),
+  phone: z.string().trim().regex(/^\+?[\d\s()-]{10,20}$/, "Please enter a valid phone number"),
   message: z.string().trim().max(500).optional(),
 });
 
 type GuestValues = z.infer<typeof guestDetailsSchema>;
 
 interface ReserveFlowProps {
+  hotelId: string;
   hotelName: string;
   rooms: HotelRoom[];
 }
 
 const STEPS = ["Stay", "Guest", "Confirm"] as const;
 
-const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
+const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
+  const saveReservation = useServerFn(submitReservation);
   const [step, setStep] = useState(0);
   const [checkIn, setCheckIn] = useState<Date>();
   const [checkOut, setCheckOut] = useState<Date>();
@@ -46,6 +50,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
   const [guests, setGuests] = useState<number>(2);
   const [guest, setGuest] = useState<GuestValues | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const { register, handleSubmit, formState: { errors } } = useForm<GuestValues>({
     resolver: zodResolver(guestDetailsSchema),
@@ -59,6 +64,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
     if (!checkIn) return toast.error("Select a check-in date");
     if (!checkOut) return toast.error("Select a check-out date");
     if (checkOut <= checkIn) return toast.error("Check-out must be after check-in");
+    if (differenceInCalendarDays(checkOut, checkIn) > 30) return toast.error("Select a stay of up to 30 nights");
     const r = stayDetailsSchema.safeParse({ roomType, guests });
     if (!r.success) return toast.error(r.error.issues[0].message);
     setStep(1);
@@ -69,9 +75,26 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
     setStep(2);
   };
 
-  const handleConfirm = () => {
-    setConfirmed(true);
-    toast.success(`Reservation request sent — we'll contact you shortly, ${guest?.name}.`);
+  const handleConfirm = async () => {
+    if (submitting || !guest || !checkIn || !checkOut || !selectedRoom) return;
+    setSubmitting(true);
+    try {
+      await saveReservation({ data: {
+        hotelId: hotelId as "evara",
+        roomType: selectedRoom.name as "Premium Room" | "Deluxe Room" | "Executive Room" | "Twin Deluxe Room" | "Suite Room",
+        checkIn: format(checkIn, "yyyy-MM-dd"),
+        checkOut: format(checkOut, "yyyy-MM-dd"),
+        guests,
+        ...guest,
+        message: guest.message ?? "",
+      } });
+      setConfirmed(true);
+      toast.success("Reservation request received. Please await the hotel's confirmation.");
+    } catch {
+      toast.error("Your request could not be saved. Please try again or call the hotel.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const reset = () => {
@@ -324,7 +347,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
                   </div>
 
                   <p className="text-[10px] text-muted-foreground/85 font-body leading-relaxed text-center" style={{ fontWeight: 300 }}>
-                    A concierge will personally confirm your reservation within 24 hours. No payment is taken at this step.
+                     The hotel will contact you to confirm availability and rates. No payment is taken at this step.
                   </p>
 
                   <div className="flex items-center justify-between">
@@ -338,12 +361,13 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
                     <motion.button
                       type="button"
                       onClick={handleConfirm}
+                      disabled={submitting}
                       className="luxe-shimmer px-8 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2"
                       style={{ background: "hsl(var(--gold))", color: "hsl(var(--background))", fontWeight: 500 }}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
-                      Confirm Reservation <Send className="w-3 h-3" />
+                       {submitting ? "Sending…" : "Send Request"} <Send className="w-3 h-3" />
                     </motion.button>
                   </div>
                 </div>
@@ -376,7 +400,7 @@ const ReserveFlow = ({ hotelName, rooms }: ReserveFlowProps) => {
                     Thank you, <span className="italic" style={{ color: "hsl(var(--gold))" }}>{guest?.name?.split(" ")[0]}</span>
                   </h3>
                   <p className="text-sm text-muted-foreground font-body max-w-sm mx-auto leading-relaxed" style={{ fontWeight: 300 }}>
-                    A confirmation has been sent to <span className="text-foreground">{guest?.email}</span>. Our concierge will follow up shortly to finalize your stay at {hotelName}.
+                     Your request for {hotelName} has been received. The hotel will contact you at <span className="text-foreground">{guest?.email}</span> to confirm availability and rates.
                   </p>
 
                   <button

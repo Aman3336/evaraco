@@ -387,6 +387,7 @@ const HotelPage = () => {
             <h1><span>Hotel</span> <em>Evara</em></h1>
             <p>WHERE COMFORT MEETS ELEGANCE</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
+            <Button asChild className="evara-hero__reserve"><a href="#booking">Reserve a Stay <ArrowRight aria-hidden="true" /></a></Button>
           </motion.div>
         </div>
         <div className="evara-hero__details">
@@ -509,13 +510,12 @@ const HotelPage = () => {
                   transition={{ duration: 0.7, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
                   className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4"
                 >
-                  <a
-                    href="#booking"
+                   <Button asChild
                     className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] hover:opacity-90"
                     style={{ background: "hsl(var(--foreground))", color: "hsl(var(--gold))", fontWeight: 500, border: "1px solid hsl(var(--foreground))" }}
                   >
-                    Reserve a Stay <ArrowRight className="w-3 h-3" />
-                  </a>
+                     <a href="#booking">Reserve a Stay <ArrowRight className="w-3 h-3" /></a>
+                   </Button>
                   <a
                     href="#experience"
                     className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 text-foreground transition-all duration-300 active:scale-[0.98] hover:opacity-80"
@@ -804,16 +804,16 @@ const HotelPage = () => {
 
       {/* Reserve Flow */}
       <FadeSection>
-        <section id="booking" className="section-padding">
+        <section id="booking" className="section-padding scroll-mt-16">
           <div className="max-w-4xl mx-auto">
             <SectionHeader
               eyebrow="Reservations"
               title="Reserve Your"
               accent="Stay"
-              subtitle="Three quiet steps. Personally confirmed by our concierge within 24 hours."
+              subtitle="Three quiet steps. Our team will contact you to confirm availability."
               className="mb-10"
             />
-            <ReserveFlow hotelName={hotel.name} rooms={hotel.rooms} />
+            <ReserveFlow hotelId={hotel.id} hotelName={hotel.name} rooms={hotel.rooms} />
           </div>
         </section>
       </FadeSection>

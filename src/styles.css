@@ -949,6 +949,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 .evara-hero__visual::after {
   content: "";
@@ -1020,6 +1022,20 @@
 .evara-hero__ornament span:last-child { width: 3.5rem; }
 .evara-hero__ornament span:not(:nth-child(2)) { height: 1px; background: hsl(var(--gold) / .62); }
 .evara-hero__ornament span:nth-child(2) { font-size: .75rem; line-height: 1; }
+.evara-hero__reserve {
+  display: inline-flex;
+  gap: .7rem;
+  margin-top: 1.3rem;
+  padding: .65rem 1rem;
+  height: auto;
+  border-radius: 0;
+  font: 500 .72rem/1.3 var(--font-body);
+  text-transform: uppercase;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.evara-hero__reserve svg { width: .85rem; height: .85rem; }
+.evara-hero__reserve:hover { background: hsl(var(--primary)); }
 .evara-hero__details {
   position: relative;
   z-index: 1;
@@ -1044,7 +1060,7 @@
 }
 .evara-hero__feature + .evara-hero__feature { border-left: 1px solid hsl(var(--gold) / .35); }
 .evara-hero__feature svg { width: clamp(1.3rem, 3.3vw, 2rem); height: clamp(1.3rem, 3.3vw, 2rem); color: hsl(var(--gold-dark)); }
-.evara-hero__feature span { font: 500 clamp(.48rem, 1.55vw, .86rem)/1.3 var(--font-editorial); text-transform: uppercase; }
+.evara-hero__feature span { font: 500 clamp(.58rem, 1.55vw, .86rem)/1.3 var(--font-editorial); text-transform: uppercase; }
 .evara-hero__address {
   display: flex;
   align-items: center;
@@ -1072,7 +1088,10 @@
     right: 0;
     width: 72%;
     object-position: center 75%;
-    mask-image: linear-gradient(90deg, transparent, black 28%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%), linear-gradient(to right, transparent, #000 28%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%), linear-gradient(to right, transparent, #000 28%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
   .evara-hero__copy { top: 29%; }
   .evara-hero__copy h1 { font-size: clamp(4rem, 7vw, 7rem); }
