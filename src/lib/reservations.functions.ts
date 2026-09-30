@@ -11,7 +11,6 @@ const requestSchema = z.object({
   email: z.email().max(255),
   phone: z.string().trim().regex(/^\+?[\d\s()-]{10,20}$/),
   message: z.string().trim().max(500),
-  website: z.string().max(0),
 });
 
 export const submitReservation = createServerFn({ method: "POST" })
