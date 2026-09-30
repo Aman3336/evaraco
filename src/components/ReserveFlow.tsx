@@ -27,7 +27,7 @@ const stayDetailsSchema = z.object({
 const guestDetailsSchema = z.object({
   name: z.string().trim().min(2, "Name is required").max(100),
   email: z.string().trim().email("Please enter a valid email").max(255),
-  phone: z.string().trim().min(10, "Please enter a valid phone number").max(15),
+  phone: z.string().trim().regex(/^\+?[\d\s()-]{10,20}$/, "Please enter a valid phone number"),
   message: z.string().trim().max(500).optional(),
 });
 
@@ -64,6 +64,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
     if (!checkIn) return toast.error("Select a check-in date");
     if (!checkOut) return toast.error("Select a check-out date");
     if (checkOut <= checkIn) return toast.error("Check-out must be after check-in");
+    if (differenceInCalendarDays(checkOut, checkIn) > 30) return toast.error("Select a stay of up to 30 nights");
     const r = stayDetailsSchema.safeParse({ roomType, guests });
     if (!r.success) return toast.error(r.error.issues[0].message);
     setStep(1);
