@@ -11,6 +11,8 @@ export const Route = createFileRoute("/")({
           "Discover The Evara Group's refined hotels, resorts and hospitality experiences in Darbhanga, Bihar.",
       },
       { property: "og:title", content: "The Evara Group | Hotels, Resorts & Experiences" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Discover refined Evara hotels, resorts and hospitality experiences in Darbhanga, Bihar.",
