@@ -1,0 +1,1 @@
+CREATE POLICY "Only service process accesses reservations" ON public.reservation_requests FOR ALL TO service_role USING (true) WITH CHECK (true);
