@@ -4,11 +4,11 @@ import { z } from "zod";
 const requestSchema = z.object({
   hotelId: z.literal("evara"),
   roomType: z.enum(["Premium Room", "Deluxe Room", "Executive Room", "Twin Deluxe Room", "Suite Room"]),
-  checkIn: z.iso.date(),
-  checkOut: z.iso.date(),
+  checkIn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  checkOut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   guests: z.number().int().min(1).max(8),
   name: z.string().trim().min(2).max(100),
-  email: z.email().max(255),
+  email: z.string().trim().email().max(255),
   phone: z.string().trim().regex(/^\+?[\d\s()-]{10,20}$/),
   message: z.string().trim().max(500),
 });
