@@ -804,7 +804,7 @@ const HotelPage = () => {
 
       {/* Reserve Flow */}
       <FadeSection>
-        <section id="booking" className="section-padding">
+        <section id="booking" className="section-padding scroll-mt-16">
           <div className="max-w-4xl mx-auto">
             <SectionHeader
               eyebrow="Reservations"
