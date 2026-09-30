@@ -1066,9 +1066,16 @@
   .evara-hero__address p { max-width: 17rem; }
 }
 @media (min-width: 768px) {
-  .evara-hero__visual { aspect-ratio: auto; height: min(80vh, 58rem); min-height: 38rem; }
-  .evara-hero__image { object-position: center 54%; }
+  .evara-hero__visual { aspect-ratio: auto; height: min(85vh, 52rem); min-height: 40rem; }
+  .evara-hero__image {
+    position: absolute;
+    right: 0;
+    width: 72%;
+    object-position: center 75%;
+    mask-image: linear-gradient(90deg, transparent, black 28%);
+  }
   .evara-hero__copy { top: 29%; }
+  .evara-hero__copy h1 { font-size: clamp(4rem, 7vw, 7rem); }
   .evara-hero__details { padding-block: 1.8rem 2rem; }
 }
 .section-padding { position: relative; }
