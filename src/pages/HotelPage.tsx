@@ -810,7 +810,7 @@ const HotelPage = () => {
               eyebrow="Reservations"
               title="Reserve Your"
               accent="Stay"
-              subtitle="Three quiet steps. Personally confirmed by our concierge within 24 hours."
+              subtitle="Three quiet steps. Our team will contact you to confirm availability."
               className="mb-10"
             />
             <ReserveFlow hotelId={hotel.id} hotelName={hotel.name} rooms={hotel.rooms} />

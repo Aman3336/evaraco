@@ -14,7 +14,7 @@ const requestSchema = z.object({
 });
 
 export const submitReservation = createServerFn({ method: "POST" })
-  .inputValidator((data) => requestSchema.parse(data))
+  .validator((data) => requestSchema.parse(data))
   .handler(async ({ data }) => {
     const today = new Date().toISOString().slice(0, 10);
     const nights = Math.round((Date.parse(data.checkOut) - Date.parse(data.checkIn)) / 86400000);
