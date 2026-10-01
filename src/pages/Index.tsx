@@ -7,6 +7,8 @@ import LuxuryOrnament from "@/components/LuxuryOrnament";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
 import StayMatcher from "@/components/home/StayMatcher";
+import { Button } from "@/components/ui/button";
+import collectionArchitecture from "@/assets/evara-collection-architecture.jpg";
 
 // Staggered card component with scroll-triggered animation
 const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; index: number; onClickHotel: (hotel: typeof hotels[0]) => void }) => {
@@ -326,60 +328,37 @@ const Index = () => {
         </AnimatePresence>
       </motion.nav>
 
-      {/* ===== HERO SECTION — White theme matching reference ===== */}
+      {/* ===== COLLECTION HERO ===== */}
       <motion.section
-        className="relative min-h-[50vh] md:min-h-[60vh] flex items-center pt-14 md:pt-16"
-        style={{ background: "hsl(var(--background))" }}
+        className="collection-hero"
         initial={{ opacity: 0 }}
         animate={introComplete ? { opacity: 1 } : {}}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        {/* Subtle grid pattern like reference */}
-        <div className="absolute inset-0" style={{
-          backgroundImage: `linear-gradient(hsl(var(--border) / 0.25) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.25) 1px, transparent 1px)`,
-          backgroundSize: "120px 120px",
-        }} />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-14 py-24 md:py-0">
+        <img className="collection-hero__image" src={collectionArchitecture} alt="Modern Evara-inspired architecture beyond a gilded arch" width={1024} height={1536} fetchPriority="high" />
+        <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
+        <div className="collection-hero__content">
           <motion.div
+            className="collection-hero__copy"
             initial={{ opacity: 0, y: 30 }}
             animate={introComplete ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
           >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-px" style={{ background: "hsl(var(--muted-foreground) / 0.3)" }} />
-              <span className="text-[9px] tracking-[0.4em] uppercase text-muted-foreground/75 font-body" style={{ fontWeight: 400 }}>
-                The Evara Collection
-              </span>
+            <div className="collection-hero__eyebrow">
+              <span aria-hidden="true" /> The Evara Collection
             </div>
-
-            <h1 className="font-display tracking-wide leading-[1.08]" style={{ fontWeight: 300 }}>
-              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground block">Where </span>
-              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl italic block" style={{ color: "hsl(var(--gold))" }}>Luxury</span>
-              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground block">Meets Legacy</span>
+            <h1 className="collection-hero__title">
+              <span>Where</span>
+              <em>Luxury</em>
+              <span>Meets Legacy</span>
             </h1>
-
-            <p className="mt-7 max-w-md text-sm md:text-base leading-relaxed font-body text-muted-foreground" style={{ fontWeight: 300 }}>
+            <span className="collection-hero__rule" aria-hidden="true" />
+            <p className="collection-hero__description">
               Three extraordinary hotels, one defining philosophy — every stay is a story written in gold, silence, and pure indulgence.
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 mt-9">
-              <a
-                href="#properties"
-                className="luxe-shimmer px-8 py-3.5 bg-foreground text-background text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 hover:bg-foreground/90 transition-colors"
-                style={{ fontWeight: 500 }}
-              >
-                Explore Hotels <ArrowRight className="w-3 h-3" />
-              </a>
-
-              <a
-                href="#properties"
-                className="px-6 py-3.5 text-[9px] tracking-[0.25em] uppercase font-body inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-                style={{ fontWeight: 400 }}
-              >
-                Discover More <ArrowRight className="w-3 h-3" />
-              </a>
-            </div>
+            <Button asChild variant="outline" className="collection-hero__button">
+              <a href="#properties"><span>Explore the Collection</span><span className="collection-hero__button-icon"><ArrowRight aria-hidden="true" /></span></a>
+            </Button>
           </motion.div>
         </div>
       </motion.section>
