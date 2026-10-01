@@ -1,0 +1,6 @@
+- [ ] Home opening: replace Explore with luxury amenity details.
+- [ ] Destinations: faint line artwork, refined heading and slightly larger actions.
+- [ ] Hotel: transparent Reserve, overlapping feature strip, open welcome composition.
+- [ ] Step Into Evara: smaller left video and right copy/action, including mobile.
+- [ ] Rooms: remove descriptions and galleries, show four icon amenities.
+- [ ] Verify mobile and desktop layouts and navigation.
