@@ -9,6 +9,7 @@ import HotelShowcase from "@/components/home/HotelShowcase";
 import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
 import collectionArchitecture from "@/assets/evara-collection-architecture.jpg";
+import stoneFloor from "@/assets/evara-stone-floor.png.asset.json";
 
 // Staggered card component with scroll-triggered animation
 const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; index: number; onClickHotel: (hotel: typeof hotels[0]) => void }) => {
@@ -235,18 +236,18 @@ const Index = () => {
       <motion.nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          background: scrolled ? "hsl(var(--background) / 0.97)" : "hsl(var(--background) / 0.85)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
+           background: scrolled ? "hsl(var(--background) / 0.97)" : "transparent",
+           backdropFilter: scrolled ? "blur(20px)" : "none",
+           WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
           borderBottom: scrolled ? "1px solid hsl(var(--border) / 0.3)" : "1px solid transparent",
         }}
         initial={{ y: -80 }}
         animate={introComplete ? { y: 0 } : { y: -80 }}
         transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 flex items-center justify-between h-14 md:h-16">
-          {/* Logo left — matching reference: EVARA in black, Co. in gold */}
-          <div className="flex items-center gap-1">
+         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 md:px-10 flex items-center justify-end h-14 md:h-16">
+           {/* Centered wordmark */}
+           <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1 whitespace-nowrap">
             <span className="text-base sm:text-lg tracking-[0.25em] uppercase font-display" style={{ fontWeight: 400, color: "hsl(var(--foreground))" }}>
               EVARA
             </span>
@@ -337,6 +338,7 @@ const Index = () => {
       >
         <img className="collection-hero__image" src={collectionArchitecture} alt="Modern Evara-inspired architecture beyond a gilded arch" width={1024} height={1536} fetchPriority="high" />
         <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
+         <img className="collection-hero__stone" src={stoneFloor.url} alt="" aria-hidden="true" width={685} height={550} />
         <div className="collection-hero__content">
           <motion.div
             className="collection-hero__copy"
