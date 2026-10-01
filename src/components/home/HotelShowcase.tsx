@@ -56,7 +56,6 @@ function HotelEditorialRow({
         </div>
         <h3>{copy.name}</h3>
         <p className="hotel-editorial-tagline">{copy.tagline}</p>
-        <p className="hotel-editorial-location"><MapPin aria-hidden /> {hotel.id === "evara-exotica" ? "Location to be announced" : "Darbhanga, Bihar"}</p>
         <div className="hotel-editorial-action">
           <Button
             type="button"
