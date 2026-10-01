@@ -752,7 +752,7 @@
   max-width: 86rem;
   margin: 0 auto;
   display: grid;
-  gap: clamp(4.5rem, 11vw, 9rem);
+  gap: clamp(3.25rem, 7vw, 5.5rem);
 }
 .hotel-editorial-row {
   min-height: clamp(22rem, 38vw, 34rem);
