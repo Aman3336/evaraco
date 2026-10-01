@@ -715,7 +715,7 @@
   background-size: 80px 80px;
   mask-image: linear-gradient(to bottom, transparent, black 16%, black 85%, transparent);
 }
-.hotel-editorial-section::after { content: ""; position: absolute; inset: 4rem -18% auto; height: 90rem; pointer-events: none; opacity: .12; background: repeating-radial-gradient(ellipse 54% 35% at 55% 24%, transparent 0 65px, hsl(var(--gold-dark)) 66px 67px, transparent 68px 110px); mask-image: linear-gradient(to bottom, black, transparent 95%); }
+.hotel-editorial-section::after { content: ""; position: absolute; inset: 4rem -18% auto; height: 90rem; pointer-events: none; opacity: .07; background: repeating-radial-gradient(ellipse 54% 35% at 55% 24%, transparent 0 65px, hsl(var(--gold-dark)) 66px 67px, transparent 68px 110px); mask-image: linear-gradient(to bottom, black, transparent 95%); }
 .hotel-editorial-intro {
   position: relative;
   z-index: 1;
