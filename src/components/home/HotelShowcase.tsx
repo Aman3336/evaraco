@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { hotels } from "@/data/hotels";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,6 @@ function HotelEditorialRow({
         </div>
         <h3>{copy.name}</h3>
         <p className="hotel-editorial-tagline">{copy.tagline}</p>
-        <p className="hotel-editorial-location"><MapPin aria-hidden /> {hotel.id === "evara-exotica" ? "Location to be announced" : "Darbhanga, Bihar"}</p>
         <div className="hotel-editorial-action">
           <Button
             type="button"
