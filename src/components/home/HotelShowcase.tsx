@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { hotels } from "@/data/hotels";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,6 @@ function HotelEditorialRow({
         </div>
         <h3>{copy.name}</h3>
         <p className="hotel-editorial-tagline">{copy.tagline}</p>
-        <p className="hotel-editorial-location"><MapPin aria-hidden /> {hotel.id === "evara-exotica" ? "Location to be announced" : "Darbhanga, Bihar"}</p>
         <div className="hotel-editorial-action">
           <Button
             type="button"
@@ -120,7 +119,7 @@ export default function HotelShowcase({ onClickHotel }: { onClickHotel: (hotel: 
     <section id="properties" className="hotel-editorial-section">
       <div className="hotel-editorial-intro">
         <span>Our destinations</span>
-        <h2>Three expressions of Evara</h2>
+        <h2>Three expressions of <em>Evara</em></h2>
         <p>City refinement, restorative nature, and a new chapter of modern hospitality.</p>
       </div>
       <div className="hotel-editorial-list">
