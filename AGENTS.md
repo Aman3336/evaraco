@@ -15,3 +15,4 @@
 - The AI stay matcher runs as a server route at `src/routes/api/public/stay-match.ts` (replaces the original edge function).
 - The hotel hero uses its own generated golden-hour image as the default but keeps the existing admin media override; this preserves media editing without changing other hotel imagery.
 - Reservation requests are validated in a TanStack server function and stored privately with the server-only client; visitors must never be able to read guest contact details.
+- The home collection hero layers a hosted reference-derived stone/floor detail over its architecture image; keeping the overlay scoped to that hero preserves other page imagery.
