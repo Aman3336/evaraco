@@ -797,15 +797,6 @@
   letter-spacing: 0.34em;
   text-transform: uppercase;
 }
-.hotel-editorial-location {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 1.6rem;
-  color: hsl(var(--muted-foreground));
-  font-size: 0.72rem;
-}
-.hotel-editorial-location svg { width: 0.8rem; height: 0.8rem; color: hsl(var(--gold-dark)); }
 .hotel-editorial-action { display: flex; align-items: center; gap: 0.9rem; margin-top: 2rem; }
 .hotel-editorial-action > i { height: 1px; flex: 1; background: hsl(var(--border) / 0.75); }
 .hotel-editorial-arrow {
