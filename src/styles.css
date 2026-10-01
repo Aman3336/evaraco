@@ -159,7 +159,7 @@
 @media (max-width: 700px) {
   .collection-hero, .collection-hero__content { min-height: 100svh; }
   .collection-hero__image { object-position: 55% center; filter: saturate(.85) brightness(.97); }
-  .collection-hero::after { background: linear-gradient(90deg, hsl(var(--background) / .97), hsl(var(--background) / .8) 42%, transparent 72%); }
+  .collection-hero::after { background: linear-gradient(90deg, hsl(var(--background) / .98), hsl(var(--background) / .88) 48%, transparent 82%); }
   .collection-hero__stone { width: 60%; opacity: .92; }
   .collection-hero__content { align-items: flex-start; padding: max(8.5rem, 16svh) 7.5% 5rem; }
   .collection-hero__copy { width: 100%; }
