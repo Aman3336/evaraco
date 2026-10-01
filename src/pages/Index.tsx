@@ -350,16 +350,15 @@ const Index = () => {
               <span aria-hidden="true" /> The Evara Collection
             </div>
             <h1 className="collection-hero__title">
-              <span>Where</span>
+              <span>Experience the</span>
               <em>Luxury</em>
-              <span>Meets Legacy</span>
             </h1>
             <span className="collection-hero__rule" aria-hidden="true" />
             <p className="collection-hero__description">
-              Three extraordinary hotels, one defining philosophy — every stay is a story written in gold, silence, and pure indulgence.
+              Three extraordinary hotels, one philosophy of refined luxury.
             </p>
             <Button asChild variant="outline" className="collection-hero__button">
-              <a href="#properties"><span>Explore the Collection</span><span className="collection-hero__button-icon"><ArrowRight aria-hidden="true" /></span></a>
+              <a href="#properties"><span>Explore</span><span className="collection-hero__button-icon"><ArrowRight aria-hidden="true" /></span></a>
             </Button>
           </motion.div>
         </div>
