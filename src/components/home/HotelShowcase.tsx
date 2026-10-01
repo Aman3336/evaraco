@@ -119,7 +119,7 @@ export default function HotelShowcase({ onClickHotel }: { onClickHotel: (hotel: 
     <section id="properties" className="hotel-editorial-section">
       <div className="hotel-editorial-intro">
         <span>Our destinations</span>
-        <h2>Three expressions of Evara</h2>
+        <h2>Three expressions of <em>Evara</em></h2>
         <p>City refinement, restorative nature, and a new chapter of modern hospitality.</p>
       </div>
       <div className="hotel-editorial-list">
