@@ -127,7 +127,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 50%;
-  filter: saturate(.78) brightness(.91);
+  filter: saturate(.88) brightness(.96);
 }
 .collection-hero::after {
   content: "";
