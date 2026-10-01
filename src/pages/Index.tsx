@@ -8,7 +8,7 @@ import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
 import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
-import collectionArchitecture from "@/assets/evara-collection-architecture.jpg";
+import collectionHotel from "@/assets/evara-collection-hotel.jpg";
 import stoneFloor from "@/assets/evara-stone-floor.png.asset.json";
 
 // Staggered card component with scroll-triggered animation
@@ -336,7 +336,7 @@ const Index = () => {
         animate={introComplete ? { opacity: 1 } : {}}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <img className="collection-hero__image" src={collectionArchitecture} alt="Modern Evara-inspired architecture beyond a gilded arch" width={1024} height={1536} fetchPriority="high" />
+        <img className="collection-hero__image" src={collectionHotel} alt="Luxury hotel exterior at golden hour" width={1024} height={1536} fetchPriority="high" />
         <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
          <img className="collection-hero__stone" src={stoneFloor.url} alt="" aria-hidden="true" width={685} height={550} />
         <div className="collection-hero__content">
@@ -350,16 +350,15 @@ const Index = () => {
               <span aria-hidden="true" /> The Evara Collection
             </div>
             <h1 className="collection-hero__title">
-              <span>Where</span>
-              <em>Luxury</em>
-              <span>Meets Legacy</span>
+              <span>Experience</span>
+              <span>the <em>Luxury</em></span>
             </h1>
             <span className="collection-hero__rule" aria-hidden="true" />
             <p className="collection-hero__description">
-              Three extraordinary hotels, one defining philosophy — every stay is a story written in gold, silence, and pure indulgence.
+              Three extraordinary hotels. One timeless promise of luxury.
             </p>
             <Button asChild variant="outline" className="collection-hero__button">
-              <a href="#properties"><span>Explore the Collection</span><span className="collection-hero__button-icon"><ArrowRight aria-hidden="true" /></span></a>
+              <a href="#properties"><span>Explore</span><span className="collection-hero__button-icon"><ArrowRight aria-hidden="true" /></span></a>
             </Button>
           </motion.div>
         </div>
