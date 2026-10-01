@@ -157,7 +157,7 @@
 .collection-hero__button:hover .collection-hero__button-icon { background: hsl(var(--background)); color: hsl(var(--forest-deep)); }
 .collection-hero__button-icon svg { width: 1rem; height: 1rem; }
 @media (max-width: 700px) {
-  .collection-hero, .collection-hero__content { min-height: min(890px, 93svh); }
+  .collection-hero, .collection-hero__content { min-height: 100svh; }
   .collection-hero__image { object-position: 52% center; }
   .collection-hero::after { background: linear-gradient(90deg, hsl(var(--background) / .98), hsl(var(--background) / .85) 48%, transparent 83%); }
   .collection-hero__stone { width: 74%; }
@@ -165,13 +165,13 @@
   .collection-hero__copy { width: 100%; }
   .collection-hero__eyebrow { font-size: .58rem; gap: .65rem; letter-spacing: .22em; }
   .collection-hero__eyebrow span { width: 2rem; }
-  .collection-hero__title { margin-top: 2.5rem; font-size: clamp(3.3rem, 10.5vw, 5rem); }
+  .collection-hero__title { margin-top: 2.5rem; font-size: clamp(2.3rem, 8.4vw, 3.4rem); }
   .collection-hero__rule { margin: 1.6rem 0 1rem; }
-  .collection-hero__description { max-width: 17rem; font-size: .86rem; line-height: 1.7; }
+  .collection-hero__description { max-width: 11rem; font-size: .72rem; line-height: 1.65; }
   .collection-hero__button { margin-top: 1.9rem; height: 2.7rem; font-size: .54rem; }
   .collection-hero__button-icon { flex-basis: 2.1rem; height: 2.1rem; }
 }
-@media (max-width: 380px) { .collection-hero__title { font-size: 3.1rem; } .collection-hero__content { padding-left: 6%; padding-right: 6%; } }
+@media (max-width: 380px) { .collection-hero__title { font-size: 2.1rem; } .collection-hero__content { padding-left: 6%; padding-right: 6%; } }
 
 @layer components {
   .gold-divider {
