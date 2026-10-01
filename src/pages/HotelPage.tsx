@@ -24,8 +24,9 @@ import MediaGallery from "@/components/MediaGallery";
 import LoopVideo from "@/components/LoopVideo";
 import RoomSection from "@/components/RoomSection";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
-import { galleryLoopVideo } from "@/data/hotels";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
+import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
+import evaraCompatibleVideo from "@/assets/evara-video.webm.asset.json";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -202,8 +203,8 @@ const HotelPage = () => {
 
   // Admin overrides for main page media (always called — safe defaults when hotel missing)
   const heroImageOverride = useMediaUrl(id || "", "hero", hotel?.id === "evara" ? goldenHourHotel : hotel?.heroImage || "");
-  const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], galleryLoopVideo);
-  const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || galleryLoopVideo;
+  const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], evaraCompatibleVideo.url);
+  const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || evaraCompatibleVideo.url;
 
   if (!hotel) {
     return (
@@ -387,7 +388,7 @@ const HotelPage = () => {
             <h1><span>Hotel</span> <em>Evara</em></h1>
             <p>WHERE COMFORT MEETS ELEGANCE</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
-            <Button asChild className="evara-hero__reserve"><a href="#booking">Reserve a Stay <ArrowRight aria-hidden="true" /></a></Button>
+            <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
           </motion.div>
         </div>
         <div className="evara-hero__details">
@@ -411,7 +412,7 @@ const HotelPage = () => {
 
       {/* About — Modernist gold-framed welcome card (futuristic redesign) */}
       <FadeSection>
-        <section id="about" className="section-padding pt-0 relative overflow-hidden">
+        <section id="about" className="section-padding pt-0 relative overflow-hidden evara-welcome">
           {/* Faint ornaments behind the welcome card */}
           <div aria-hidden className="absolute inset-0 pointer-events-none">
             <div className="absolute -top-16 -left-20 w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.05) 0%, transparent 65%)" }} />
@@ -421,18 +422,16 @@ const HotelPage = () => {
             <div className="absolute bottom-10 right-8 w-28 h-28 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
             <span className="absolute -bottom-12 -left-6 font-display italic leading-none select-none" style={{ fontSize: "clamp(10rem, 30vw, 22rem)", color: "hsl(var(--gold) / 0.12)", fontWeight: 300 }}>{hotel.name.charAt(0)}</span>
           </div>
-          <div className="relative max-w-2xl mx-auto px-2">
+          <div className="relative max-w-3xl mx-auto px-2">
             {/* Offset gold corner frames */}
             <span className="absolute -top-2 -left-2 w-12 h-12 border-t border-l pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
             <span className="absolute -bottom-2 -right-2 w-12 h-12 border-b border-r pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
 
             <div
-              className="relative bg-background p-1"
-              style={{ boxShadow: "0 24px 60px -18px hsl(var(--gold) / 0.18)" }}
+              className="relative p-1"
             >
               <div
-                className="relative border flex flex-col items-center text-center px-6 py-9 sm:px-10 sm:py-12"
-                style={{ borderColor: "hsl(var(--gold) / 0.3)" }}
+                className="relative flex flex-col items-center text-center px-6 py-12 sm:px-10 sm:py-16 evara-welcome__inner"
               >
                 <motion.span
                   initial={{ opacity: 0, y: 14 }}
@@ -514,7 +513,7 @@ const HotelPage = () => {
                     className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] hover:opacity-90"
                     style={{ background: "hsl(var(--foreground))", color: "hsl(var(--gold))", fontWeight: 500, border: "1px solid hsl(var(--foreground))" }}
                   >
-                     <a href="#booking">Reserve a Stay <ArrowRight className="w-3 h-3" /></a>
+                     <a href="#booking">Reserve <ArrowRight className="w-3 h-3" /></a>
                    </Button>
                   <a
                     href="#experience"
@@ -534,17 +533,22 @@ const HotelPage = () => {
       {/* ===== Looping Cinematic Video (replaces old static picture after Explore Experiences) ===== */}
       {hotel.id === "evara" && (
         <FadeSection>
-          <section className="section-padding relative overflow-hidden" style={{ background: "hsl(var(--background))" }}>
+          <section className="section-padding relative overflow-hidden evara-step" style={{ background: "hsl(var(--background))" }}>
             <div aria-hidden className="absolute inset-0 pointer-events-none">
               <div className="absolute -top-48 -right-52 w-[38rem] h-[38rem] rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.16) 0%, transparent 65%)" }} />
               <div className="absolute top-[20%] -right-20 w-72 h-72 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.15)" }} />
             </div>
-            <div className="relative max-w-6xl mx-auto">
-              <SectionHeader eyebrow="A Glimpse Inside" title="Step Into" accent="Evara" className="mb-8" />
-              <div className="relative">
-                <LoopVideo src={stepIntoVideoUrl} className="rounded-2xl shadow-2xl" aspectRatio="9 / 16" />
+            <div className="relative max-w-5xl mx-auto evara-step__grid">
+              <div className="relative evara-step__media">
+                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
                 <span className="absolute -top-2 -left-2 w-10 h-10 border-t-2 border-l-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold))" }} />
                 <span className="absolute -bottom-2 -right-2 w-10 h-10 border-b-2 border-r-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold))" }} />
+              </div>
+              <div className="evara-step__copy">
+                <span className="evara-step__eyebrow">A Glimpse Inside</span>
+                <h2>Step Into <em>Evara</em></h2>
+                <p>Discover considered spaces for restful stays, memorable dining and moments worth celebrating.</p>
+                <Button asChild variant="outline" className="evara-step__action"><a href="#experience">Explore experiences <ArrowRight aria-hidden="true" /></a></Button>
               </div>
             </div>
           </section>
