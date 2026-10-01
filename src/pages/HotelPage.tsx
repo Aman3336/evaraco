@@ -26,6 +26,8 @@ import RoomSection from "@/components/RoomSection";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import { galleryLoopVideo } from "@/data/hotels";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
+import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
+import evaraCompatibleVideo from "@/assets/evara-video-compatible.mp4.asset.json";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -202,8 +204,8 @@ const HotelPage = () => {
 
   // Admin overrides for main page media (always called — safe defaults when hotel missing)
   const heroImageOverride = useMediaUrl(id || "", "hero", hotel?.id === "evara" ? goldenHourHotel : hotel?.heroImage || "");
-  const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], galleryLoopVideo);
-  const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || galleryLoopVideo;
+  const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], evaraCompatibleVideo.url);
+  const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || evaraCompatibleVideo.url;
 
   if (!hotel) {
     return (
@@ -539,7 +541,7 @@ const HotelPage = () => {
             </div>
             <div className="relative max-w-5xl mx-auto evara-step__grid">
               <div className="relative evara-step__media">
-                <LoopVideo src={stepIntoVideoUrl} className="evara-step__video" aspectRatio="9 / 16" />
+                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
                 <span className="absolute -top-2 -left-2 w-10 h-10 border-t-2 border-l-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold))" }} />
                 <span className="absolute -bottom-2 -right-2 w-10 h-10 border-b-2 border-r-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold))" }} />
               </div>

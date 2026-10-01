@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { BedDouble, Wifi, Wind, Coffee } from "lucide-react";
+import { ArrowRight, BedDouble, Wifi, Wind, Coffee } from "lucide-react";
 import { useGallery, useRoomPrice } from "@/hooks/useHotelMedia";
 
 /**
- * Per-room editorial section: title, image, description, amenities, gallery, pricing, reserve.
+ * Per-room editorial section: title, image, amenities, pricing, reserve.
  * Extracted from HotelPage so it can also be rendered on the Comfortable Rooms & Suites
  * highlight page.
  */
