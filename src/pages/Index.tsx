@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useNavigate } from "@/lib/router-compat";
 import { hotels } from "@/data/hotels";
-import { Phone, Mail, Instagram, Menu, X, ArrowRight } from "lucide-react";
+import { Phone, Mail, Instagram, Menu, X, ArrowRight, BedDouble, UtensilsCrossed, Sparkles } from "lucide-react";
 import LuxuryOrnament from "@/components/LuxuryOrnament";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
@@ -357,9 +357,11 @@ const Index = () => {
             <p className="collection-hero__description">
               Three extraordinary hotels, one philosophy of refined luxury.
             </p>
-            <Button asChild variant="outline" className="collection-hero__button">
-              <a href="#properties"><span>Explore</span><span className="collection-hero__button-icon"><ArrowRight aria-hidden="true" /></span></a>
-            </Button>
+            <div className="collection-hero__amenities" aria-label="Collection highlights">
+              <span><BedDouble aria-hidden="true" /> Refined stays</span>
+              <span><UtensilsCrossed aria-hidden="true" /> Fine dining</span>
+              <span><Sparkles aria-hidden="true" /> Curated experiences</span>
+            </div>
           </motion.div>
         </div>
       </motion.section>
