@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { hotels } from "@/data/hotels";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { Button } from "@/components/ui/button";
