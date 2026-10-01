@@ -112,6 +112,65 @@
   }
 }
 
+/* Collection opening — contained styling; other sections retain their treatment. */
+.collection-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(900px, 94svh);
+  background: hsl(var(--background));
+}
+.collection-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  filter: saturate(.78) brightness(.91);
+}
+.collection-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, hsl(var(--background) / .88), hsl(var(--background) / .34) 37%, transparent 65%);
+}
+.collection-hero__pattern { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.collection-hero__pattern span { position: absolute; display: block; width: 29%; height: 36%; border: 1px solid hsl(var(--forest-deep) / .12); border-radius: 0 0 4rem 0; }
+.collection-hero__pattern span:nth-child(1) { left: -18%; top: -12%; }
+.collection-hero__pattern span:nth-child(2) { left: 26%; top: -19%; height: 51%; border-color: hsl(var(--forest-deep) / .08); }
+.collection-hero__pattern span:nth-child(3) { left: -22%; bottom: -12%; border-radius: 4rem 4rem 0 0; }
+.collection-hero__content { position: relative; z-index: 2; display: flex; align-items: center; width: 100%; min-height: min(900px, 94svh); max-width: 1500px; margin: auto; padding: 6rem 6.5% 7rem; }
+.collection-hero__copy { width: min(100%, 690px); }
+.collection-hero__eyebrow { display: flex; align-items: center; gap: .9rem; color: hsl(var(--forest-deep)); font: 500 .7rem/1.4 var(--font-body); text-transform: uppercase; letter-spacing: .25em; }
+.collection-hero__eyebrow span { width: 3.5rem; height: 1px; background: hsl(var(--gold)); }
+.collection-hero__title { margin: 3.5rem 0 0; color: hsl(var(--forest-deep)); font: 400 clamp(5rem, 8vw, 8rem)/.86 var(--font-editorial); }
+.collection-hero__title span, .collection-hero__title em { display: block; }
+.collection-hero__title em { color: hsl(var(--gold-dark)); font-weight: 400; }
+.collection-hero__rule { display: block; width: 3.25rem; height: 1px; margin: 2rem 0 1.4rem; background: hsl(var(--gold)); }
+.collection-hero__description { max-width: 21rem; color: hsl(var(--muted-foreground)); font: 400 1rem/1.8 var(--font-body); }
+.collection-hero__button { display: inline-flex; justify-content: space-between; gap: 1.5rem; width: min(100%, 22rem); height: 3.5rem; margin-top: 2.5rem; padding: .3rem .35rem .3rem 1.4rem; border: 1px solid hsl(var(--forest-deep)); border-radius: 999px; background: hsl(var(--background) / .6); color: hsl(var(--forest-deep)); font: 500 .65rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .2em; transition: background .25s, color .25s; }
+.collection-hero__button:hover { background: hsl(var(--forest-deep)); color: hsl(var(--background)); }
+.collection-hero__button-icon { display: grid; place-items: center; flex: 0 0 2.75rem; height: 2.75rem; border-radius: 50%; background: hsl(var(--forest-deep)); color: hsl(var(--background)); }
+.collection-hero__button:hover .collection-hero__button-icon { background: hsl(var(--background)); color: hsl(var(--forest-deep)); }
+.collection-hero__button-icon svg { width: 1rem; height: 1rem; }
+@media (max-width: 700px) {
+  .collection-hero, .collection-hero__content { min-height: min(890px, 93svh); }
+  .collection-hero__image { object-position: 52% center; }
+  .collection-hero::after { background: linear-gradient(90deg, hsl(var(--background) / .91), hsl(var(--background) / .62) 48%, transparent 83%); }
+  .collection-hero__content { align-items: flex-start; padding: max(9.5rem, 18svh) 7.5% 4rem; }
+  .collection-hero__copy { width: 100%; }
+  .collection-hero__eyebrow { font-size: .58rem; gap: .65rem; letter-spacing: .22em; }
+  .collection-hero__eyebrow span { width: 2rem; }
+  .collection-hero__title { margin-top: 2.5rem; font-size: clamp(3.6rem, 12vw, 5.6rem); }
+  .collection-hero__rule { margin: 1.6rem 0 1rem; }
+  .collection-hero__description { max-width: 17rem; font-size: .86rem; line-height: 1.7; }
+  .collection-hero__button { width: min(100%, 20rem); margin-top: 1.9rem; height: 3.2rem; font-size: .57rem; }
+  .collection-hero__button-icon { flex-basis: 2.45rem; height: 2.45rem; }
+}
+@media (max-width: 380px) { .collection-hero__title { font-size: 3.25rem; } .collection-hero__content { padding-left: 6%; padding-right: 6%; } }
+
 @layer components {
   .gold-divider {
     @apply w-16 h-px mx-auto;
