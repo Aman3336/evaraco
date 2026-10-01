@@ -24,7 +24,6 @@ import MediaGallery from "@/components/MediaGallery";
 import LoopVideo from "@/components/LoopVideo";
 import RoomSection from "@/components/RoomSection";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
-import { galleryLoopVideo } from "@/data/hotels";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
 import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
 import evaraCompatibleVideo from "@/assets/evara-video-compatible.mp4.asset.json";
