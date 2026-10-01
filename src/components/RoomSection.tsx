@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import MediaGallery from "@/components/MediaGallery";
+import { BedDouble, Wifi, Wind, Coffee } from "lucide-react";
 import { useGallery, useRoomPrice } from "@/hooks/useHotelMedia";
-import { galleryLoopVideo } from "@/data/hotels";
 
 /**
  * Per-room editorial section: title, image, description, amenities, gallery, pricing, reserve.
@@ -20,12 +19,6 @@ const RoomSection = ({
   index: number;
   reserveHref?: string;
 }) => {
-  const gallery = useGallery(
-    hotelId,
-    `room-${room.key}-gallery`,
-    room.gallery || [room.image],
-    galleryLoopVideo,
-  );
   const mainImageItems = useGallery(hotelId, `room-${room.key}-main`, [room.image]);
   const mainImage = mainImageItems[0]?.url || room.image;
   const price = useRoomPrice(hotelId, room.key, {
@@ -65,24 +58,13 @@ const RoomSection = ({
           </div>
         </div>
         <div className="lg:col-span-5">
-          <p className="text-[15px] text-muted-foreground leading-[1.85] font-body" style={{ fontWeight: 300 }}>
-            {room.description}
-          </p>
-
-          <div className="mt-6">
+          <div>
             <span className="text-[9px] tracking-[0.4em] uppercase text-muted-foreground font-body">Amenities</span>
-            <div className="flex flex-wrap gap-2 mt-3">
-              {(room.amenities || room.features).map((a: string) => (
-                <span
-                  key={a}
-                  className="text-[10px] px-3 py-1.5 rounded-full font-body tracking-wide"
-                  style={{
-                    background: "hsl(var(--gold) / 0.08)",
-                    color: "hsl(var(--foreground))",
-                    border: "1px solid hsl(var(--gold) / 0.18)",
-                  }}
-                >
-                  {a}
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              {[BedDouble, Wind, Wifi, Coffee].map((Icon, i) => (
+                <span key={i} className="flex items-center gap-2 text-[11px] font-body text-foreground min-w-0">
+                  <Icon className="w-4 h-4 shrink-0 text-accent" strokeWidth={1.5} />
+                  <span>{["Comfortable bed", "Air conditioning", "Complimentary Wi-Fi", "Tea & coffee"][i]}</span>
                 </span>
               ))}
             </div>
@@ -115,9 +97,6 @@ const RoomSection = ({
         </div>
       </div>
 
-      <div className="mt-10">
-        <MediaGallery items={gallery} title={`${room.name} Gallery`} />
-      </div>
     </motion.div>
   );
 };
