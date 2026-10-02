@@ -1442,7 +1442,7 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 /* Evara identity: architectural arch, forest / ivory / muted bronze. */
 .brand-logo { display: block; width: auto; height: 3.75rem; object-fit: contain; }
 .brand-logo--light { filter: brightness(0) invert(1) sepia(.22); }
-.brand-logo--nav { height: 3.65rem; }
+.brand-logo--nav { height: 2.9rem; }
 .brand-logo--hotel { height: 2.6rem; }
 .brand-logo--footer { height: 5.2rem; }
 .brand-logo--admin { height: 2.25rem; }
@@ -1489,7 +1489,7 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 .room-page__header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid hsl(var(--gold) / .22); background: hsl(var(--background) / .94); backdrop-filter: blur(14px); }
 .room-page__header-inner { max-width: 86rem; margin: auto; padding: .3rem 4%; min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; position: relative; }
 .room-page__home-link { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.room-page__logo { height: 3.65rem; }
+.room-page__logo { height: 3rem; }
 .room-page__eyebrow,.room-page__section-label { font: 600 .64rem/1.5 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: hsl(var(--gold-dark)); }
 .room-page__opening { max-width: 90rem; margin: auto; min-height: 40rem; display: grid; grid-template-columns: 38% 62%; align-items: center; }
 .room-page__intro { padding: 4rem 7% 4rem 12%; position: relative; }

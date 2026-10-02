@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from '@tanstack/react-router';
-import { ArrowLeft, ArrowRight, BedDouble, Coffee, Wifi, Wind, Phone, CalendarDays } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BedDouble, Coffee, Wifi, Wind, Phone, CalendarDays, Sparkles, Tv, Bath, Bell, MapPin, Wine } from 'lucide-react';
 import { hotels } from '@/data/hotels';
 import { useGallery, useRoomPrice } from '@/hooks/useHotelMedia';
 import ReserveFlow from '@/components/ReserveFlow';
@@ -36,7 +36,7 @@ export default function RoomPage() {
         <div className="room-page__rates"><div><span>Single occupancy</span><strong>{price.single || price.display}</strong><small>per night</small></div><div><span>Double occupancy</span><strong>{price.double || price.display}</strong><small>per night</small></div></div>
         <div className="room-page__availability-note"><CalendarDays size={22} /><div><strong>Availability on request</strong><p>Choose your dates below. Our team will confirm availability and the final rate before your stay. No payment is taken now.</p></div></div>
       </section>
-      <section className="room-page__amenities"><div className="room-page__section-label">Considered comfort</div><h2>Made for a restful stay.</h2><div className="room-page__amenity-grid">{amenities.map((amenity, index) => { const Icon = [BedDouble, Wind, Wifi, Coffee][index % 4]; return <div key={amenity}><Icon size={19} strokeWidth={1.4} /><span>{amenity}</span></div>; })}</div></section>
+      <section className="room-page__amenities"><div className="room-page__section-label">Considered comfort</div><h2>Made for a restful stay.</h2><div className="room-page__amenity-grid">{amenities.map((amenity) => { const label = amenity.toLowerCase(); const Icon = label.includes('bed') ? BedDouble : label.includes('air') ? Wind : label.includes('wi-fi') ? Wifi : label.includes('coffee') || label.includes('tea') ? Coffee : label.includes('tv') ? Tv : label.includes('bath') ? Bath : label.includes('service') ? Bell : label.includes('view') ? MapPin : label.includes('bar') ? Wine : Sparkles; return <div key={amenity}><Icon size={19} strokeWidth={1.4} /><span>{amenity}</span></div>; })}</div></section>
       <section id="availability" className="room-page__booking"><div className="room-page__section-label">Reservations · {room.name}</div><h2>Request your stay.</h2><p>Select your preferred dates and share your details. We’ll be in touch to confirm.</p><ReserveFlow key={roomKey} hotelId={hotel.id} hotelName={hotel.name} rooms={[room]} initialRoomKey={room.key} displayedRoomPrice={price.single ?? price.display} lockRoom /></section>
     </main>
     <footer className="room-page__footer"><Link to="/"><BrandLogo className="room-page__footer-logo" light /></Link><p>{hotel.address}</p><a href="tel:+919031027961"><Phone size={14} /> +91 9031027961</a></footer>
