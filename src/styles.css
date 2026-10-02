@@ -128,12 +128,13 @@
   object-fit: cover;
   object-position: center 50%;
 }
+/* The artwork stays fully visible; only the very bottom blends into the page. */
 .collection-hero::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, hsl(var(--background)) 0%, hsl(var(--background) / .96) 26%, hsl(var(--background) / .68) 42%, transparent 64%);
+  background: linear-gradient(180deg, transparent 82%, hsl(var(--background) / .45) 100%);
 }
 .collection-hero__pattern { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .collection-hero__pattern span { position: absolute; display: block; width: 29%; height: 36%; border: 1px solid hsl(var(--forest-deep) / .12); border-radius: 0 0 4rem 0; }
@@ -163,7 +164,7 @@
 @media (max-width: 700px) {
   .collection-hero, .collection-hero__content { min-height: 100svh; }
   .collection-hero__image { object-position: 62% center; }
-  .collection-hero::after { background: linear-gradient(90deg, hsl(var(--background) / .96), hsl(var(--background) / .8) 46%, transparent 82%); }
+  .collection-hero::after { background: linear-gradient(180deg, transparent 84%, hsl(var(--background) / .4) 100%); }
   .collection-hero__content { align-items: flex-start; padding: max(9.5rem, 18svh) 7.5% 4rem; }
   .collection-hero__copy { width: 100%; }
   .collection-hero__eyebrow { font-size: .58rem; gap: .65rem; letter-spacing: .22em; }
