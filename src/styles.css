@@ -134,7 +134,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 82%, hsl(var(--background) / .45) 100%);
+  background: linear-gradient(180deg, transparent 60%, hsl(var(--background) / .55) 86%, hsl(var(--background)) 100%);
 }
 .collection-hero__pattern { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .collection-hero__pattern span { position: absolute; display: block; width: 29%; height: 36%; border: 1px solid hsl(var(--forest-deep) / .12); border-radius: 0 0 4rem 0; }
@@ -173,14 +173,14 @@
 @media (max-width: 700px) {
   .collection-hero, .collection-hero__content { min-height: 100svh; }
   .collection-hero__image { object-position: 62% center; }
-  .collection-hero::after { background: linear-gradient(180deg, transparent 84%, hsl(var(--background) / .4) 100%); }
+  .collection-hero::after { background: linear-gradient(180deg, transparent 64%, hsl(var(--background) / .55) 88%, hsl(var(--background)) 100%); }
   .collection-hero__content { align-items: flex-start; padding: max(9.5rem, 18svh) 7.5% 4rem; }
   .collection-hero__copy { width: 100%; }
   .collection-hero__eyebrow { font-size: .58rem; gap: .65rem; letter-spacing: .22em; }
   .collection-hero__eyebrow span { width: 2rem; }
   .collection-hero__title { margin-top: 2.5rem; font-size: clamp(2.3rem, 8.4vw, 3.4rem); }
   .collection-hero__rule { margin: 1.6rem 0 1rem; }
-  .collection-hero__description { max-width: 12rem; font-size: .78rem; line-height: 1.65; }
+  .collection-hero__description { max-width: 10.2rem; font-size: .78rem; line-height: 1.65; }
   .collection-hero__amenities { max-width: 13rem; gap: .8rem; margin-top: 1.6rem; }
   .collection-hero__amenities span { font-size: .62rem; }
   .collection-hero__cta { margin-top: 1.9rem; height: 2.4rem; font-size: .56rem; }
