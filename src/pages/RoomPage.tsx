@@ -23,7 +23,7 @@ export default function RoomPage() {
     <header className="room-page__header">
       <div className="room-page__header-inner">
         <Button asChild variant="ghost" size="sm"><Link to="/hotel/$id" params={{ id }}><ArrowLeft size={16} /> <span className="hidden sm:inline">{hotel.name}</span></Link></Button>
-        <Link to="/" aria-label="Evara home"><BrandLogo className="room-page__logo" /></Link>
+        <Link to="/" className="room-page__home-link" aria-label="Evara home"><BrandLogo className="room-page__logo" /></Link>
         <Button asChild variant="outline" size="sm"><a href="#availability">Reserve <ArrowRight size={14} /></a></Button>
       </div>
     </header>

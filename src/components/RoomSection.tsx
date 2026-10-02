@@ -41,7 +41,7 @@ const RoomSection = ({
             Residence
           </span>
           <h3 className="text-2xl md:text-4xl font-display tracking-wide text-foreground" style={{ fontWeight: 400 }}>
-            {room.name}
+            <Link to="/hotel/$id/rooms/$roomKey" params={{ id: hotelId, roomKey: room.key }}>{room.name}</Link>
           </h3>
         </div>
         <div className="hidden sm:block h-px flex-1 max-w-[120px]" style={{ background: "hsl(var(--gold) / 0.4)" }} />

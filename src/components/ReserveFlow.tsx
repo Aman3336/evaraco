@@ -187,7 +187,8 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                       <button
                         key={r.name}
                         type="button"
-                         onClick={() => { if (!lockRoom) setRoomType(r.name); }}
+                        onClick={() => setRoomType(r.name)}
+                        disabled={lockRoom}
                         className="text-left p-3 rounded-lg transition-all duration-300 luxe-shimmer"
                         style={{
                           border: active ? "1px solid hsl(var(--gold))" : "1px solid hsl(var(--border) / 0.5)",

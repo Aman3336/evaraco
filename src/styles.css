@@ -1442,7 +1442,7 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 /* Evara identity: architectural arch, forest / ivory / muted bronze. */
 .brand-logo { display: block; width: auto; height: 3.75rem; object-fit: contain; }
 .brand-logo--light { filter: brightness(0) invert(1) sepia(.22); }
-.brand-logo--nav { height: 3rem; }
+.brand-logo--nav { height: 3.65rem; }
 .brand-logo--hotel { height: 2.6rem; }
 .brand-logo--footer { height: 5.2rem; }
 .brand-logo--admin { height: 2.25rem; }
@@ -1488,7 +1488,8 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 /* Dedicated room detail, using the hotel's editorial materials. */
 .room-page__header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid hsl(var(--gold) / .22); background: hsl(var(--background) / .94); backdrop-filter: blur(14px); }
 .room-page__header-inner { max-width: 86rem; margin: auto; padding: .3rem 4%; min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; position: relative; }
-.room-page__logo { height: 3.3rem; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.room-page__home-link { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.room-page__logo { height: 3.65rem; }
 .room-page__eyebrow,.room-page__section-label { font: 600 .64rem/1.5 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: hsl(var(--gold-dark)); }
 .room-page__opening { max-width: 90rem; margin: auto; min-height: 40rem; display: grid; grid-template-columns: 38% 62%; align-items: center; }
 .room-page__intro { padding: 4rem 7% 4rem 12%; position: relative; }
@@ -1516,4 +1517,4 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 .room-page__booking > p { max-width: 32rem; color: hsl(var(--muted-foreground)); font-size: .85rem; margin-bottom: 2.5rem; }
 .room-page__footer { background: hsl(var(--forest-deep)); color: hsl(var(--background)); text-align: center; display: grid; justify-items: center; gap: .5rem; padding: 3rem 1.5rem; font-size: .75rem; }
 .room-page__footer a { display: inline-flex; align-items: center; gap: .5rem; }
-@media (max-width: 700px) { .room-page__opening { display: flex; flex-direction: column; min-height: auto; } .room-page__intro { padding: 4rem 7% 3rem; width: 100%; } .room-page h1 { font-size: clamp(3.8rem, 13vw, 5.5rem); margin: 1.3rem 0; } .room-page__image { height: 22rem; } .room-page__details { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 7%; } .room-page__amenities,.room-page__booking { padding: 4rem 7%; } .room-page__amenity-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } .room-page__rates strong { font-size: 1.6rem; } .room-page__header-inner > a:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); } }
+@media (max-width: 700px) { .room-page__opening { display: flex; flex-direction: column; min-height: auto; } .room-page__intro { padding: 4rem 7% 3rem; width: 100%; } .room-page h1 { font-size: clamp(3.8rem, 13vw, 5.5rem); margin: 1.3rem 0; } .room-page__image { height: 22rem; } .room-page__details { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 7%; } .room-page__amenities,.room-page__booking { padding: 4rem 7%; } .room-page__amenity-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } .room-page__rates strong { font-size: 1.6rem; } }
