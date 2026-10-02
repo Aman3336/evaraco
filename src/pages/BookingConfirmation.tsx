@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, CalendarDays, BedDouble, Users } from "lucide-react";
 import HotelEvaraLogo from "@/components/HotelEvaraLogo";
 import { Button } from "@/components/ui/button";
+import SiteHeader from "@/components/SiteHeader";
 
 type BookingReceipt = { reference: string; name: string; room: string; checkIn: string; checkOut: string; guests: number };
 
@@ -21,7 +22,7 @@ export default function BookingConfirmation() {
   };
 
   return <div className="booking-confirmation">
-    <header className="booking-confirmation__header"><Link to="/hotel/$id" params={{ id: "evara" }} aria-label="Return to Hotel Evara"><HotelEvaraLogo /></Link></header>
+    <SiteHeader property links={[{ label: "Hotel Evara", href: "/hotel/evara" }]} />
     <main className="booking-confirmation__main">
       {receipt && <div className="booking-confirmation__seal" aria-hidden="true"><Check size={31} strokeWidth={1.4} /></div>}
       <p className="booking-confirmation__eyebrow">Hotel Evara · Reservations</p>

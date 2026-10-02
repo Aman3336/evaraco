@@ -7,6 +7,7 @@ import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { RoyalAtmosphere, useRoyalSectionReveals } from "@/components/royal/RoyalAtmosphere";
 import StayMatcher from "@/components/home/StayMatcher";
 import BrandLogo from "@/components/BrandLogo";
+import SiteHeader from "@/components/SiteHeader";
 import {
   RoyalCrown,
   FleurDeLis,
@@ -194,21 +195,7 @@ const RoyalIndex = () => {
       <HangingChandelier />
 
       {/* Nav — palace parchment bar */}
-      <header className="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-background/80 border-b border-gold/30">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <BrandLogo symbolOnly className="brand-logo--royal" />
-            <div className="font-display uppercase tracking-[0.4em] text-sm">Maison Evara</div>
-          </div>
-          <nav className="hidden md:flex items-center gap-8 font-display text-[11px] tracking-[0.35em] uppercase">
-            <a href="#chapters" className="hover:text-gold transition">Chapitres</a>
-            <a href="#palaces" className="hover:text-gold transition">Palais</a>
-            <a href="#halls" className="hover:text-gold transition">Salons</a>
-            <a href="#correspondence" className="hover:text-gold transition">Contact</a>
-          </nav>
-          <button className="md:hidden" onClick={() => setMenuOpen(true)}><Menu className="w-5 h-5" /></button>
-        </div>
-      </header>
+      <SiteHeader links={[{ label: "Destinations", href: "#palaces" }, { label: "Contact", href: "#correspondence" }]} />
 
       <AnimatePresence>
         {menuOpen && (
