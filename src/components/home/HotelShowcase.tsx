@@ -9,6 +9,9 @@ import BrandLogo from "@/components/BrandLogo";
 
 type Hotel = (typeof hotels)[number];
 
+// Minimal sentence-case hotel titles: first letter uppercase, rest lowercase.
+const minimalTitle = (value: string) => value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+
 const presentation = [
   { name: "The Evara", tagline: "A refined urban escape" },
   { name: "The Dalaan Resort", tagline: "Nature meets luxury" },
@@ -55,7 +58,7 @@ function HotelEditorialRow({
           <span>{String(index + 1).padStart(2, "0")}</span>
           <i aria-hidden />
         </div>
-        <h3>{copy.name}</h3>
+        <h3>{minimalTitle(copy.name)}</h3>
         <p className="hotel-editorial-tagline">{copy.tagline}</p>
         <div className="hotel-editorial-action">
           <Button

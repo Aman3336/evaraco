@@ -8,8 +8,7 @@ import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
 import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
-import collectionArchitecture from "@/assets/evara-collection-architecture.jpg";
-import stoneFloor from "@/assets/evara-stone-floor.png.asset.json";
+import heroArch from "@/assets/evara-hero-arch.png.asset.json";
 import BrandLogo from "@/components/BrandLogo";
 
 // Staggered card component with scroll-triggered animation
@@ -330,9 +329,8 @@ const Index = () => {
         animate={introComplete ? { opacity: 1 } : {}}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <img className="collection-hero__image" src={collectionArchitecture} alt="Modern Evara-inspired architecture beyond a gilded arch" width={1024} height={1536} fetchPriority="high" />
+        <img className="collection-hero__image" src={heroArch.url} alt="Hotel Evara beyond a gilded arch" width={940} height={1672} fetchPriority="high" />
         <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
-         <img className="collection-hero__stone" src={stoneFloor.url} alt="" aria-hidden="true" width={685} height={550} />
         <div className="collection-hero__content">
           <motion.div
             className="collection-hero__copy"
@@ -359,11 +357,6 @@ const Index = () => {
             <Button asChild variant="outline" className="collection-hero__cta">
               <a href="#properties">Explore the collection <ArrowRight aria-hidden="true" /></a>
             </Button>
-            <div className="collection-hero__directory" aria-label="Explore the Evara properties">
-              <span className="collection-hero__directory-label">The collection <i aria-hidden="true" /></span>
-              {hotels.map((hotel, index) => <button key={hotel.id} type="button" onClick={() => handleClickHotel(hotel)}><small>0{index + 1}</small><span>{hotel.name}</span><ArrowRight size={15} aria-hidden="true" /></button>)}
-              <p>Darbhanga, Bihar <span aria-hidden="true">·</span> Hotel Evara since 2024</p>
-            </div>
           </motion.div>
         </div>
       </motion.section>
