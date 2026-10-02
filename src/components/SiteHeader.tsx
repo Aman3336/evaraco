@@ -1,0 +1,38 @@
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+type SiteHeaderProps = { property?: boolean; links?: { label: string; href: string }[] };
+
+export default function SiteHeader({ property = false, links = [] }: SiteHeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 36);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  return (
+    <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
+      <div className="site-header__inner">
+        <Link to="/" className="site-header__name" aria-label="Evara home">{property ? <>Hotel <em>Evara</em></> : "Evara"}</Link>
+        <nav className="site-header__links" aria-label="Page navigation">
+          {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
+        </nav>
+        <Button type="button" variant="ghost" size="icon" className="site-header__toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </Button>
+      </div>
+      {open && <nav className="site-header__menu" aria-label="Menu">
+        <Link to="/" onClick={() => setOpen(false)}>Home</Link>
+        {property && <Link to="/hotel/$id" params={{ id: "evara" }} onClick={() => setOpen(false)}>Hotel Evara</Link>}
+        {links.map(({ label, href }) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+        <a href="mailto:info@hotelevara.in" onClick={() => setOpen(false)}>Contact</a>
+      </nav>}
+    </header>
+  );
+}
