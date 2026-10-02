@@ -40,13 +40,13 @@ function HotelEditorialRow({
     <motion.article
       ref={rowRef}
       className={`hotel-editorial-row ${reverse ? "hotel-editorial-row--reverse" : ""}`}
-      initial={{ opacity: 0, y: reducedMotion ? 0 : 34 }}
+      initial={{ opacity: 0, y: reducedMotion ? 0 : 54 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.9, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
         className="hotel-editorial-copy"
-        initial={{ opacity: 0, x: reducedMotion ? 0 : reverse ? 18 : -18 }}
+        initial={{ opacity: 0, x: reducedMotion ? 0 : reverse ? 26 : -26 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.8, delay: 0.12 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       >
@@ -54,10 +54,8 @@ function HotelEditorialRow({
           <span>{String(index + 1).padStart(2, "0")}</span>
           <i aria-hidden />
         </div>
-        <span className="hotel-editorial-overline">Evara destination / {String(index + 1).padStart(2, "0")}</span>
         <h3>{copy.name}</h3>
         <p className="hotel-editorial-tagline">{copy.tagline}</p>
-        <p className="hotel-editorial-description">{hotel.id === "evara" ? "An address for exceptional stays, memorable gatherings and the pleasure of feeling at home." : hotel.id === "dallan-resort" ? "A considered retreat where open landscapes and thoughtful hospitality come together." : "A new expression of the Evara experience is on its way."}</p>
         <div className="hotel-editorial-action">
           <Button
             type="button"
@@ -85,9 +83,13 @@ function HotelEditorialRow({
           if (event.key === "Enter" || event.key === " ") onClickHotel(hotel);
         }}
         aria-label={`Open ${copy.name}`}
-        initial={{ opacity: 0, clipPath: reducedMotion ? "inset(0 0 0 0)" : "inset(0 0 100% 0)" }}
-        animate={inView ? { opacity: 1, clipPath: "inset(0 0 0 0)" } : {}}
-        transition={{ duration: 0.95, delay: 0.08 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ clipPath: reverse ? "polygon(0 0, 0 0, 0 100%, 0 100%)" : "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" }}
+        animate={inView ? {
+          clipPath: reverse
+            ? "polygon(0 0, 86% 0, 100% 100%, 0 100%)"
+            : "polygon(14% 0, 100% 0, 100% 100%, 0 100%)",
+        } : {}}
+        transition={{ duration: 1.05, delay: 0.08 + index * 0.08, ease: [0.76, 0, 0.24, 1] }}
       >
         {!fallbackFailed ? (
           <motion.img

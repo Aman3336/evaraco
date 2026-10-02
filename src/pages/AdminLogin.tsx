@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { toast } from "sonner";
 import LuxuryOrnament from "@/components/LuxuryOrnament";
-import { EvaraBrand } from "@/components/EvaraBrand";
 
 const PASSCODE = "0000";
 
@@ -48,7 +47,7 @@ const AdminLogin = () => {
       <div className="w-full max-w-sm text-center">
         <LuxuryOrnament width={140} className="mx-auto mb-6" />
         <h1 className="font-display text-3xl" style={{ fontWeight: 300, color: "hsl(var(--foreground))" }}>
-          <span className="inline-flex items-center gap-2"><EvaraBrand /> <span className="italic text-xl" style={{ color: "hsl(var(--gold))" }}>Admin</span></span>
+          EVARA <span className="italic" style={{ color: "hsl(var(--gold))" }}>Admin</span>
         </h1>
         <p className="text-[10px] tracking-[0.45em] uppercase mt-3 mb-10" style={{ color: "hsl(var(--muted-foreground))" }}>
           Enter passcode

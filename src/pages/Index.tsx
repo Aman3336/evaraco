@@ -3,8 +3,7 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useNavigate } from "@/lib/router-compat";
 import { hotels } from "@/data/hotels";
 import { Phone, Mail, Instagram, Menu, X, ArrowRight, BedDouble, UtensilsCrossed, Sparkles } from "lucide-react";
-import EvaraFooter from "@/components/EvaraFooter";
-import { EvaraBrand } from "@/components/EvaraBrand";
+import LuxuryOrnament from "@/components/LuxuryOrnament";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
 import StayMatcher from "@/components/home/StayMatcher";
@@ -247,7 +246,15 @@ const Index = () => {
         transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
       >
          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 md:px-10 flex items-center justify-end h-14 md:h-16">
-           <div className="absolute left-1/2 -translate-x-1/2"><EvaraBrand compact /></div>
+           {/* Centered wordmark */}
+           <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1 whitespace-nowrap">
+            <span className="text-base sm:text-lg tracking-[0.25em] uppercase font-display" style={{ fontWeight: 400, color: "hsl(var(--foreground))" }}>
+              EVARA
+            </span>
+            <span className="text-base sm:text-lg tracking-[0.06em] font-display" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>
+              Co.
+            </span>
+          </div>
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-6">
@@ -330,7 +337,7 @@ const Index = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         <img className="collection-hero__image" src={collectionArchitecture} alt="Modern Evara-inspired architecture beyond a gilded arch" width={1024} height={1536} fetchPriority="high" />
-        <div className="collection-hero__pattern" aria-hidden="true"><span /><span /></div>
+        <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
          <img className="collection-hero__stone" src={stoneFloor.url} alt="" aria-hidden="true" width={685} height={550} />
         <div className="collection-hero__content">
           <motion.div
@@ -348,7 +355,7 @@ const Index = () => {
             </h1>
             <span className="collection-hero__rule" aria-hidden="true" />
             <p className="collection-hero__description">
-              A collection of considered stays, gracious spaces and memorable moments in Darbhanga.
+              Three extraordinary hotels, one philosophy of refined luxury.
             </p>
             <div className="collection-hero__amenities" aria-label="Collection highlights">
               <span><BedDouble aria-hidden="true" /> Refined stays</span>
@@ -365,7 +372,81 @@ const Index = () => {
         <StayMatcher />
       </main>
 
-      <EvaraFooter />
+      {/* ===== LUXURY FOOTER ===== */}
+      <footer className="relative overflow-hidden" style={{ background: "hsl(var(--foreground))" }}>
+        {/* Decorative top border */}
+        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent)" }} />
+        
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 pt-14 pb-8 md:pt-20 md:pb-10">
+          {/* Logo section */}
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-1 mb-2">
+              <span className="text-xl md:text-2xl tracking-[0.3em] uppercase font-display text-background" style={{ fontWeight: 300 }}>EVARA</span>
+              <span className="text-xl md:text-2xl tracking-[0.06em] font-display" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>Co.</span>
+            </div>
+            <span className="text-[8px] tracking-[0.5em] uppercase font-body" style={{ fontWeight: 300, color: "hsl(var(--gold) / 0.5)" }}>Luxury Hospitality</span>
+            <LuxuryOrnament width={160} className="mx-auto mt-4" tone="light" />
+          </div>
+
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+            {/* Properties */}
+            <div className="text-center md:text-left">
+              <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Our Properties</span>
+              {hotels.map((h) => (
+                <a key={h.id} onClick={() => navigate(`/hotel/${h.id}`)} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2 cursor-pointer" style={{ fontWeight: 300, letterSpacing: "0.05em" }}>
+                  {h.name}
+                </a>
+              ))}
+            </div>
+
+            {/* Contact */}
+            <div className="text-center">
+              <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Get in Touch</span>
+              <a href="tel:+919031027961" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>+91 9031027961</a>
+              <a href="mailto:info@hotelevara.in" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>info@hotelevara.in</a>
+              <p className="text-[10px] text-background/45 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>Darbhanga, Bihar, India</p>
+            </div>
+
+            {/* Social */}
+            <div className="text-center md:text-right">
+              <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Follow Us</span>
+              <div className="flex gap-3 justify-center md:justify-end">
+                {[
+                  { href: "https://instagram.com", icon: Instagram, label: "Instagram" },
+                  { href: "mailto:info@hotelevara.in", icon: Mail, label: "Email" },
+                  { href: "tel:+919031027961", icon: Phone, label: "Phone" },
+                ].map((link, i) => (
+                  <a
+                    key={i}
+                    href={link.href}
+                    {...(link.label === "Instagram" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-background/50 hover:text-background/70 transition-all duration-300"
+                    style={{ border: "1px solid hsl(var(--gold) / 0.15)" }}
+                  >
+                    <link.icon className="w-3.5 h-3.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3" style={{ borderTop: "1px solid hsl(var(--gold) / 0.08)" }}>
+            <p className="text-[9px] text-background/40 font-body" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
+            <div className="flex gap-6">
+              <span className="text-[9px] text-background/40 hover:text-background/55 transition-colors cursor-pointer font-body" style={{ fontWeight: 300 }}>Privacy Policy</span>
+              <span className="text-[9px] text-background/40 hover:text-background/55 transition-colors cursor-pointer font-body" style={{ fontWeight: 300 }}>Terms of Service</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Decorative corner elements */}
+        <div className="absolute top-6 left-6 w-12 h-12 border-l border-t opacity-[0.06]" style={{ borderColor: "hsl(var(--gold))" }} />
+        <div className="absolute top-6 right-6 w-12 h-12 border-r border-t opacity-[0.06]" style={{ borderColor: "hsl(var(--gold))" }} />
+        <div className="absolute bottom-6 left-6 w-12 h-12 border-l border-b opacity-[0.06]" style={{ borderColor: "hsl(var(--gold))" }} />
+        <div className="absolute bottom-6 right-6 w-12 h-12 border-r border-b opacity-[0.06]" style={{ borderColor: "hsl(var(--gold))" }} />
+      </footer>
     </div>
   );
 };

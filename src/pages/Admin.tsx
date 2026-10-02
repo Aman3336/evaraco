@@ -4,7 +4,6 @@ import { hotels } from "@/data/hotels";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, LogOut, Image as ImageIcon, ShieldCheck } from "lucide-react";
 import BotanicalDivider from "@/components/BotanicalDivider";
-import { EvaraBrand } from "@/components/EvaraBrand";
 import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import ThemeManager from "@/components/admin/ThemeManager";
 
@@ -42,7 +41,7 @@ const Admin = () => {
               <ShieldCheck className="w-4 h-4" style={{ color: "hsl(var(--gold))" }} />
             </div>
             <div>
-              <h1 className="leading-none"><EvaraBrand compact /> <span className="text-xs text-muted-foreground">Admin</span></h1>
+              <h1 className="font-display text-base leading-none" style={{ fontWeight: 500 }}>EVARA Admin</h1>
               <span className="text-[10px] text-muted-foreground tracking-wider">Content Manager</span>
             </div>
           </div>

@@ -10,7 +10,6 @@ import { ArrowLeft, Upload, Trash2, Loader2, Save, Image as ImageIcon, Video as 
 import { toast } from "sonner";
 import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import BotanicalDivider from "@/components/BotanicalDivider";
-import { EvaraBrand } from "@/components/EvaraBrand";
 
 interface MediaRow {
   id: string;
@@ -241,7 +240,7 @@ const AdminHotel = () => {
             <span className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground block leading-none">Managing</span>
             <span className="text-sm tracking-[0.15em] uppercase font-display mt-1 block" style={{ fontWeight: 500 }}>{hotel.name}</span>
           </div>
-          <EvaraBrand compact />
+          <div className="w-20" />
         </div>
       </header>
 

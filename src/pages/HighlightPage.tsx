@@ -6,7 +6,6 @@ import { galleryLoopVideo } from "@/data/hotels";
 import { useGallery } from "@/hooks/useHotelMedia";
 import MediaGallery from "@/components/MediaGallery";
 import RoomSection from "@/components/RoomSection";
-import { EvaraBrand } from "@/components/EvaraBrand";
 import { ArrowLeft, Phone, Mail, Clock, Users, Star } from "lucide-react";
 
 
@@ -97,7 +96,7 @@ const HighlightPage = () => {
             <span className="text-[9px] tracking-wider uppercase font-body hidden sm:inline" style={{ fontWeight: 300 }}>Back</span>
           </button>
           <div className="absolute left-1/2 -translate-x-1/2">
-            <EvaraBrand compact />
+            <span className="text-xs tracking-[0.15em] uppercase font-display" style={{ fontWeight: 300 }}>{hotel.name}</span>
           </div>
           <div className="w-10" />
         </div>
