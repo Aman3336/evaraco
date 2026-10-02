@@ -307,91 +307,12 @@ const HotelPage = () => {
     >
       {/* Navigation */}
       <SiteHeader property links={[{ label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Rooms", href: "#rooms" }, { label: "Gallery", href: "#gallery" }, { label: "Reserve", href: "#booking" }]} />
-      {/*
-      <nav className={`fixed top-0 left-0 right-0 z-50 glass-nav ${heroAtTop ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
-          <button onClick={() => navigateWithTransition("/")} className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="text-[9px] tracking-wider uppercase font-body hidden sm:inline" style={{ fontWeight: 300 }}>Back</span>
-          </button>
-
-          <div className="absolute left-1/2 -translate-x-1/2">
-            <HotelEvaraLogo className="hotel-evara-logo--nav" />
-          </div>
-
-          <div className="hidden md:flex items-center gap-5">
-            {["About", "Experience", "Rooms", "Gallery", "Amenities"].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className="text-[9px] tracking-[0.12em] uppercase text-muted-foreground hover:text-primary transition-colors font-body" style={{ fontWeight: 300 }}>{item}</a>
-            ))}
-            <a
-              href="#booking"
-              className="ml-2 px-4 py-1.5 text-[9px] tracking-[0.2em] uppercase font-body bg-foreground text-background hover:bg-foreground/85 transition-colors"
-              style={{ fontWeight: 400 }}
-            >
-              Reserve
-            </a>
-          </div>
-
-
-          <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-foreground">
-            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-              className="md:hidden overflow-hidden border-t border-border/40"
-              style={{ background: "hsl(var(--background))" }}
-            >
-              <div className="px-6 py-5 flex flex-col gap-4">
-                <span className="text-[8px] tracking-[0.4em] uppercase text-muted-foreground/65 font-body">Navigate</span>
-                {["About", "Experience", "Rooms", "Gallery", "Booking", "Amenities"].map((item, i) => (
-                  <motion.a
-                    key={i}
-                    href={`#${item.toLowerCase()}`}
-                    onClick={() => setMenuOpen(false)}
-                    className="text-foreground/70 hover:text-primary transition-colors"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.06 }}
-                  >
-                    <span className="text-xs tracking-[0.15em] uppercase font-body" style={{ fontWeight: 300 }}>{item}</span>
-                  </motion.a>
-                ))}
-                <div className="w-8 h-px bg-primary/15 mt-1" />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-      */}
 
       {/* Hotel Evara editorial hero */}
       <section ref={heroRef} className="evara-hero" aria-label={`${hotel.name} introduction`}>
         <div className="evara-hero__visual">
           <img className="evara-hero__image" src={heroImageOverride || goldenHourHotel} alt={`${hotel.name} exterior at golden hour`} loading="eager" decoding="async" />
-          {/* <header className="evara-hero__header">
-            <Button variant="ghost" className="evara-hero__brand" onClick={() => navigateWithTransition("/")} aria-label="Hotel Evara — home">
-              <HotelEvaraLogo />
-            </Button>
-            <Button variant="ghost" className="evara-hero__menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
-              {menuOpen ? <X /> : <Menu />}
-            </Button>
-            <AnimatePresence>
-              {menuOpen && (
-                <motion.div className="evara-hero__menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                  {["About", "Experience", "Rooms", "Gallery", "Booking", "Amenities"].map((item) => (
-                    <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </header> */}
+
           <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
             <span className="evara-hero__top-line" aria-hidden="true" />
             <h1><span>Hotel</span> <em>Evara</em></h1>
