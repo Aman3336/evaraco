@@ -23,6 +23,8 @@ import ReserveFlow from "@/components/ReserveFlow";
 import MediaGallery from "@/components/MediaGallery";
 import LoopVideo from "@/components/LoopVideo";
 import RoomSection from "@/components/RoomSection";
+import EvaraFooter from "@/components/EvaraFooter";
+import { EvaraBrand } from "@/components/EvaraBrand";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
 import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
@@ -308,7 +310,7 @@ const HotelPage = () => {
           </button>
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <span className="text-xs tracking-[0.15em] uppercase font-display" style={{ fontWeight: 300 }}>{hotel.name}</span>
+            <EvaraBrand compact />
           </div>
 
           <div className="hidden md:flex items-center gap-5">
@@ -368,7 +370,7 @@ const HotelPage = () => {
           <img className="evara-hero__image" src={heroImageOverride || goldenHourHotel} alt={`${hotel.name} exterior at golden hour`} loading="eager" decoding="async" />
           <header className="evara-hero__header">
             <Button variant="ghost" className="evara-hero__brand" onClick={() => navigateWithTransition("/")} aria-label="Hotel Evara — home">
-              <span className="evara-hero__monogram" aria-hidden="true">E</span><span>{hotel.name}</span>
+              <EvaraBrand compact /><span className="evara-hero__hotel-label">{hotel.name}</span>
             </Button>
             <Button variant="ghost" className="evara-hero__menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
               {menuOpen ? <X /> : <Menu />}
@@ -879,34 +881,7 @@ const HotelPage = () => {
         )}
       </AnimatePresence>
 
-      {/* Luxury Footer */}
-      <footer className="relative overflow-hidden" style={{ background: "hsl(var(--foreground))" }}>
-        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent)" }} />
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 pt-12 pb-8 md:pt-16 md:pb-10">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-1">
-              <span className="text-lg tracking-[0.25em] uppercase font-display text-background" style={{ fontWeight: 300 }}>EVARA</span>
-              <span className="text-lg tracking-[0.06em] font-display" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>Co.</span>
-            </div>
-            <div className="flex gap-3">
-              {[
-                { href: "https://instagram.com", icon: Instagram },
-                { href: "mailto:info@hotelevara.in", icon: Mail },
-                { href: "tel:+919031027961", icon: Phone },
-              ].map((link, i) => (
-                <a key={i} href={link.href} className="w-9 h-9 rounded-full flex items-center justify-center text-background/50 hover:text-background/70 transition-all duration-300" style={{ border: "1px solid hsl(var(--gold) / 0.15)" }}>
-                  <link.icon className="w-3.5 h-3.5" />
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="mt-8 pt-5 text-center" style={{ borderTop: "1px solid hsl(var(--gold) / 0.08)" }}>
-            <p className="text-[9px] text-background/40 font-body" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
-          </div>
-        </div>
-        <div className="absolute top-6 left-6 w-10 h-10 border-l border-t opacity-[0.14]" style={{ borderColor: "hsl(var(--gold))" }} />
-        <div className="absolute top-6 right-6 w-10 h-10 border-r border-t opacity-[0.14]" style={{ borderColor: "hsl(var(--gold))" }} />
-      </footer>
+      <EvaraFooter />
     </motion.div>
   );
 };

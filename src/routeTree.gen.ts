@@ -17,6 +17,7 @@ import { Route as AdminHotelIdRouteImport } from './routes/admin.hotel.$id'
 import { Route as ApiPublicStayMatchRouteImport } from './routes/api/public/stay-match'
 import { Route as HotelIdIndexRouteImport } from './routes/hotel.$id.index'
 import { Route as HotelIdHighlightSlugRouteImport } from './routes/hotel.$id.$highlightSlug'
+import { Route as HotelIdRoomsRoomKeyRouteImport } from './routes/hotel.$id.rooms.$roomKey'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const HotelIdHighlightSlugRoute = HotelIdHighlightSlugRouteImport.update({
   path: '/hotel/$id/$highlightSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HotelIdRoomsRoomKeyRoute = HotelIdRoomsRoomKeyRouteImport.update({
+  id: '/hotel/$id/rooms/$roomKey',
+  path: '/hotel/$id/rooms/$roomKey',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/api/public/stay-match': typeof ApiPublicStayMatchRoute
   '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
   '/hotel/$id/': typeof HotelIdIndexRoute
+  '/hotel/$id/rooms/$roomKey': typeof HotelIdRoomsRoomKeyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/api/public/stay-match': typeof ApiPublicStayMatchRoute
   '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
   '/hotel/$id': typeof HotelIdIndexRoute
+  '/hotel/$id/rooms/$roomKey': typeof HotelIdRoomsRoomKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/api/public/stay-match': typeof ApiPublicStayMatchRoute
   '/hotel/$id/$highlightSlug': typeof HotelIdHighlightSlugRoute
   '/hotel/$id/': typeof HotelIdIndexRoute
+  '/hotel/$id/rooms/$roomKey': typeof HotelIdRoomsRoomKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/api/public/stay-match'
     | '/hotel/$id/$highlightSlug'
     | '/hotel/$id/'
+    | '/hotel/$id/rooms/$roomKey'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/api/public/stay-match'
     | '/hotel/$id/$highlightSlug'
     | '/hotel/$id'
+    | '/hotel/$id/rooms/$roomKey'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/api/public/stay-match'
     | '/hotel/$id/$highlightSlug'
     | '/hotel/$id/'
+    | '/hotel/$id/rooms/$roomKey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   ApiPublicStayMatchRoute: typeof ApiPublicStayMatchRoute
   HotelIdHighlightSlugRoute: typeof HotelIdHighlightSlugRoute
   HotelIdIndexRoute: typeof HotelIdIndexRoute
+  HotelIdRoomsRoomKeyRoute: typeof HotelIdRoomsRoomKeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HotelIdHighlightSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hotel/$id/rooms/$roomKey': {
+      id: '/hotel/$id/rooms/$roomKey'
+      path: '/hotel/$id/rooms/$roomKey'
+      fullPath: '/hotel/$id/rooms/$roomKey'
+      preLoaderRoute: typeof HotelIdRoomsRoomKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicStayMatchRoute: ApiPublicStayMatchRoute,
   HotelIdHighlightSlugRoute: HotelIdHighlightSlugRoute,
   HotelIdIndexRoute: HotelIdIndexRoute,
+  HotelIdRoomsRoomKeyRoute: HotelIdRoomsRoomKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
