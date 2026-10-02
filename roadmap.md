@@ -1,6 +1,4 @@
-- [x] Home opening: replace Explore with luxury amenity details.
-- [x] Destinations: faint line artwork, refined heading and slightly larger actions.
-- [x] Hotel: transparent Reserve, overlapping feature strip, open welcome composition.
-- [x] Step Into Evara: smaller left video and right copy/action, including mobile.
-- [x] Rooms: remove descriptions and galleries, show four icon amenities.
-- [x] Verify mobile and desktop layouts and navigation.
+- [ ] Establish Evara wordmark, symbol, favicon, palette and type across pages.
+- [ ] Add dedicated room pages with prices, availability inquiry and room-specific reservation form.
+- [ ] Refine home opening, destination rows/image transitions and compact footer.
+- [ ] Verify desktop/mobile, navigation and reservation flow.
