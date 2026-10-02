@@ -1,4 +1,4 @@
-- [ ] Establish Evara wordmark, symbol, favicon, palette and type across pages.
-- [ ] Add dedicated room pages with prices, availability inquiry and room-specific reservation form.
-- [ ] Refine home opening, destination rows/image transitions and compact footer.
-- [ ] Verify desktop/mobile, navigation and reservation flow.
+- [x] Establish Evara wordmark, symbol, favicon, palette and type across pages.
+- [x] Add dedicated room pages with prices, availability inquiry and room-specific reservation form.
+- [x] Refine home opening, destination rows/image transitions and compact footer.
+- [x] Verify desktop/mobile, navigation and reservation flow.
