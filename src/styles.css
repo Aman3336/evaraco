@@ -1441,6 +1441,40 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 .brand-logo--royal { height: 2.5rem; filter: brightness(0) saturate(100%) invert(76%) sepia(31%) saturate(489%) hue-rotate(355deg) brightness(92%); }
 .hotel-editorial-signature-logo { width: 2.75rem; height: 2.75rem; object-fit: contain; }
 
+/* Hotel Evara's property mark: an arched E and a restrained editorial wordmark. */
+.hotel-evara-logo { display: inline-flex; align-items: center; gap: .65rem; width: max-content; max-width: 100%; color: hsl(var(--forest-deep)); text-align: left; vertical-align: middle; }
+.hotel-evara-logo__arch { width: 2.2rem; height: 2.55rem; display: grid; place-items: center; flex: none; border: 1px solid hsl(var(--gold-dark)); border-radius: 1.1rem 1.1rem 0 0; color: hsl(var(--gold-dark)); }
+.hotel-evara-logo__arch span { font: italic 400 2rem/.8 var(--font-editorial); transform: translateY(.16rem); }
+.hotel-evara-logo__wordmark { display: grid; gap: 0; }
+.hotel-evara-logo__hotel { font: 500 .54rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .22em; }
+.hotel-evara-logo__name { font: 400 1.75rem/.95 var(--font-editorial); }
+.hotel-evara-logo--nav { transform: scale(.83); transform-origin: center; }
+.hotel-evara-logo--footer { transform: scale(1.2); transform-origin: left center; margin: .5rem 1rem; }
+.hotel-evara-logo--light { color: hsl(var(--background)); }
+.hotel-evara-logo--light .hotel-evara-logo__arch { color: hsl(var(--gold-light)); border-color: hsl(var(--gold-light)); }
+.evara-hero__brand .hotel-evara-logo { text-transform: none; }
+@media (max-width: 400px) { .hotel-evara-logo--nav { transform: scale(.7); } }
+
+.booking-confirmation { min-height: 100svh; display: flex; flex-direction: column; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.booking-confirmation__header { padding: 1.3rem max(6%, calc((100% - 74rem)/2)); border-bottom: 1px solid hsl(var(--gold) / .25); }
+.booking-confirmation__main { width: min(100% - 2.5rem, 48rem); margin: auto; padding: 4rem 0 5rem; text-align: center; }
+.booking-confirmation__seal { width: 4.1rem; height: 4.1rem; display: grid; place-items: center; margin: 0 auto 2rem; border-radius: 50%; border: 1px solid hsl(var(--gold)); color: hsl(var(--gold-dark)); }
+.booking-confirmation__eyebrow { font: 500 .65rem/1.4 var(--font-body); text-transform: uppercase; color: hsl(var(--gold-dark)); letter-spacing: .18em; }
+.booking-confirmation h1 { font: 400 clamp(2.8rem, 6vw, 5rem)/1.05 var(--font-editorial); margin: 1rem 0; }
+.booking-confirmation h1 em { color: hsl(var(--gold-dark)); }
+.booking-confirmation__intro { max-width: 34rem; margin: 0 auto 2.6rem; font: 400 .9rem/1.8 var(--font-body); color: hsl(var(--muted-foreground)); }
+.booking-confirmation__details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1.7rem 0; border-top: 1px solid hsl(var(--gold) / .35); border-bottom: 1px solid hsl(var(--gold) / .35); text-align: left; }
+.booking-confirmation__details > div { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.booking-confirmation__details svg { color: hsl(var(--gold-dark)); margin-bottom: .3rem; }
+.booking-confirmation__details span, .booking-confirmation__reference { font: 500 .65rem/1.4 var(--font-body); text-transform: uppercase; color: hsl(var(--muted-foreground)); letter-spacing: .08em; }
+.booking-confirmation__details strong { font: 400 1.15rem/1.2 var(--font-editorial); overflow-wrap: anywhere; }
+.booking-confirmation__reference { margin-top: 1.2rem; }
+.booking-confirmation__note { font: 400 .82rem/1.7 var(--font-body); color: hsl(var(--muted-foreground)); margin: 2.2rem auto; }
+.booking-confirmation__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .8rem; }
+.booking-confirmation__actions a { gap: .65rem; }
+.booking-confirmation__footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 2rem 6%; background: hsl(var(--forest-deep)); color: hsl(var(--background)); font: 400 .72rem var(--font-body); }
+@media (max-width: 600px) { .booking-confirmation__main { padding: 3.2rem 0 4rem; } .booking-confirmation__details { grid-template-columns: repeat(2, 1fr); gap: 1.8rem; } .booking-confirmation__footer { flex-direction: column; gap: 1.5rem; } }
+
 /* The collection's left column doubles as a quiet property directory. */
 .collection-hero__pattern span { border-color: hsl(var(--forest-deep) / .075); border-radius: 50% 50% 4rem 4rem; width: 44%; height: 74%; transform: rotate(-16deg); }
 .collection-hero__pattern span:nth-child(1) { left: -23%; top: -27%; }

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as BookingConfirmationRouteImport } from './routes/booking.confirmation'
 import { Route as AdminHotelIdRouteImport } from './routes/admin.hotel.$id'
 import { Route as ApiPublicStayMatchRouteImport } from './routes/api/public/stay-match'
 import { Route as HotelIdIndexRouteImport } from './routes/hotel.$id.index'
@@ -37,6 +38,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin/login',
   path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingConfirmationRoute = BookingConfirmationRouteImport.update({
+  id: '/booking/confirmation',
+  path: '/booking/confirmation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminHotelIdRoute = AdminHotelIdRouteImport.update({
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/admin/login': typeof AdminLoginRoute
+  '/booking/confirmation': typeof BookingConfirmationRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/hotel/$id': typeof AdminHotelIdRoute
   '/api/public/stay-match': typeof ApiPublicStayMatchRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/admin/login': typeof AdminLoginRoute
+  '/booking/confirmation': typeof BookingConfirmationRoute
   '/admin': typeof AdminIndexRoute
   '/admin/hotel/$id': typeof AdminHotelIdRoute
   '/api/public/stay-match': typeof ApiPublicStayMatchRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/admin/login': typeof AdminLoginRoute
+  '/booking/confirmation': typeof BookingConfirmationRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/hotel/$id': typeof AdminHotelIdRoute
   '/api/public/stay-match': typeof ApiPublicStayMatchRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/admin/login'
+    | '/booking/confirmation'
     | '/admin/'
     | '/admin/hotel/$id'
     | '/api/public/stay-match'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/admin/login'
+    | '/booking/confirmation'
     | '/admin'
     | '/admin/hotel/$id'
     | '/api/public/stay-match'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/admin/login'
+    | '/booking/confirmation'
     | '/admin/'
     | '/admin/hotel/$id'
     | '/api/public/stay-match'
@@ -139,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  BookingConfirmationRoute: typeof BookingConfirmationRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminHotelIdRoute: typeof AdminHotelIdRoute
   ApiPublicStayMatchRoute: typeof ApiPublicStayMatchRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/login'
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking/confirmation': {
+      id: '/booking/confirmation'
+      path: '/booking/confirmation'
+      fullPath: '/booking/confirmation'
+      preLoaderRoute: typeof BookingConfirmationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/hotel/$id': {
@@ -219,6 +239,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AdminLoginRoute: AdminLoginRoute,
+  BookingConfirmationRoute: BookingConfirmationRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminHotelIdRoute: AdminHotelIdRoute,
   ApiPublicStayMatchRoute: ApiPublicStayMatchRoute,

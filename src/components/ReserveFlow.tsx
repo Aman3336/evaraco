@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -47,13 +48,13 @@ const STEPS = ["Stay", "Guest", "Confirm"] as const;
 const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = false, displayedRoomPrice }: ReserveFlowProps) => {
   const initialRoom = rooms.find((room) => room.key === initialRoomKey) ?? rooms[0];
   const saveReservation = useServerFn(submitReservation);
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [checkIn, setCheckIn] = useState<Date>();
   const [checkOut, setCheckOut] = useState<Date>();
   const [roomType, setRoomType] = useState<string>(initialRoom?.name ?? "");
   const [guests, setGuests] = useState<number>(2);
   const [guest, setGuest] = useState<GuestValues | null>(null);
-  const [confirmed, setConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const { register, handleSubmit, formState: { errors } } = useForm<GuestValues>({
@@ -83,7 +84,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
     if (submitting || !guest || !checkIn || !checkOut || !selectedRoom) return;
     setSubmitting(true);
     try {
-      await saveReservation({ data: {
+      const result = await saveReservation({ data: {
         hotelId: hotelId as "evara",
         roomType: selectedRoom.name as "Premium Room" | "Deluxe Room" | "Executive Room" | "Twin Deluxe Room" | "Suite Room",
         checkIn: format(checkIn, "yyyy-MM-dd"),
@@ -92,23 +93,16 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
         ...guest,
         message: guest.message ?? "",
       } });
-      setConfirmed(true);
-      toast.success("Reservation request received. Please await the hotel's confirmation.");
+      sessionStorage.setItem("evara_booking_receipt", JSON.stringify({
+        reference: result.reference, name: guest.name, room: selectedRoom.name,
+        checkIn: format(checkIn, "yyyy-MM-dd"), checkOut: format(checkOut, "yyyy-MM-dd"), guests,
+      }));
+      await navigate({ to: "/booking/confirmation" });
     } catch {
       toast.error("Your request could not be saved. Please try again or call the hotel.");
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const reset = () => {
-    setStep(0);
-    setCheckIn(undefined);
-    setCheckOut(undefined);
-    setRoomType(initialRoom?.name ?? "");
-    setGuests(2);
-    setGuest(null);
-    setConfirmed(false);
   };
 
   // ---- UI ----
@@ -126,7 +120,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
         <div className="flex items-center justify-between gap-2">
           {STEPS.map((label, i) => {
             const active = i === step;
-            const done = i < step || confirmed;
+            const done = i < step;
             return (
               <div key={label} className="flex items-center gap-2 flex-1">
                 <motion.div
@@ -314,8 +308,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.4 }}
             >
-              {!confirmed ? (
-                <div className="space-y-6">
+              <div className="space-y-6">
                   {/* Summary card */}
                   <div className="rounded-xl p-5 md:p-6" style={{ background: "hsl(var(--secondary))", border: "1px solid hsl(var(--gold) / 0.15)" }}>
                     <div className="flex items-center gap-2 mb-4">
@@ -376,47 +369,6 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                     </motion.button>
                   </div>
                 </div>
-              ) : (
-                /* Success state with fog reveal */
-                <motion.div
-                  className="text-center py-6 md:py-10 relative"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-                >
-                  <motion.div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{ background: "radial-gradient(circle at 50% 30%, hsl(var(--gold) / 0.18), transparent 60%)" }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 0.6] }}
-                    transition={{ duration: 2.5, ease: "easeOut" }}
-                  />
-                  <motion.div
-                    className="relative w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-5"
-                    style={{ background: "hsl(var(--gold) / 0.12)", border: "1px solid hsl(var(--gold) / 0.5)" }}
-                    animate={{ scale: [1, 1.06, 1] }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <CheckCircle2 className="w-7 h-7" style={{ color: "hsl(var(--gold))" }} />
-                  </motion.div>
-
-                  <span className="eyebrow block mb-3" style={{ color: "hsl(var(--gold))" }}>Reservation Received</span>
-                  <h3 className="font-display text-2xl md:text-3xl mb-2" style={{ fontWeight: 300 }}>
-                    Thank you, <span className="italic" style={{ color: "hsl(var(--gold))" }}>{guest?.name?.split(" ")[0]}</span>
-                  </h3>
-                  <p className="text-sm text-muted-foreground font-body max-w-sm mx-auto leading-relaxed" style={{ fontWeight: 300 }}>
-                     Your request for {hotelName} has been received. The hotel will contact you at <span className="text-foreground">{guest?.email}</span> to confirm availability and rates.
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={reset}
-                    className="mt-7 text-[10px] tracking-[0.28em] uppercase font-body text-muted-foreground hover:text-foreground inline-flex items-center gap-2 luxe-underline"
-                  >
-                    Make another reservation
-                  </button>
-                </motion.div>
-              )}
             </motion.div>
           )}
         </AnimatePresence>
