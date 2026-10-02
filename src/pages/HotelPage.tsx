@@ -25,6 +25,7 @@ import LoopVideo from "@/components/LoopVideo";
 import RoomSection from "@/components/RoomSection";
 import BrandLogo from "@/components/BrandLogo";
 import HotelEvaraLogo from "@/components/HotelEvaraLogo";
+import SiteHeader from "@/components/SiteHeader";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
 import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
@@ -305,6 +306,8 @@ const HotelPage = () => {
       transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
     >
       {/* Navigation */}
+      <SiteHeader property links={[{ label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Rooms", href: "#rooms" }, { label: "Gallery", href: "#gallery" }, { label: "Reserve", href: "#booking" }]} />
+      {/*
       <nav className={`fixed top-0 left-0 right-0 z-50 glass-nav ${heroAtTop ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
           <button onClick={() => navigateWithTransition("/")} className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
@@ -366,12 +369,13 @@ const HotelPage = () => {
           )}
         </AnimatePresence>
       </nav>
+      */}
 
       {/* Hotel Evara editorial hero */}
       <section ref={heroRef} className="evara-hero" aria-label={`${hotel.name} introduction`}>
         <div className="evara-hero__visual">
           <img className="evara-hero__image" src={heroImageOverride || goldenHourHotel} alt={`${hotel.name} exterior at golden hour`} loading="eager" decoding="async" />
-          <header className="evara-hero__header">
+          {/* <header className="evara-hero__header">
             <Button variant="ghost" className="evara-hero__brand" onClick={() => navigateWithTransition("/")} aria-label="Hotel Evara — home">
               <HotelEvaraLogo />
             </Button>
@@ -387,7 +391,7 @@ const HotelPage = () => {
                 </motion.div>
               )}
             </AnimatePresence>
-          </header>
+          </header> */}
           <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
             <span className="evara-hero__top-line" aria-hidden="true" />
             <h1><span>Hotel</span> <em>Evara</em></h1>

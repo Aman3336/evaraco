@@ -10,6 +10,7 @@ import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
 import heroArch from "@/assets/evara-hero-arch.png.asset.json";
 import BrandLogo from "@/components/BrandLogo";
+import SiteHeader from "@/components/SiteHeader";
 
 // Staggered card component with scroll-triggered animation
 const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; index: number; onClickHotel: (hotel: typeof hotels[0]) => void }) => {
@@ -233,6 +234,8 @@ const Index = () => {
       </AnimatePresence>
 
       {/* ===== NAVIGATION — White theme, matching reference ===== */}
+      <SiteHeader links={[{ label: "Destinations", href: "#properties" }]} />
+      {/*
       <motion.nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
@@ -321,6 +324,7 @@ const Index = () => {
           )}
         </AnimatePresence>
       </motion.nav>
+      */}
 
       {/* ===== COLLECTION HERO ===== */}
       <motion.section
