@@ -5,6 +5,7 @@ import { hotels } from "@/data/hotels";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { Button } from "@/components/ui/button";
 import evaraFallback from "@/assets/hotel-evara.jpg";
+import BrandLogo from "@/components/BrandLogo";
 
 type Hotel = (typeof hotels)[number];
 
@@ -128,7 +129,7 @@ export default function HotelShowcase({ onClickHotel }: { onClickHotel: (hotel: 
         ))}
       </div>
       <div className="hotel-editorial-signature" aria-label="The Evara Group">
-        <span className="hotel-editorial-monogram" aria-hidden>Є</span>
+        <BrandLogo symbolOnly className="hotel-editorial-signature-logo" />
         <span><strong>The Evara Group</strong><small>Hotels · Resorts · Experiences</small></span>
         <i aria-hidden />
         <small>A brighter tomorrow</small>

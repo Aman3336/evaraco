@@ -10,6 +10,7 @@ import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
 import collectionArchitecture from "@/assets/evara-collection-architecture.jpg";
 import stoneFloor from "@/assets/evara-stone-floor.png.asset.json";
+import BrandLogo from "@/components/BrandLogo";
 
 // Staggered card component with scroll-triggered animation
 const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; index: number; onClickHotel: (hotel: typeof hotels[0]) => void }) => {
@@ -247,14 +248,7 @@ const Index = () => {
       >
          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 md:px-10 flex items-center justify-end h-14 md:h-16">
            {/* Centered wordmark */}
-           <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1 whitespace-nowrap">
-            <span className="text-base sm:text-lg tracking-[0.25em] uppercase font-display" style={{ fontWeight: 400, color: "hsl(var(--foreground))" }}>
-              EVARA
-            </span>
-            <span className="text-base sm:text-lg tracking-[0.06em] font-display" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>
-              Co.
-            </span>
-          </div>
+           <a href="/" className="absolute left-1/2 -translate-x-1/2" aria-label="Evara home"><BrandLogo className="brand-logo--nav" /></a>
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-6">
@@ -362,6 +356,11 @@ const Index = () => {
               <span><UtensilsCrossed aria-hidden="true" /> Fine dining</span>
               <span><Sparkles aria-hidden="true" /> Curated experiences</span>
             </div>
+            <div className="collection-hero__directory" aria-label="Explore the Evara properties">
+              <span className="collection-hero__directory-label">The collection <i aria-hidden="true" /></span>
+              {hotels.map((hotel, index) => <button key={hotel.id} type="button" onClick={() => handleClickHotel(hotel)}><small>0{index + 1}</small><span>{hotel.name}</span><ArrowRight size={15} aria-hidden="true" /></button>)}
+              <p>Darbhanga, Bihar <span aria-hidden="true">·</span> Since 2024</p>
+            </div>
           </motion.div>
         </div>
       </motion.section>
@@ -380,10 +379,7 @@ const Index = () => {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 pt-14 pb-8 md:pt-20 md:pb-10">
           {/* Logo section */}
           <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-1 mb-2">
-              <span className="text-xl md:text-2xl tracking-[0.3em] uppercase font-display text-background" style={{ fontWeight: 300 }}>EVARA</span>
-              <span className="text-xl md:text-2xl tracking-[0.06em] font-display" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>Co.</span>
-            </div>
+            <BrandLogo light className="brand-logo--footer mx-auto mb-2" />
             <span className="text-[8px] tracking-[0.5em] uppercase font-body" style={{ fontWeight: 300, color: "hsl(var(--gold) / 0.5)" }}>Luxury Hospitality</span>
             <LuxuryOrnament width={160} className="mx-auto mt-4" tone="light" />
           </div>
