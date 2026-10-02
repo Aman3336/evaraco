@@ -3,6 +3,7 @@ import HotelPage from "@/pages/HotelPage";
 
 export const Route = createFileRoute("/hotel/$id/")({
   head: () => ({
+    links: [{ rel: "icon", href: "/hotel-evara-favicon.png", type: "image/png" }],
     meta: [
       { title: "Evara Hotels | Stay with The Evara Group" },
       {

@@ -23,7 +23,7 @@ export const submitReservation = createServerFn({ method: "POST" })
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("reservation_requests").insert({
+    const { data: request, error } = await supabaseAdmin.from("reservation_requests").insert({
       hotel_id: data.hotelId,
       room_type: data.roomType,
       check_in: data.checkIn,
@@ -33,10 +33,10 @@ export const submitReservation = createServerFn({ method: "POST" })
       email: data.email,
       phone: data.phone,
       message: data.message || null,
-    });
+    }).select("id").single();
     if (error) {
       console.error("Reservation request could not be saved", error.code);
       throw new Error("Your request could not be saved. Please try again or call the hotel.");
     }
-    return { saved: true };
+    return { saved: true, reference: request.id };
   });

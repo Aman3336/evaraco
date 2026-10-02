@@ -8,7 +8,7 @@ export const Route = createFileRoute('/hotel/$id/rooms/$roomKey')({
     const room = hotel?.rooms.find((item) => item.key === params.roomKey);
     const title = `${room?.name ?? 'Room'} | ${hotel?.name ?? 'Evara'}`;
     const description = `Explore ${room?.name ?? 'a room'} at ${hotel?.name ?? 'Evara'}, view nightly rates and request a stay. Availability is confirmed by the hotel.`;
-    return { meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
+    return { links: [{ rel: 'icon', href: '/hotel-evara-favicon.png', type: 'image/png' }], meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
   },
   component: RoomPage,
 });
