@@ -37,16 +37,20 @@ interface ReserveFlowProps {
   hotelId: string;
   hotelName: string;
   rooms: HotelRoom[];
+  initialRoomKey?: string;
+  lockRoom?: boolean;
+  displayedRoomPrice?: string;
 }
 
 const STEPS = ["Stay", "Guest", "Confirm"] as const;
 
-const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
+const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = false, displayedRoomPrice }: ReserveFlowProps) => {
+  const initialRoom = rooms.find((room) => room.key === initialRoomKey) ?? rooms[0];
   const saveReservation = useServerFn(submitReservation);
   const [step, setStep] = useState(0);
   const [checkIn, setCheckIn] = useState<Date>();
   const [checkOut, setCheckOut] = useState<Date>();
-  const [roomType, setRoomType] = useState<string>(rooms[0]?.name ?? "");
+  const [roomType, setRoomType] = useState<string>(initialRoom?.name ?? "");
   const [guests, setGuests] = useState<number>(2);
   const [guest, setGuest] = useState<GuestValues | null>(null);
   const [confirmed, setConfirmed] = useState(false);
@@ -101,7 +105,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
     setStep(0);
     setCheckIn(undefined);
     setCheckOut(undefined);
-    setRoomType(rooms[0]?.name ?? "");
+    setRoomType(initialRoom?.name ?? "");
     setGuests(2);
     setGuest(null);
     setConfirmed(false);
@@ -177,7 +181,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
               {/* Room type */}
               <div>
                 <Label>Room Type</Label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
+                <div className={`grid grid-cols-1 ${lockRoom ? '' : 'sm:grid-cols-3'} gap-2 mt-2`}>
                   {rooms.map((r) => {
                     const active = roomType === r.name;
                     return (
@@ -185,6 +189,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
                         key={r.name}
                         type="button"
                         onClick={() => setRoomType(r.name)}
+                        disabled={lockRoom}
                         className="text-left p-3 rounded-lg transition-all duration-300 luxe-shimmer"
                         style={{
                           border: active ? "1px solid hsl(var(--gold))" : "1px solid hsl(var(--border) / 0.5)",
@@ -195,7 +200,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms }: ReserveFlowProps) => {
                           <BedDouble className="w-3.5 h-3.5" style={{ color: active ? "hsl(var(--gold))" : "hsl(var(--muted-foreground))" }} />
                           <span className="text-[11px] font-body tracking-wide uppercase" style={{ fontWeight: 500, letterSpacing: "0.1em" }}>{r.name}</span>
                         </div>
-                        <span className="text-[10px] text-muted-foreground/85 font-body block mt-1.5" style={{ fontWeight: 300 }}>{r.price} <span className="opacity-60">/ night</span></span>
+                        <span className="text-[10px] text-muted-foreground/85 font-body block mt-1.5" style={{ fontWeight: 300 }}>{lockRoom ? displayedRoomPrice ?? r.price : r.price} <span className="opacity-60">/ night</span></span>
                       </button>
                     );
                   })}

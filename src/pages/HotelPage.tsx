@@ -23,6 +23,7 @@ import ReserveFlow from "@/components/ReserveFlow";
 import MediaGallery from "@/components/MediaGallery";
 import LoopVideo from "@/components/LoopVideo";
 import RoomSection from "@/components/RoomSection";
+import BrandLogo from "@/components/BrandLogo";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
 import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
@@ -308,7 +309,7 @@ const HotelPage = () => {
           </button>
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <span className="text-xs tracking-[0.15em] uppercase font-display" style={{ fontWeight: 300 }}>{hotel.name}</span>
+            <BrandLogo className="brand-logo--nav" />
           </div>
 
           <div className="hidden md:flex items-center gap-5">
@@ -368,7 +369,7 @@ const HotelPage = () => {
           <img className="evara-hero__image" src={heroImageOverride || goldenHourHotel} alt={`${hotel.name} exterior at golden hour`} loading="eager" decoding="async" />
           <header className="evara-hero__header">
             <Button variant="ghost" className="evara-hero__brand" onClick={() => navigateWithTransition("/")} aria-label="Hotel Evara — home">
-              <span className="evara-hero__monogram" aria-hidden="true">E</span><span>{hotel.name}</span>
+              <BrandLogo className="brand-logo--hotel" /><span>{hotel.name}</span>
             </Button>
             <Button variant="ghost" className="evara-hero__menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
               {menuOpen ? <X /> : <Menu />}
@@ -725,7 +726,7 @@ const HotelPage = () => {
             />
             <div className="max-w-6xl mx-auto space-y-20">
               {hotel.rooms.map((room, i) => (
-                <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} reserveHref="#booking" />
+                <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} />
               ))}
             </div>
             <div className="text-center mt-14">
@@ -884,10 +885,7 @@ const HotelPage = () => {
         <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent)" }} />
         <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 pt-12 pb-8 md:pt-16 md:pb-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-1">
-              <span className="text-lg tracking-[0.25em] uppercase font-display text-background" style={{ fontWeight: 300 }}>EVARA</span>
-              <span className="text-lg tracking-[0.06em] font-display" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>Co.</span>
-            </div>
+            <BrandLogo light className="brand-logo--footer" />
             <div className="flex gap-3">
               {[
                 { href: "https://instagram.com", icon: Instagram },

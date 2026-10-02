@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, BedDouble, Wifi, Wind, Coffee } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useGallery, useRoomPrice } from "@/hooks/useHotelMedia";
 
 /**
@@ -11,12 +12,10 @@ const RoomSection = ({
   hotelId,
   room,
   index,
-  reserveHref = "#booking",
 }: {
   hotelId: string;
   room: any;
   index: number;
-  reserveHref?: string;
 }) => {
   const mainImageItems = useGallery(hotelId, `room-${room.key}-main`, [room.image]);
   const mainImage = mainImageItems[0]?.url || room.image;
@@ -42,7 +41,7 @@ const RoomSection = ({
             Residence
           </span>
           <h3 className="text-2xl md:text-4xl font-display tracking-wide text-foreground" style={{ fontWeight: 400 }}>
-            {room.name}
+            <Link to="/hotel/$id/rooms/$roomKey" params={{ id: hotelId, roomKey: room.key }}>{room.name}</Link>
           </h3>
         </div>
         <div className="hidden sm:block h-px flex-1 max-w-[120px]" style={{ background: "hsl(var(--gold) / 0.4)" }} />
@@ -50,11 +49,11 @@ const RoomSection = ({
 
       <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <div className="lg:col-span-7 relative">
-          <div className="relative overflow-hidden rounded-2xl shadow-xl">
+          <Link to="/hotel/$id/rooms/$roomKey" params={{ id: hotelId, roomKey: room.key }} className="relative block overflow-hidden rounded-2xl shadow-xl" aria-label={`View ${room.name}`}>
             <img src={mainImage} alt={room.name} className="w-full aspect-[4/3] object-cover" loading="lazy" />
             <span className="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold) / 0.7)" }} />
             <span className="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold) / 0.7)" }} />
-          </div>
+          </Link>
         </div>
         <div className="lg:col-span-5">
           <div>
@@ -86,13 +85,14 @@ const RoomSection = ({
             </div>
           </div>
 
-          <a
-            href={reserveHref}
+          <Link
+            to="/hotel/$id/rooms/$roomKey"
+            params={{ id: hotelId, roomKey: room.key }}
             className="luxe-shimmer mt-6 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 text-[10px] tracking-[0.28em] uppercase font-body"
             style={{ background: "hsl(var(--gold))", color: "hsl(var(--background))", fontWeight: 400 }}
           >
-            Reserve {room.name} <ArrowRight className="w-3 h-3" />
-          </a>
+            View {room.name} <ArrowRight className="w-3 h-3" />
+          </Link>
         </div>
       </div>
 

@@ -4,3 +4,7 @@
 - [x] Step Into Evara: smaller left video and right copy/action, including mobile.
 - [x] Rooms: remove descriptions and galleries, show four icon amenities.
 - [x] Verify mobile and desktop layouts and navigation.
+- [x] Create Evara logo, favicon, palette and typography applied across public and admin pages.
+- [x] Add dedicated room detail pages with pricing, availability-request messaging and room-specific booking.
+- [x] Refine home opening composition and destination backdrop, numbers and action sizes.
+- [x] Verify room navigation and booking form rendering at mobile/desktop widths; existing reservation backend retains hotel-confirmed availability.

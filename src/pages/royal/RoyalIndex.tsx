@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X, Phone, Mail, Instagram } from "lucide-react";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { RoyalAtmosphere, useRoyalSectionReveals } from "@/components/royal/RoyalAtmosphere";
 import StayMatcher from "@/components/home/StayMatcher";
+import BrandLogo from "@/components/BrandLogo";
 import {
   RoyalCrown,
   FleurDeLis,
@@ -196,7 +197,7 @@ const RoyalIndex = () => {
       <header className="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-background/80 border-b border-gold/30">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <RoyalCrown className="w-10 h-5 text-gold" />
+            <BrandLogo symbolOnly className="brand-logo--royal" />
             <div className="font-display uppercase tracking-[0.4em] text-sm">Maison Evara</div>
           </div>
           <nav className="hidden md:flex items-center gap-8 font-display text-[11px] tracking-[0.35em] uppercase">
@@ -437,7 +438,7 @@ const RoyalIndex = () => {
 
       {/* Footer */}
       <footer className="relative py-16 px-6 bg-[hsl(350_60%_10%)] text-gold text-center">
-        <RoyalCrown className="w-20 h-10 mx-auto mb-6 opacity-80" />
+        <BrandLogo light className="brand-logo--footer mx-auto mb-6" />
         <div className="font-display tracking-[0.5em] uppercase text-sm">Maison Evara</div>
         <div className="mt-2 italic text-xs opacity-70">Un héritage de grâce · MMXXIV</div>
         <RoyalDivider className="mt-8 [&_div]:!bg-gold/60" />
