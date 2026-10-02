@@ -356,6 +356,9 @@ const Index = () => {
               <span><UtensilsCrossed aria-hidden="true" /> Fine dining</span>
               <span><Sparkles aria-hidden="true" /> Curated experiences</span>
             </div>
+            <Button asChild variant="outline" className="collection-hero__cta">
+              <a href="#properties">Explore the collection <ArrowRight aria-hidden="true" /></a>
+            </Button>
             <div className="collection-hero__directory" aria-label="Explore the Evara properties">
               <span className="collection-hero__directory-label">The collection <i aria-hidden="true" /></span>
               {hotels.map((hotel, index) => <button key={hotel.id} type="button" onClick={() => handleClickHotel(hotel)}><small>0{index + 1}</small><span>{hotel.name}</span><ArrowRight size={15} aria-hidden="true" /></button>)}

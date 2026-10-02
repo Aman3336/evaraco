@@ -8,7 +8,7 @@ import { format } from "date-fns";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { hotels } from "@/data/hotels";
-import { ArrowLeft, Star, X, Waves, Sparkles, UtensilsCrossed, TreePalm, Dumbbell, Wine, Car, Phone, Wifi, ArrowRight, Mail, Instagram, Coffee, Gamepad2, ParkingCircle, Droplets, Scissors, Menu, ArrowUpRight, MapPin, Clock, CheckCircle2, CalendarIcon, User, Send, BedDouble, Flower2 } from "lucide-react";
+import { ArrowLeft, Star, X, Waves, Sparkles, UtensilsCrossed, TreePalm, Dumbbell, Wine, Car, Phone, Wifi, ArrowRight, Mail, Instagram, Coffee, Gamepad2, ParkingCircle, Droplets, Scissors, Menu, ArrowUpRight, Clock, CheckCircle2, CalendarIcon, User, Send, BedDouble, Flower2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -160,6 +160,9 @@ const EvaraExperience = ({
       className={`evara-experience ${index % 2 === 1 ? "evara-experience--reverse" : ""}`}
     >
       <div className="evara-experience__copy">
+        <div className="evara-experience__line-art" aria-hidden="true">
+          {index === 0 ? <UtensilsCrossed /> : index === 1 ? <Sparkles /> : <BedDouble />}
+        </div>
         <div className="evara-experience__eyebrow">{feature.label}<span aria-hidden="true" /></div>
         <h3 className="evara-experience__title">{feature.first}<br /><em>{feature.second}</em></h3>
         <span className="evara-experience__rule" aria-hidden="true" />
@@ -403,13 +406,8 @@ const HotelPage = () => {
               <div className="evara-hero__feature" key={label}><Icon aria-hidden="true" strokeWidth={1.3} /><span>{label}</span></div>
             ))}
           </div>
-          <div className="evara-hero__address"><span aria-hidden="true" /><MapPin aria-hidden="true" strokeWidth={1.5} /><p>{hotel.address}</p><span aria-hidden="true" /></div>
         </div>
       </section>
-
-
-      {/* Botanical divider between hero and About */}
-      <BotanicalDivider spacing="md" width={200} />
 
       {/* About — Modernist gold-framed welcome card (futuristic redesign) */}
       <FadeSection>

@@ -8,3 +8,7 @@
 - [x] Add dedicated room detail pages with pricing, availability-request messaging and room-specific booking.
 - [x] Refine home opening composition and destination backdrop, numbers and action sizes.
 - [x] Verify room navigation and booking form rendering at mobile/desktop widths; existing reservation backend retains hotel-confirmed availability.
+- [x] Fill the home opening's left space with a collection call-to-action and harmonize shared brand colours.
+- [x] Lift hotel opening amenities over the image; remove the opening address and following botanical divider.
+- [x] Enlarge the glimpse video, reduce its copy, and add faint feature-related line art.
+- [x] Verify home and hotel layouts at mobile and desktop widths.
