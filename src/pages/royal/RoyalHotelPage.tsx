@@ -14,6 +14,7 @@ import {
 } from "@/components/royal/RoyalCrest";
 import { RoyalAtmosphere, useRoyalSectionReveals } from "@/components/royal/RoyalAtmosphere";
 import BrandLogo from "@/components/BrandLogo";
+import SiteHeader from "@/components/SiteHeader";
 
 const roman = (n: number) => ["I","II","III","IV","V","VI","VII","VIII","IX","X"][n] || String(n+1);
 
@@ -198,15 +199,7 @@ const RoyalHotelPage = () => {
     <div ref={revealScope} className="relative text-foreground royal-cinematic-page">
       <RoyalAtmosphere />
       {/* Top ribbon */}
-      <header className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${scrolled ? "bg-background/95 backdrop-blur-md border-b border-gold/30" : "bg-transparent"}`}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-          <button onClick={() => navigate("/")} className={`flex items-center gap-2 font-display text-[11px] tracking-[0.4em] uppercase ${scrolled ? "text-foreground" : "text-gold"}`}>
-            <ArrowLeft className="w-4 h-4" /> Maison
-          </button>
-          <BrandLogo symbolOnly className="brand-logo--royal" />
-          <div className={`hidden sm:block font-display text-[11px] tracking-[0.4em] uppercase ${scrolled ? "text-foreground" : "text-gold"}`}>{hotel.name}</div>
-        </div>
-      </header>
+      <SiteHeader property links={[{ label: "Rooms", href: "#rooms" }]} />
 
       <RoyalHero hotel={hotel} />
 

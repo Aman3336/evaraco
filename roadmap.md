@@ -15,3 +15,7 @@
 - [x] Add Hotel Evara property branding and a booking request confirmation page with hotel/home return links.
 - [x] Verify a real request is saved and confirmation/return journey works on mobile; check desktop layout.
 - [ ] Send each booking request with guest name, dates and room to the owner's selected inbox; blocked until the inbox is confirmed and a sender domain is configured and verified in Lovable Emails.
+- [x] Show full-strength home artwork throughout the mobile opening, improve amenities and destination title.
+- [x] Unify transparent name-only headers with a Home menu item across pages.
+- [x] Expand hotel opening with blended feature strip; recreate reference welcome composition and simplify the video section.
+- [x] Verify home and hotel mobile/desktop layout and menu navigation.

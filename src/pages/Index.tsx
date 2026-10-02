@@ -10,6 +10,7 @@ import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
 import heroArch from "@/assets/evara-hero-arch.png.asset.json";
 import BrandLogo from "@/components/BrandLogo";
+import SiteHeader from "@/components/SiteHeader";
 
 // Staggered card component with scroll-triggered animation
 const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; index: number; onClickHotel: (hotel: typeof hotels[0]) => void }) => {
@@ -233,94 +234,7 @@ const Index = () => {
       </AnimatePresence>
 
       {/* ===== NAVIGATION — White theme, matching reference ===== */}
-      <motion.nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-        style={{
-           background: scrolled ? "hsl(var(--background) / 0.97)" : "transparent",
-           backdropFilter: scrolled ? "blur(20px)" : "none",
-           WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid hsl(var(--border) / 0.3)" : "1px solid transparent",
-        }}
-        initial={{ y: -80 }}
-        animate={introComplete ? { y: 0 } : { y: -80 }}
-        transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
-      >
-         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 md:px-10 flex items-center justify-end h-14 md:h-16">
-           {/* Centered wordmark */}
-           <a href="/" className="absolute left-1/2 -translate-x-1/2" aria-label="Evara home"><BrandLogo className="brand-logo--nav" /></a>
-
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-6">
-            <a href="tel:+919031027961" className="text-[10px] tracking-[0.12em] uppercase text-muted-foreground hover:text-foreground transition-colors font-body flex items-center gap-1.5" style={{ fontWeight: 400 }}>
-              <Phone className="w-3.5 h-3.5" /> Contact
-            </a>
-            <a href="mailto:info@hotelevara.in" className="text-[10px] tracking-[0.12em] uppercase text-muted-foreground hover:text-foreground transition-colors font-body flex items-center gap-1.5" style={{ fontWeight: 400 }}>
-              <Mail className="w-3.5 h-3.5" /> Email
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-[10px] tracking-[0.12em] uppercase text-muted-foreground hover:text-foreground transition-colors font-body flex items-center gap-1.5" style={{ fontWeight: 400 }}>
-              <Instagram className="w-3.5 h-3.5" /> Follow
-            </a>
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden text-foreground p-2 -mr-2"
-            aria-label="Toggle menu"
-          >
-            <AnimatePresence mode="wait">
-              {menuOpen ? (
-                <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                  <X className="w-5 h-5" />
-                </motion.div>
-              ) : (
-                <motion.div key="m" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                  <Menu className="w-5 h-5" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-              className="md:hidden absolute top-full left-0 right-0 border-t border-border/30 shadow-lg"
-              style={{ background: "hsl(var(--background) / 0.98)", backdropFilter: "blur(24px)" }}
-            >
-              <div className="px-6 py-6 flex flex-col gap-5">
-                <span className="text-[8px] tracking-[0.5em] uppercase text-muted-foreground/65 font-body">Menu</span>
-                {[
-                  { href: "tel:+919031027961", icon: Phone, label: "Contact Us" },
-                  { href: "mailto:info@hotelevara.in", icon: Mail, label: "Send Email" },
-                  { href: "https://instagram.com", icon: Instagram, label: "Follow Us", external: true },
-                ].map((item, i) => (
-                  <motion.a
-                    key={i}
-                    href={item.href}
-                    {...((item as any).external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex items-center gap-4 text-foreground/70 hover:text-foreground transition-colors group py-1"
-                    onClick={() => setMenuOpen(false)}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 + i * 0.06 }}
-                  >
-                    <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center group-hover:border-foreground/30 transition-colors">
-                      <item.icon className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
-                    </div>
-                    <span className="text-sm tracking-[0.1em] uppercase font-body" style={{ fontWeight: 400 }}>{item.label}</span>
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
+      <SiteHeader links={[{ label: "Destinations", href: "#properties" }]} />
 
       {/* ===== COLLECTION HERO ===== */}
       <motion.section
@@ -350,9 +264,9 @@ const Index = () => {
               Three extraordinary hotels, one philosophy of refined luxury.
             </p>
             <div className="collection-hero__amenities" aria-label="Collection highlights">
-              <span><BedDouble aria-hidden="true" /> Refined stays</span>
-              <span><UtensilsCrossed aria-hidden="true" /> Fine dining</span>
-              <span><Sparkles aria-hidden="true" /> Curated experiences</span>
+              <span><i><BedDouble aria-hidden="true" /></i><b>Refined stays</b></span>
+              <span><i><UtensilsCrossed aria-hidden="true" /></i><b>Fine dining</b></span>
+              <span><i><Sparkles aria-hidden="true" /></i><b>Curated experiences</b></span>
             </div>
             <Button asChild variant="outline" className="collection-hero__cta">
               <a href="#properties">Explore the collection <ArrowRight aria-hidden="true" /></a>

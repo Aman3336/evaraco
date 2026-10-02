@@ -6,6 +6,7 @@ import { useGallery, useRoomPrice } from '@/hooks/useHotelMedia';
 import ReserveFlow from '@/components/ReserveFlow';
 import HotelEvaraLogo from '@/components/HotelEvaraLogo';
 import { Button } from '@/components/ui/button';
+import SiteHeader from '@/components/SiteHeader';
 
 export default function RoomPage() {
   const { id, roomKey } = useParams({ from: '/hotel/$id/rooms/$roomKey' });
@@ -20,13 +21,7 @@ export default function RoomPage() {
 
   const amenities = room.amenities ?? room.features;
   return <div className="room-page min-h-screen bg-background text-foreground">
-    <header className="room-page__header">
-      <div className="room-page__header-inner">
-        <Button asChild variant="ghost" size="sm"><Link to="/hotel/$id" params={{ id }}><ArrowLeft size={16} /> <span className="hidden sm:inline">{hotel.name}</span></Link></Button>
-        <Link to="/hotel/$id" params={{ id }} className="room-page__home-link" aria-label="Hotel Evara home"><HotelEvaraLogo className="hotel-evara-logo--nav" /></Link>
-        <Button asChild variant="outline" size="sm"><a href="#availability">Reserve <ArrowRight size={14} /></a></Button>
-      </div>
-    </header>
+    <SiteHeader property links={[{ label: 'Hotel Evara', href: `/hotel/${id}` }, { label: 'Reserve', href: '#availability' }]} />
     <main>
       <section className="room-page__opening">
         <div className="room-page__intro"><span className="room-page__eyebrow">{hotel.name} · Rooms & Suites</span><h1>{room.name}</h1><p>{room.description}</p><a href="#availability" className="room-page__text-link">Request your stay <ArrowRight size={16} /></a></div>

@@ -7,6 +7,7 @@ import { useGallery } from "@/hooks/useHotelMedia";
 import MediaGallery from "@/components/MediaGallery";
 import RoomSection from "@/components/RoomSection";
 import BrandLogo from "@/components/BrandLogo";
+import SiteHeader from "@/components/SiteHeader";
 import { ArrowLeft, Phone, Mail, Clock, Users, Star } from "lucide-react";
 
 
@@ -90,18 +91,7 @@ const HighlightPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-12 md:h-14">
-          <button onClick={() => navigateTo(`/hotel/${id}`)} className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="text-[9px] tracking-wider uppercase font-body hidden sm:inline" style={{ fontWeight: 300 }}>Back</span>
-          </button>
-          <div className="absolute left-1/2 -translate-x-1/2">
-            <BrandLogo className="brand-logo--nav" />
-          </div>
-          <div className="w-10" />
-        </div>
-      </nav>
+      <SiteHeader property links={[{ label: 'Hotel Evara', href: `/hotel/${id}` }]} />
 
       {/* Hero */}
       <section className="relative h-[45vh] sm:h-[50vh] md:h-[65vh] overflow-hidden">
