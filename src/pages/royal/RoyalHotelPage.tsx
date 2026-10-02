@@ -13,6 +13,7 @@ import {
   Chandelier,
 } from "@/components/royal/RoyalCrest";
 import { RoyalAtmosphere, useRoyalSectionReveals } from "@/components/royal/RoyalAtmosphere";
+import BrandLogo from "@/components/BrandLogo";
 
 const roman = (n: number) => ["I","II","III","IV","V","VI","VII","VIII","IX","X"][n] || String(n+1);
 
@@ -202,7 +203,7 @@ const RoyalHotelPage = () => {
           <button onClick={() => navigate("/")} className={`flex items-center gap-2 font-display text-[11px] tracking-[0.4em] uppercase ${scrolled ? "text-foreground" : "text-gold"}`}>
             <ArrowLeft className="w-4 h-4" /> Maison
           </button>
-          <RoyalCrown className={`w-12 h-6 ${scrolled ? "text-gold-dark" : "text-gold"}`} />
+          <BrandLogo symbolOnly className="brand-logo--royal" />
           <div className={`hidden sm:block font-display text-[11px] tracking-[0.4em] uppercase ${scrolled ? "text-foreground" : "text-gold"}`}>{hotel.name}</div>
         </div>
       </header>
@@ -317,7 +318,7 @@ const RoyalHotelPage = () => {
       </section>
 
       <footer className="py-12 px-6 bg-[hsl(350_60%_10%)] text-gold text-center">
-        <RoyalCrown className="w-16 h-8 mx-auto opacity-80" />
+        <BrandLogo light className="brand-logo--footer mx-auto" />
         <div className="mt-3 font-display tracking-[0.5em] uppercase text-xs">Maison Evara · {hotel.name}</div>
         <div className="mt-2 italic text-[10px] opacity-60">© MMXXIV · Tous droits réservés</div>
       </footer>
