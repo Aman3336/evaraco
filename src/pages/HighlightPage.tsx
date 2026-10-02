@@ -187,7 +187,7 @@ const HighlightPage = () => {
         {highlightSlug === "comfortable-rooms-suites" && hotel.rooms.length > 0 && (
           <div className="mt-12 space-y-20">
             {hotel.rooms.map((room, i) => (
-              <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} reserveHref={`/hotel/${hotel.id}#booking`} />
+              <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} />
             ))}
           </div>
         )}

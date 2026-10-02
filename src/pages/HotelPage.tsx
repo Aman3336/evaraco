@@ -725,7 +725,7 @@ const HotelPage = () => {
             />
             <div className="max-w-6xl mx-auto space-y-20">
               {hotel.rooms.map((room, i) => (
-                <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} reserveHref="#booking" />
+                <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} />
               ))}
             </div>
             <div className="text-center mt-14">
