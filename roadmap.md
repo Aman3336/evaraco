@@ -14,4 +14,4 @@
 - [x] Verify home and hotel layouts at mobile and desktop widths.
 - [x] Add Hotel Evara property branding and a booking request confirmation page with hotel/home return links.
 - [x] Verify a real request is saved and confirmation/return journey works on mobile; check desktop layout.
-- [ ] Send each booking request to arrowentrepreneur@gmail.com with guest name, dates and room after a sender domain is configured and verified in Lovable Emails.
+- [ ] Send each booking request with guest name, dates and room to the owner's selected inbox; blocked until the inbox is confirmed and a sender domain is configured and verified in Lovable Emails.
