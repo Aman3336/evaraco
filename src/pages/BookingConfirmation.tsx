@@ -23,7 +23,7 @@ export default function BookingConfirmation() {
   return <div className="booking-confirmation">
     <header className="booking-confirmation__header"><Link to="/hotel/$id" params={{ id: "evara" }} aria-label="Return to Hotel Evara"><HotelEvaraLogo /></Link></header>
     <main className="booking-confirmation__main">
-      <div className="booking-confirmation__seal" aria-hidden="true"><Check size={31} strokeWidth={1.4} /></div>
+      {receipt && <div className="booking-confirmation__seal" aria-hidden="true"><Check size={31} strokeWidth={1.4} /></div>}
       <p className="booking-confirmation__eyebrow">Hotel Evara · Reservations</p>
       <h1>{receipt ? <>Your request is <em>with us.</em></> : <>Your stay <em>awaits.</em></>}</h1>
       <p className="booking-confirmation__intro">{receipt ? `Thank you, ${receipt.name}. We’ve received your request and will contact you to confirm availability and the final rate.` : "To request a stay, choose your room and dates at Hotel Evara."}</p>
@@ -34,7 +34,7 @@ export default function BookingConfirmation() {
         <div><Users size={18} /><span>Guests</span><strong>{receipt.guests}</strong></div>
       </div>}
       {receipt && <p className="booking-confirmation__reference">Request reference · {receipt.reference.slice(0, 8).toUpperCase()}</p>}
-      <p className="booking-confirmation__note">This is a request, not a confirmed reservation. No payment has been taken.</p>
+      {receipt && <p className="booking-confirmation__note">This is a request, not a confirmed reservation. No payment has been taken.</p>}
       <div className="booking-confirmation__actions">
         <Button asChild variant="outline"><Link to="/hotel/$id" params={{ id: "evara" }}><ArrowLeft size={15} /> Return to the hotel</Link></Button>
         <Button asChild><Link to="/">Explore Evara <ArrowRight size={15} /></Link></Button>
