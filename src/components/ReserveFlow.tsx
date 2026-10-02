@@ -39,11 +39,12 @@ interface ReserveFlowProps {
   rooms: HotelRoom[];
   initialRoomKey?: string;
   lockRoom?: boolean;
+  displayedRoomPrice?: string;
 }
 
 const STEPS = ["Stay", "Guest", "Confirm"] as const;
 
-const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = false }: ReserveFlowProps) => {
+const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = false, displayedRoomPrice }: ReserveFlowProps) => {
   const initialRoom = rooms.find((room) => room.key === initialRoomKey) ?? rooms[0];
   const saveReservation = useServerFn(submitReservation);
   const [step, setStep] = useState(0);
@@ -199,7 +200,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                           <BedDouble className="w-3.5 h-3.5" style={{ color: active ? "hsl(var(--gold))" : "hsl(var(--muted-foreground))" }} />
                           <span className="text-[11px] font-body tracking-wide uppercase" style={{ fontWeight: 500, letterSpacing: "0.1em" }}>{r.name}</span>
                         </div>
-                        <span className="text-[10px] text-muted-foreground/85 font-body block mt-1.5" style={{ fontWeight: 300 }}>{r.price} <span className="opacity-60">/ night</span></span>
+                        <span className="text-[10px] text-muted-foreground/85 font-body block mt-1.5" style={{ fontWeight: 300 }}>{lockRoom ? displayedRoomPrice ?? r.price : r.price} <span className="opacity-60">/ night</span></span>
                       </button>
                     );
                   })}

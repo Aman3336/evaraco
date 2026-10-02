@@ -359,7 +359,7 @@ const Index = () => {
             <div className="collection-hero__directory" aria-label="Explore the Evara properties">
               <span className="collection-hero__directory-label">The collection <i aria-hidden="true" /></span>
               {hotels.map((hotel, index) => <button key={hotel.id} type="button" onClick={() => handleClickHotel(hotel)}><small>0{index + 1}</small><span>{hotel.name}</span><ArrowRight size={15} aria-hidden="true" /></button>)}
-              <p>Darbhanga, Bihar <span aria-hidden="true">·</span> Since 2024</p>
+              <p>Darbhanga, Bihar <span aria-hidden="true">·</span> Hotel Evara since 2024</p>
             </div>
           </motion.div>
         </div>
