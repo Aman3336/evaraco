@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "@/lib/router-compat";
 import { hotels } from "@/data/hotels";
 import { Button } from "@/components/ui/button";
+import BrandLogo from "@/components/BrandLogo";
 import { ArrowRight, LogOut, Image as ImageIcon, ShieldCheck } from "lucide-react";
 import BotanicalDivider from "@/components/BotanicalDivider";
 import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
@@ -41,7 +42,7 @@ const Admin = () => {
               <ShieldCheck className="w-4 h-4" style={{ color: "hsl(var(--gold))" }} />
             </div>
             <div>
-              <h1 className="font-display text-base leading-none" style={{ fontWeight: 500 }}>EVARA Admin</h1>
+              <div className="flex items-center gap-2"><BrandLogo symbolOnly className="brand-logo--admin" /><h1 className="font-display text-base leading-none" style={{ fontWeight: 500 }}>EVARA Admin</h1></div>
               <span className="text-[10px] text-muted-foreground tracking-wider">Content Manager</span>
             </div>
           </div>

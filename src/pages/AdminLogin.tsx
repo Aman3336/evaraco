@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { toast } from "sonner";
 import LuxuryOrnament from "@/components/LuxuryOrnament";
+import BrandLogo from "@/components/BrandLogo";
 
 const PASSCODE = "0000";
 
@@ -46,6 +47,7 @@ const AdminLogin = () => {
     <div className="min-h-screen flex items-center justify-center px-5" style={{ background: "hsl(var(--background))" }}>
       <div className="w-full max-w-sm text-center">
         <LuxuryOrnament width={140} className="mx-auto mb-6" />
+        <BrandLogo className="brand-logo--footer mx-auto mb-3" />
         <h1 className="font-display text-3xl" style={{ fontWeight: 300, color: "hsl(var(--foreground))" }}>
           EVARA <span className="italic" style={{ color: "hsl(var(--gold))" }}>Admin</span>
         </h1>

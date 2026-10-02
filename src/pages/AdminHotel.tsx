@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { hotels } from "@/data/hotels";
 import { invalidateMedia } from "@/hooks/useHotelMedia";
 import { Button } from "@/components/ui/button";
+import BrandLogo from "@/components/BrandLogo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Upload, Trash2, Loader2, Save, Image as ImageIcon, Video as VideoIcon } from "lucide-react";
@@ -238,7 +239,7 @@ const AdminHotel = () => {
           </Link>
           <div className="text-center">
             <span className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground block leading-none">Managing</span>
-            <span className="text-sm tracking-[0.15em] uppercase font-display mt-1 block" style={{ fontWeight: 500 }}>{hotel.name}</span>
+            <span className="flex items-center justify-center gap-1 text-sm tracking-[0.15em] uppercase font-display mt-1" style={{ fontWeight: 500 }}><BrandLogo symbolOnly className="brand-logo--admin" /> {hotel.name}</span>
           </div>
           <div className="w-20" />
         </div>

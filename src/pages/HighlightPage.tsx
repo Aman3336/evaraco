@@ -6,6 +6,7 @@ import { galleryLoopVideo } from "@/data/hotels";
 import { useGallery } from "@/hooks/useHotelMedia";
 import MediaGallery from "@/components/MediaGallery";
 import RoomSection from "@/components/RoomSection";
+import BrandLogo from "@/components/BrandLogo";
 import { ArrowLeft, Phone, Mail, Clock, Users, Star } from "lucide-react";
 
 
@@ -96,7 +97,7 @@ const HighlightPage = () => {
             <span className="text-[9px] tracking-wider uppercase font-body hidden sm:inline" style={{ fontWeight: 300 }}>Back</span>
           </button>
           <div className="absolute left-1/2 -translate-x-1/2">
-            <span className="text-xs tracking-[0.15em] uppercase font-display" style={{ fontWeight: 300 }}>{hotel.name}</span>
+            <BrandLogo className="brand-logo--nav" />
           </div>
           <div className="w-10" />
         </div>
@@ -226,7 +227,7 @@ const HighlightPage = () => {
       {/* Footer */}
       <footer style={{ background: "hsl(var(--foreground))" }} className="border-t border-background/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 py-8 text-center">
-          <span className="text-base tracking-[0.25em] uppercase font-display text-background" style={{ fontWeight: 300 }}>EVARA Co.</span>
+          <BrandLogo light className="brand-logo--footer mx-auto" />
           <p className="text-[9px] text-background/40 font-body mt-3" style={{ fontWeight: 300 }}>© 2025 EVARA Co. All rights reserved.</p>
         </div>
       </footer>
