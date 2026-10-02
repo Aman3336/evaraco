@@ -264,9 +264,9 @@ const Index = () => {
               Three extraordinary hotels, one philosophy of refined luxury.
             </p>
             <div className="collection-hero__amenities" aria-label="Collection highlights">
-              <span><BedDouble aria-hidden="true" /> Refined stays</span>
-              <span><UtensilsCrossed aria-hidden="true" /> Fine dining</span>
-              <span><Sparkles aria-hidden="true" /> Curated experiences</span>
+              <span><i><BedDouble aria-hidden="true" /></i><b>Refined stays</b></span>
+              <span><i><UtensilsCrossed aria-hidden="true" /></i><b>Fine dining</b></span>
+              <span><i><Sparkles aria-hidden="true" /></i><b>Curated experiences</b></span>
             </div>
             <Button asChild variant="outline" className="collection-hero__cta">
               <a href="#properties">Explore the collection <ArrowRight aria-hidden="true" /></a>

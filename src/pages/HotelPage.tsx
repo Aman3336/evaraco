@@ -335,120 +335,23 @@ const HotelPage = () => {
         </div>
       </section>
 
-      {/* About — Modernist gold-framed welcome card (futuristic redesign) */}
+      {/* Welcome */}
       <FadeSection>
-        <section id="about" className="section-padding pt-0 relative overflow-hidden evara-welcome">
-          {/* Faint ornaments behind the welcome card */}
-          <div aria-hidden className="absolute inset-0 pointer-events-none">
-            <div className="absolute -top-16 -left-20 w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.05) 0%, transparent 65%)" }} />
-            <div className="absolute -bottom-20 -right-24 w-96 h-96 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.14) 0%, transparent 65%)" }} />
-            <div className="absolute top-8 left-6 w-40 h-40 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.16)" }} />
-            <div className="absolute top-8 left-6 w-40 h-40 scale-150 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.12)" }} />
-            <div className="absolute bottom-10 right-8 w-28 h-28 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
-            <span className="absolute -bottom-12 -left-6 font-display italic leading-none select-none" style={{ fontSize: "clamp(10rem, 30vw, 22rem)", color: "hsl(var(--gold) / 0.12)", fontWeight: 300 }}>{hotel.name.charAt(0)}</span>
-          </div>
-          <div className="relative max-w-3xl mx-auto px-2">
-            {/* Offset gold corner frames */}
-            <span className="absolute -top-2 -left-2 w-12 h-12 border-t border-l pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
-            <span className="absolute -bottom-2 -right-2 w-12 h-12 border-b border-r pointer-events-none z-10" style={{ borderColor: "hsl(var(--gold))" }} />
-
-            <div
-              className="relative p-1"
-            >
-              <div
-                className="relative flex flex-col items-center text-center px-6 py-12 sm:px-10 sm:py-16 evara-welcome__inner"
-              >
-                <motion.span
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="text-[10px] tracking-[0.4em] uppercase font-body"
-                  style={{ color: "hsl(var(--gold))", fontWeight: 500 }}
-                >
-                  Welcome to
-                </motion.span>
-
-                <motion.h2
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="font-display italic text-foreground leading-tight mt-3 mb-2"
-                  style={{ fontWeight: 300, fontSize: "clamp(2.2rem, 6vw, 3.5rem)" }}
-                >
-                  {hotel.name}
-                </motion.h2>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
-                  className="flex items-center gap-3 mb-6"
-                >
-                  <span className="h-px w-4" style={{ background: "hsl(var(--gold) / 0.4)" }} />
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-muted-foreground font-body" style={{ fontWeight: 400 }}>
-                    Stay · Dine · Celebrate
-                  </span>
-                  <span className="h-px w-4" style={{ background: "hsl(var(--gold) / 0.4)" }} />
-                </motion.div>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="text-muted-foreground font-body leading-[1.8] text-sm sm:text-[15px] max-w-xl px-1 mb-9"
-                  style={{ fontWeight: 300 }}
-                >
-                  {hotel.description}
-                </motion.p>
-
-                {/* Amenities — bare gold icons, tight editorial row */}
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="grid grid-cols-3 w-full gap-4 mb-9"
-                >
-                  {[
-                    { icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" },
-                    { icon: Car, label: "Valet Parking", value: "Available" },
-                    { icon: Phone, label: "Concierge", value: "24 / 7" },
-                  ].map((item, i) => (
-                    <div key={i} className="flex flex-col items-center min-w-0">
-                      <item.icon className="w-5 h-5 mb-2 shrink-0" style={{ color: "hsl(var(--gold))" }} strokeWidth={1} />
-                      <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.15em] text-muted-foreground font-body">{item.label}</span>
-                      <span className="text-[10px] sm:text-[11px] font-body text-foreground mt-0.5" style={{ fontWeight: 400 }}>{item.value}</span>
-                    </div>
-                  ))}
-                </motion.div>
-
-                {/* Actions — stacked framed buttons on mobile, row on larger screens */}
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4"
-                >
-                   <Button asChild
-                    className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] hover:opacity-90"
-                    style={{ background: "hsl(var(--foreground))", color: "hsl(var(--gold))", fontWeight: 500, border: "1px solid hsl(var(--foreground))" }}
-                  >
-                     <a href="#booking">Reserve <ArrowRight className="w-3 h-3" /></a>
-                   </Button>
-                  <a
-                    href="#experience"
-                    className="w-full sm:w-auto px-8 py-4 text-[10px] tracking-[0.22em] uppercase font-body inline-flex items-center justify-center gap-2 text-foreground transition-all duration-300 active:scale-[0.98] hover:opacity-80"
-                    style={{ border: "1px solid hsl(var(--gold) / 0.4)", fontWeight: 500 }}
-                  >
-                    Explore Experiences <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                </motion.div>
-              </div>
+        <section id="about" className="evara-welcome">
+          <div className="evara-welcome__arc" aria-hidden="true" />
+          <div className="evara-welcome__line" aria-hidden="true"><span>✦</span></div>
+          <div className="evara-welcome__content">
+            <span className="evara-welcome__eyebrow">Welcome to</span>
+            <div className="evara-welcome__spark" aria-hidden="true">✦</div>
+            <h2><span>Hotel</span><em>Evara</em></h2>
+            <p className="evara-welcome__motto">Stay <span>·</span> Dine <span>·</span> Celebrate</p>
+            <p className="evara-welcome__description">Hotel Evara offers a complete hospitality experience with comfortable rooms, a well-designed restaurant, rooftop dining, and event-ready banquet spaces. Established in October 2024, we combine modern elegance with warm hospitality.</p>
+            <div className="evara-welcome__amenities">
+              {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }) => <div key={label}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{label}</strong><small>{value}</small></div>)}
+            </div>
+            <div className="evara-welcome__actions">
+              <Button asChild><a href="#booking">Reserve a stay <ArrowRight aria-hidden="true" /></a></Button>
+              <Button asChild variant="outline"><a href="#experience">Explore experiences <ArrowUpRight aria-hidden="true" /></a></Button>
             </div>
           </div>
         </section>
@@ -458,22 +361,13 @@ const HotelPage = () => {
       {/* ===== Looping Cinematic Video (replaces old static picture after Explore Experiences) ===== */}
       {hotel.id === "evara" && (
         <FadeSection>
-          <section className="section-padding relative overflow-hidden evara-step" style={{ background: "hsl(var(--background))" }}>
-            <div aria-hidden className="absolute inset-0 pointer-events-none">
-              <div className="absolute -top-48 -right-52 w-[38rem] h-[38rem] rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold) / 0.16) 0%, transparent 65%)" }} />
-              <div className="absolute top-[20%] -right-20 w-72 h-72 rounded-full border" style={{ borderColor: "hsl(var(--gold) / 0.15)" }} />
-            </div>
-            <div className="relative max-w-5xl mx-auto evara-step__grid">
+          <section className="section-padding relative overflow-hidden evara-step">
+            <div className="evara-step__grid">
               <div className="relative evara-step__media">
                 <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
-                <span className="absolute -top-2 -left-2 w-10 h-10 border-t-2 border-l-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold))" }} />
-                <span className="absolute -bottom-2 -right-2 w-10 h-10 border-b-2 border-r-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold))" }} />
               </div>
               <div className="evara-step__copy">
-                <span className="evara-step__eyebrow">A Glimpse Inside</span>
                 <h2>Step Into <em>Evara</em></h2>
-                <p>Discover considered spaces for restful stays, memorable dining and moments worth celebrating.</p>
-                <Button asChild variant="outline" className="evara-step__action"><a href="#experience">Explore experiences <ArrowRight aria-hidden="true" /></a></Button>
               </div>
             </div>
           </section>
