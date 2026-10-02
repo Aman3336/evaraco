@@ -6,5 +6,5 @@ export function EvaraMark({ className = "" }: { className?: string }) {
 }
 
 export function EvaraBrand({ compact = false, className = "", style }: { compact?: boolean; className?: string; style?: CSSProperties }) {
-  return <span className={`evara-brand ${compact ? "evara-brand--compact" : ""} ${className}`} style={style}><EvaraMark className="evara-brand__mark" /><span className="evara-brand__word">EVARA<span className="evara-brand__period">.</span><small>HOTELS & RESORTS</small></span></span>;
+  return <span className={`evara-brand ${compact ? "evara-brand--compact" : ""} ${className}`} style={style}><EvaraMark className="evara-brand__mark" /><span className="evara-brand__word"><span>EVARA<span className="evara-brand__period">.</span></span><small>HOTELS & RESORTS</small></span></span>;
 }
