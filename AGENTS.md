@@ -23,3 +23,4 @@
 
 - Public wording overrides live in `site_content` and are read through `useSiteContent`; the editor writes only under authenticated admin RLS and realtime refreshes open pages, because visitors must not be able to change content.
 - Admin ownership is granted only by a server function after verifying the configured owner email and authenticated user; the historical public first-claim RPC is revoked, because a browser passcode or first-visitor claim is not secure.
+- Public hotel media and room prices subscribe to database change events and invalidate their read caches, because owner edits should appear in open visitor pages without reloading.
