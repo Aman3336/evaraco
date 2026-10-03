@@ -20,3 +20,6 @@
 - Evara's shared brand mark lives in `BrandLogo`, with the favicon at `public/favicon.png`; the forest/ivory/gold palette and EB Garamond/DM Sans typography live in `src/styles.css`. Room detail routes show live price overrides when present and use the existing private inquiry form; do not describe inquiries as confirmed inventory.
 - The Hotel Evara property and room pages use their own `HotelEvaraLogo` and property favicon, leaving the Evara Group identity on collection pages.
 - Public page navigation uses the shared `SiteHeader` wordmark and menu so transparent behavior and Home access stay consistent across page types.
+
+- Public wording overrides live in `site_content` and are read through `useSiteContent`; the editor writes only under authenticated admin RLS and realtime refreshes open pages, because visitors must not be able to change content.
+- Admin ownership is granted only by a server function after verifying the configured owner email and authenticated user; the historical public first-claim RPC is revoked, because a browser passcode or first-visitor claim is not secure.

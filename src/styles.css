@@ -1705,3 +1705,14 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 .site-header__toggle:hover { background: hsl(var(--background) / .85); }
 .site-header__menu { right: max(5%, calc((100vw - 85rem)/2)); }
 @media (max-width: 850px) { .site-header__inner { min-height: 4.5rem; } }
+.hotel-editorial-media { clip-path: none; }
+.hotel-editorial-row:first-child .hotel-editorial-media { border-radius: 48% 0 0 48%; }
+.hotel-editorial-row--reverse .hotel-editorial-media { border-radius: 0 48% 48% 0; }
+.hotel-editorial-row:not(:first-child):not(.hotel-editorial-row--reverse) .hotel-editorial-media { border-radius: 48% 0 0 48%; }
+.hotel-editorial-number { letter-spacing: .08em; }
+.hotel-editorial-index { font-size: clamp(4rem, 6vw, 6.5rem); }
+@media (max-width:700px) {
+ .hotel-editorial-row:first-child .hotel-editorial-media, .hotel-editorial-row:not(:first-child):not(.hotel-editorial-row--reverse) .hotel-editorial-media { border-radius: 48% 0 0 48%; }
+ .hotel-editorial-row--reverse .hotel-editorial-media { border-radius: 0 48% 48% 0; }
+ .hotel-editorial-index { font-size: 4.6rem; }
+}

@@ -20,6 +20,7 @@
 - [x] Expand hotel opening with blended feature strip; recreate reference welcome composition and simplify the video section.
 - [x] Verify home and hotel mobile/desktop layout and menu navigation.
 
-- [ ] Redesign home opening, destinations and shared header; remove stay edit.
-- [ ] Expand admin coverage to text and media for home, property, rooms and experiences; secure access.
-- [ ] Verify editor save/readback and mobile/desktop layouts.
+- [x] Redesign home opening, destinations and shared header; remove stay edit.
+- [ ] Expand admin coverage to all remaining section text and media for home, property, rooms and experiences; secure access.
+- [ ] Verify authenticated editor save/readback; requires a signed-in verified owner account.
+- [x] Verify signed-out editor gate and mobile/desktop destination layouts.

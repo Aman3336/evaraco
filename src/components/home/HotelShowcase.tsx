@@ -93,12 +93,8 @@ function HotelEditorialRow({
           if (event.key === "Enter" || event.key === " ") onClickHotel(hotel);
         }}
         aria-label={`Open ${name}`}
-        initial={{ clipPath: reverse ? "polygon(0 0, 0 0, 0 100%, 0 100%)" : "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" }}
-        animate={inView ? {
-          clipPath: reverse
-            ? "polygon(0 0, 86% 0, 100% 100%, 0 100%)"
-            : "polygon(14% 0, 100% 0, 100% 100%, 0 100%)",
-        } : {}}
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
         transition={{ duration: 1.05, delay: 0.08 + index * 0.08, ease: [0.76, 0, 0.24, 1] }}
       >
         {!fallbackFailed ? (

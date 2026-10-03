@@ -79,7 +79,7 @@ const Admin = () => {
             Manage your <span className="italic" style={{ color: "hsl(var(--gold))" }}>hotels</span>
           </h2>
           <p className="text-sm text-muted-foreground mt-4 max-w-lg mx-auto leading-relaxed">
-            Choose a property to update photos, videos, and pricing. Changes appear on the live site instantly.
+            Choose a property to update its wording, photos, videos, and pricing.
           </p>
         </div>
 
