@@ -306,8 +306,8 @@ const Index = () => {
             {/* Contact */}
             <div className="text-center">
               <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Get in Touch</span>
-              <a href="tel:+919031027961" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>+91 9031027961</a>
-              <a href="mailto:info@hotelevara.in" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>info@hotelevara.in</a>
+              <a href={`tel:${content("site.contact.phone", "+91 9031027961").replace(/\s/g, "")}`} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>{content("site.contact.phone", "+91 9031027961")}</a>
+              <a href={`mailto:${content("site.contact.email", "info@hotelevara.in")}`} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>{content("site.contact.email", "info@hotelevara.in")}</a>
               <p className="text-[10px] text-background/45 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>Darbhanga, Bihar, India</p>
             </div>
 
