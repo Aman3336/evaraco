@@ -12,7 +12,7 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 import { ArrowLeft, Phone, Mail, Clock, Users, Star } from "lucide-react";
 
 
-const highlightDetails: Record<string, {
+export const highlightDetails: Record<string, {
   hours?: string;
   capacity?: string;
   features?: string[];
@@ -89,7 +89,9 @@ const HighlightPage = () => {
   const title = content(`hotel.${id}.highlight.${highlight.key}.title`, highlight.title);
   const description = content(`hotel.${id}.highlight.${highlight.key}.description`, highlight.description);
   const details = highlightDetails[highlight.title];
+  const detail = (key: string, fallback: string) => content(`hotel.${id}.highlight.${highlight.key}.${key}`, fallback);
   const gallery = useGallery(id || "", `highlight-${highlight.key || highlightSlug}-gallery`, highlight.gallery || [highlight.image], galleryLoopVideo);
+  const mainImage = useGallery(id || "", `highlight-${highlight.key}-main`, [highlight.image])[0]?.url || highlight.image;
 
 
   return (
@@ -99,7 +101,7 @@ const HighlightPage = () => {
 
       {/* Hero */}
       <section className="relative h-[45vh] sm:h-[50vh] md:h-[65vh] overflow-hidden">
-        <img src={highlight.image} alt={highlight.title} className="w-full h-full object-cover" />
+        <img src={mainImage} alt={title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 via-foreground/15 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-14">
           <div className="flex gap-1 mb-2">
@@ -109,7 +111,7 @@ const HighlightPage = () => {
           </div>
           <span className="text-[9px] tracking-[0.3em] uppercase text-primary-foreground/40 font-body" style={{ fontWeight: 300 }}>{hotel.name}</span>
           <h1 className="text-xl sm:text-2xl md:text-4xl font-display text-primary-foreground mt-1 tracking-wide" style={{ fontWeight: 300 }}>
-            {highlight.title}
+             {title}
           </h1>
         </div>
       </section>
@@ -121,13 +123,13 @@ const HighlightPage = () => {
             {details.hours && (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Clock className="w-3.5 h-3.5 text-primary/70" />
-                <span className="text-[9px] sm:text-[10px] font-body" style={{ fontWeight: 300 }}>{details.hours}</span>
+                 <span className="text-[9px] sm:text-[10px] font-body" style={{ fontWeight: 300 }}>{detail("hours", details.hours)}</span>
               </div>
             )}
             {details.capacity && (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Users className="w-3.5 h-3.5 text-primary/70" />
-                <span className="text-[9px] sm:text-[10px] font-body" style={{ fontWeight: 300 }}>{details.capacity}</span>
+                 <span className="text-[9px] sm:text-[10px] font-body" style={{ fontWeight: 300 }}>{detail("capacity", details.capacity)}</span>
               </div>
             )}
           </div>
@@ -146,9 +148,9 @@ const HighlightPage = () => {
             transition={{ duration: 0.6, delay: i * 0.1 }}
           >
             <span className="text-[9px] tracking-[0.3em] uppercase text-primary/60 font-body" style={{ fontWeight: 300 }}>0{i + 1}</span>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-display text-foreground tracking-wide mt-1" style={{ fontWeight: 300 }}>{section.title}</h2>
+             <h2 className="text-lg sm:text-xl md:text-2xl font-display text-foreground tracking-wide mt-1" style={{ fontWeight: 300 }}>{detail(`section.${i}.title`, section.title)}</h2>
             <div className="gold-divider-left mt-2 mb-4" />
-            <p className="text-sm text-muted-foreground font-body leading-relaxed" style={{ fontWeight: 300 }}>{section.content}</p>
+             <p className="text-sm text-muted-foreground font-body leading-relaxed" style={{ fontWeight: 300 }}>{detail(`section.${i}.content`, section.content)}</p>
           </motion.div>
         ))}
 
@@ -162,7 +164,7 @@ const HighlightPage = () => {
           >
             <h3 className="text-lg font-display text-foreground tracking-wide mb-4" style={{ fontWeight: 300 }}>Features & Amenities</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {details.features.map((feature, i) => (
+               {detail("features", details.features.join("\n")).split("\n").map(item => item.trim()).filter(Boolean).map((feature, i) => (
                 <div key={i} className="flex items-start gap-2.5 p-3 rounded-lg bg-secondary/50 border border-border/20">
                   <div className="w-1 h-1 rounded-full bg-primary/40 mt-1.5 shrink-0" />
                   <span className="text-sm text-muted-foreground font-body" style={{ fontWeight: 300 }}>{feature}</span>
@@ -182,7 +184,7 @@ const HighlightPage = () => {
         {highlightSlug === "comfortable-rooms-suites" && hotel.rooms.length > 0 && (
           <div className="mt-12 space-y-20">
             {hotel.rooms.map((room, i) => (
-              <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} />
+              <RoomSection key={room.key} hotelId={hotel.id} room={{ ...room, name: content(`hotel.${id}.room.${room.key}.name`, room.name), amenities: content(`hotel.${id}.room.${room.key}.amenities`, (room.amenities || []).join("\n")).split("\n").map(item => item.trim()).filter(Boolean) }} index={i} />
             ))}
           </div>
         )}

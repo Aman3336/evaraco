@@ -13,6 +13,7 @@ import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import BotanicalDivider from "@/components/BotanicalDivider";
 import ContentEditor, { type ContentField } from "@/components/admin/ContentEditor";
 import { checkOwner } from "@/pages/AdminLogin";
+import { highlightDetails } from "@/pages/HighlightPage";
 
 interface MediaRow {
   id: string;
@@ -268,6 +269,15 @@ const AdminHotel = () => {
           ...hotel.highlights.flatMap(h => [
             { key: `hotel.${hotel.id}.highlight.${h.key}.title`, label: `${h.title} title`, initial: h.title },
             { key: `hotel.${hotel.id}.highlight.${h.key}.description`, label: `${h.title} description`, initial: h.description, multiline: true },
+            ...(() => { const details = highlightDetails[h.title]; return details ? [
+              ...(details.hours ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.hours`, label: `${h.title} hours`, initial: details.hours }] : []),
+              ...(details.capacity ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.capacity`, label: `${h.title} capacity`, initial: details.capacity }] : []),
+              ...(details.features ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.features`, label: `${h.title} features (one per line)`, initial: details.features.join("\n"), multiline: true }] : []),
+              ...(details.sections || []).flatMap((section, index) => [
+                { key: `hotel.${hotel.id}.highlight.${h.key}.section.${index}.title`, label: `${h.title} section ${index + 1} title`, initial: section.title },
+                { key: `hotel.${hotel.id}.highlight.${h.key}.section.${index}.content`, label: `${h.title} section ${index + 1} copy`, initial: section.content, multiline: true },
+              ]),
+            ] : []; })(),
           ]),
           ...hotel.rooms.flatMap(r => [
             { key: `hotel.${hotel.id}.room.${r.key}.name`, label: `${r.name} name`, initial: r.name },
