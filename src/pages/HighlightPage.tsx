@@ -8,6 +8,7 @@ import MediaGallery from "@/components/MediaGallery";
 import RoomSection from "@/components/RoomSection";
 import BrandLogo from "@/components/BrandLogo";
 import SiteHeader from "@/components/SiteHeader";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { ArrowLeft, Phone, Mail, Clock, Users, Star } from "lucide-react";
 
 
@@ -49,6 +50,7 @@ const highlightDetails: Record<string, {
 };
 
 const HighlightPage = () => {
+  const content = useSiteContent();
   const { id, highlightSlug } = useParams();
   const navigateTo = useNavigate();
   const hotel = hotels.find((h) => h.id === id);
@@ -84,6 +86,8 @@ const HighlightPage = () => {
     );
   }
 
+  const title = content(`hotel.${id}.highlight.${highlight.key}.title`, highlight.title);
+  const description = content(`hotel.${id}.highlight.${highlight.key}.description`, highlight.description);
   const details = highlightDetails[highlight.title];
   const gallery = useGallery(id || "", `highlight-${highlight.key || highlightSlug}-gallery`, highlight.gallery || [highlight.image], galleryLoopVideo);
 
@@ -170,7 +174,7 @@ const HighlightPage = () => {
 
         {!details && (
           <div className="mb-10">
-            <p className="text-sm text-muted-foreground font-body leading-relaxed" style={{ fontWeight: 300 }}>{highlight.description}</p>
+            <p className="text-sm text-muted-foreground font-body leading-relaxed" style={{ fontWeight: 300 }}>{description}</p>
           </div>
         )}
 
