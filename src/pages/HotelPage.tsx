@@ -151,12 +151,14 @@ const EvaraExperience = ({
   premiumImage: string;
   onNavigate: () => void;
 }) => {
+  const content = useSiteContent();
   const image = useMediaUrl(hotelId, `highlight-${highlight.key}-main`, index === 2 ? premiumImage : highlight.image);
   const feature = [
     { label: "Experience", first: "CHAUKAA", second: "Restaurant", description: "A multi-cuisine restaurant with a warm ambience, perfect for family dining and celebrations.", action: "Explore" },
     { label: "Experience", first: "Mandap", second: "Banquet Hall", description: "An elegant space for weddings, engagements, birthday parties and corporate events.", action: "Explore" },
     { label: "Rooms & Suites", first: "Premium", second: "Room", description: "Spacious interiors, hand-finished textures and a serene retreat with city views.", action: "Explore room" },
   ][index];
+  const field = (key: string, fallback: string) => content(`hotel.${hotelId}.experience.${index}.${key}`, fallback);
 
   return (
     <article
@@ -166,13 +168,13 @@ const EvaraExperience = ({
         <div className="evara-experience__line-art" aria-hidden="true">
           {index === 0 ? <UtensilsCrossed /> : index === 1 ? <Sparkles /> : <BedDouble />}
         </div>
-        <div className="evara-experience__eyebrow">{feature.label}<span aria-hidden="true" /></div>
-        <h3 className="evara-experience__title">{feature.first}<br /><em>{feature.second}</em></h3>
+        <div className="evara-experience__eyebrow">{field("label", feature.label)}<span aria-hidden="true" /></div>
+        <h3 className="evara-experience__title">{field("first", feature.first)}<br /><em>{field("second", feature.second)}</em></h3>
         <span className="evara-experience__rule" aria-hidden="true" />
-        <p className="evara-experience__description">{feature.description}</p>
+        <p className="evara-experience__description">{field("description", feature.description)}</p>
         <Button variant="ghost" onClick={onNavigate} className="evara-experience__action" aria-label={`${feature.action} ${highlight.title}`}>
           <span className="evara-experience__action-icon"><ArrowRight aria-hidden="true" /></span>
-          <span className="evara-experience__action-label">{feature.action}</span>
+          <span className="evara-experience__action-label">{field("action", feature.action)}</span>
         </Button>
         <div className="evara-experience__index" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><i /></div>
       </div>
@@ -253,7 +255,7 @@ const HotelPage = () => {
           <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.6)" }} />
         </div>
 
-        <h1 className="text-3xl md:text-5xl font-display text-foreground relative z-10" style={{ fontWeight: 300 }}>{hotel.name}</h1>
+        <h1 className="text-3xl md:text-5xl font-display text-foreground relative z-10" style={{ fontWeight: 300 }}>{edit("name", hotel.name)}</h1>
 
         {/* Animated shimmering Coming Soon */}
         <div className="relative z-10 mt-5 overflow-hidden">
@@ -319,7 +321,7 @@ const HotelPage = () => {
 
           <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
             <span className="evara-hero__top-line" aria-hidden="true" />
-            <h1><span>Hotel</span> <em>Evara</em></h1>
+            <h1>{edit("name", hotel.name)}</h1>
             <p>{edit("tagline", "WHERE COMFORT MEETS ELEGANCE")}</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
             <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
@@ -347,7 +349,7 @@ const HotelPage = () => {
           <div className="evara-welcome__content">
             <span className="evara-welcome__eyebrow">Welcome to</span>
             <div className="evara-welcome__spark" aria-hidden="true">✦</div>
-            <h2><span>Hotel</span><em>Evara</em></h2>
+            <h2><span>{edit("name", hotel.name)}</span></h2>
             <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
             <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
             <div className="evara-welcome__amenities">
@@ -581,7 +583,7 @@ const HotelPage = () => {
           <SectionHeader eyebrow={edit("amenities.eyebrow", "Curated Experience")} title={edit("amenities.title", "Hotel")} accent={edit("amenities.accent", "Amenities")} className="mb-10" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 md:gap-3 max-w-4xl mx-auto">
-            {hotel.amenities.map((amenity, i) => (
+            {edit("amenities.items", hotel.amenities.join("\n")).split("\n").map(item => item.trim()).filter(Boolean).map((amenity, i) => (
               <motion.div
                 key={i}
                 className="flex flex-col items-center gap-1.5 p-3 md:p-4 glass-card rounded-lg hover-gold-border luxe-fog text-center transition-all duration-300"
@@ -609,7 +611,7 @@ const HotelPage = () => {
           <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {[
               { value: hotel.rooms.length + "+", label: "Room Types" },
-              { value: hotel.amenities.length + "+", label: "Amenities" },
+              { value: edit("amenities.items", hotel.amenities.join("\n")).split("\n").filter(Boolean).length + "+", label: "Amenities" },
               { value: hotel.highlights.length, label: "Experiences" },
               { value: "5.0", label: "Rating" },
             ].map((stat, i) => (
