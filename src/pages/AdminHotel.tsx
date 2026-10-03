@@ -299,6 +299,9 @@ const AdminHotel = () => {
             { key: `hotel.${hotel.id}.room.${r.key}.name`, label: `${r.name} name`, initial: r.name },
             { key: `hotel.${hotel.id}.room.${r.key}.description`, label: `${r.name} description`, initial: r.description, multiline: true },
             { key: `hotel.${hotel.id}.room.${r.key}.amenities`, label: `${r.name} amenities (one per line)`, initial: (r.amenities || []).join("\n"), multiline: true },
+            { key: `hotel.${hotel.id}.room.${r.key}.amenities.title`, label: `${r.name} amenities heading`, initial: "Made for a restful stay." },
+            { key: `hotel.${hotel.id}.room.${r.key}.booking.title`, label: `${r.name} booking heading`, initial: "Request your stay." },
+            { key: `hotel.${hotel.id}.room.${r.key}.booking.description`, label: `${r.name} booking description`, initial: "Select your preferred dates and share your details. We’ll be in touch to confirm.", multiline: true },
           ]),
         ] satisfies ContentField[]} />
         {/* GROUP 01 — HOTEL PAGE ESSENTIALS */}
