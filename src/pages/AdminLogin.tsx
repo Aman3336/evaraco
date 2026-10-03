@@ -5,6 +5,7 @@ import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import BrandLogo from "@/components/BrandLogo";
+import { connectOwner } from "@/lib/owner.functions";
 
 export async function checkOwner() {
   const { data: { user } } = await supabase.auth.getUser();
@@ -30,9 +31,8 @@ export default function AdminLogin() {
     return () => { active = false; };
   }, [navigate]);
   async function claim() {
-    const { data, error: claimError } = await supabase.rpc("claim_admin");
-    if (claimError || !data) setError(claimError?.message || "An owner already exists. Ask them for access.");
-    else { toast.success("Owner account connected"); navigate("/admin"); }
+    try { await connectOwner(); toast.success("Owner account connected"); navigate("/admin"); }
+    catch (claimError) { setError(claimError instanceof Error ? claimError.message : "This account is not authorized."); }
   }
   return <main className="min-h-screen bg-background grid place-items-center px-6">
     <div className="max-w-sm w-full text-center space-y-6">

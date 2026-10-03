@@ -14,7 +14,7 @@ export default function HomeMediaEditor() {
       const path = `__site__/home-hero/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g, "-")}`;
       const { error } = await supabase.storage.from("hotel-media").upload(path, file, { contentType: file.type });
       if (error) throw error;
-      const { data, error: signedError } = await supabase.storage.from("hotel-media").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+      const { data, error: signedError } = await supabase.storage.from("hotel-media").createSignedUrl(path, 60 * 60 * 24 * 365);
       if (signedError || !data?.signedUrl) throw signedError || new Error("Could not display image");
       const { error: deleteError } = await supabase.from("hotel_media").delete().eq("hotel_id", "__site__").eq("section_key", "home-hero");
       if (deleteError) throw deleteError;
