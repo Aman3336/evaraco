@@ -321,7 +321,7 @@ const HotelPage = () => {
 
           <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
             <span className="evara-hero__top-line" aria-hidden="true" />
-            <h1>{edit("name", hotel.name)}</h1>
+            <h1>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span> <em>Evara</em></> : edit("name", hotel.name)}</h1>
             <p>{edit("tagline", "WHERE COMFORT MEETS ELEGANCE")}</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
             <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
@@ -349,11 +349,11 @@ const HotelPage = () => {
           <div className="evara-welcome__content">
             <span className="evara-welcome__eyebrow">Welcome to</span>
             <div className="evara-welcome__spark" aria-hidden="true">✦</div>
-            <h2><span>{edit("name", hotel.name)}</span></h2>
+            <h2>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span><em>Evara</em></> : <span>{edit("name", hotel.name)}</span>}</h2>
             <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
             <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
             <div className="evara-welcome__amenities">
-              {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }) => <div key={label}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{label}</strong><small>{value}</small></div>)}
+              {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }, index) => <div key={index}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{edit(`welcome.amenity.${index}.label`, label)}</strong><small>{edit(`welcome.amenity.${index}.value`, value)}</small></div>)}
             </div>
             <div className="evara-welcome__actions">
               <Button asChild><a href="#booking">Reserve a stay <ArrowRight aria-hidden="true" /></a></Button>
