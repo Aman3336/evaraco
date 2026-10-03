@@ -6,8 +6,8 @@ import { Phone, Mail, Instagram, Menu, X, ArrowRight, BedDouble, UtensilsCrossed
 import LuxuryOrnament from "@/components/LuxuryOrnament";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
-import StayMatcher from "@/components/home/StayMatcher";
 import { Button } from "@/components/ui/button";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import heroArch from "@/assets/evara-hero-arch.png.asset.json";
 import BrandLogo from "@/components/BrandLogo";
 import SiteHeader from "@/components/SiteHeader";
@@ -70,6 +70,8 @@ const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; in
 
 const Index = () => {
   const navigate = useNavigate();
+  const content = useSiteContent();
+  const homeImage = useMediaUrl("__site__", "home-hero", heroArch.url);
   const [menuOpen, setMenuOpen] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
   const [introPhase, setIntroPhase] = useState(0);
@@ -243,7 +245,7 @@ const Index = () => {
         animate={introComplete ? { opacity: 1 } : {}}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <img className="collection-hero__image" src={heroArch.url} alt="Hotel Evara beyond a gilded arch" width={940} height={1672} fetchPriority="high" />
+        <img className="collection-hero__image" src={homeImage} alt="Hotel Evara beyond a gilded arch" width={940} height={1672} fetchPriority="high" />
         <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
         <div className="collection-hero__content">
           <motion.div
@@ -252,16 +254,12 @@ const Index = () => {
             animate={introComplete ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
           >
-            <div className="collection-hero__eyebrow">
-              <span aria-hidden="true" /> The Evara Collection
-            </div>
             <h1 className="collection-hero__title">
-              <span>Experience the</span>
-              <em>Luxury</em>
+              <span>{content("home.hero.title", "Experience the")}</span>
+              <em>{content("home.hero.accent", "Luxury")}</em>
             </h1>
-            <span className="collection-hero__rule" aria-hidden="true" />
             <p className="collection-hero__description">
-              Three extraordinary hotels, one philosophy of refined luxury.
+              {content("home.hero.description", "Three extraordinary stays, one refined experience.")}
             </p>
             <div className="collection-hero__amenities" aria-label="Collection highlights">
               <span><i><BedDouble aria-hidden="true" /></i><b>Refined stays</b></span>
@@ -278,7 +276,6 @@ const Index = () => {
       {/* ===== PROPERTIES SECTION — futuristic luxury showcase ===== */}
       <main>
         <HotelShowcase onClickHotel={handleClickHotel} />
-        <StayMatcher />
       </main>
 
       {/* ===== LUXURY FOOTER ===== */}
@@ -309,8 +306,8 @@ const Index = () => {
             {/* Contact */}
             <div className="text-center">
               <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Get in Touch</span>
-              <a href="tel:+919031027961" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>+91 9031027961</a>
-              <a href="mailto:info@hotelevara.in" className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>info@hotelevara.in</a>
+              <a href={`tel:${content("site.contact.phone", "+91 9031027961").replace(/\s/g, "")}`} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>{content("site.contact.phone", "+91 9031027961")}</a>
+              <a href={`mailto:${content("site.contact.email", "info@hotelevara.in")}`} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>{content("site.contact.email", "info@hotelevara.in")}</a>
               <p className="text-[10px] text-background/45 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>Darbhanga, Bihar, India</p>
             </div>
 

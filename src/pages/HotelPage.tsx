@@ -26,6 +26,7 @@ import RoomSection from "@/components/RoomSection";
 import BrandLogo from "@/components/BrandLogo";
 import HotelEvaraLogo from "@/components/HotelEvaraLogo";
 import SiteHeader from "@/components/SiteHeader";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
 import evaraVideoPoster from "@/assets/evara-video-poster.jpg.asset.json";
@@ -192,6 +193,9 @@ const EvaraExperience = ({
 
 const HotelPage = () => {
   const { id } = useParams();
+  const content = useSiteContent();
+  const welcomeBackground = useMediaUrl(id || "", "welcome-background", "");
+  const edit = (key: string, fallback: string) => content(`hotel.${id}.${key}`, fallback);
   const navigateTo = useNavigate();
   const navigateWithTransition = (path: string) => navigateTo(path);
   const hotel = hotels.find((h) => h.id === id);
@@ -316,7 +320,7 @@ const HotelPage = () => {
           <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
             <span className="evara-hero__top-line" aria-hidden="true" />
             <h1><span>Hotel</span> <em>Evara</em></h1>
-            <p>WHERE COMFORT MEETS ELEGANCE</p>
+            <p>{edit("tagline", "WHERE COMFORT MEETS ELEGANCE")}</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
             <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
           </motion.div>
@@ -337,7 +341,7 @@ const HotelPage = () => {
 
       {/* Welcome */}
       <FadeSection>
-        <section id="about" className="evara-welcome">
+        <section id="about" className="evara-welcome" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
           <div className="evara-welcome__arc" aria-hidden="true" />
           <div className="evara-welcome__line" aria-hidden="true"><span>✦</span></div>
           <div className="evara-welcome__content">
@@ -345,7 +349,7 @@ const HotelPage = () => {
             <div className="evara-welcome__spark" aria-hidden="true">✦</div>
             <h2><span>Hotel</span><em>Evara</em></h2>
             <p className="evara-welcome__motto">Stay <span>·</span> Dine <span>·</span> Celebrate</p>
-            <p className="evara-welcome__description">Hotel Evara offers a complete hospitality experience with comfortable rooms, a well-designed restaurant, rooftop dining, and event-ready banquet spaces. Established in October 2024, we combine modern elegance with warm hospitality.</p>
+            <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
             <div className="evara-welcome__amenities">
               {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }) => <div key={label}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{label}</strong><small>{value}</small></div>)}
             </div>
@@ -384,7 +388,7 @@ const HotelPage = () => {
             <EvaraExperience
               key={highlight.key || i}
               hotelId={hotel.id}
-              highlight={highlight}
+              highlight={{...highlight, title: edit(`highlight.${highlight.key}.title`, highlight.title), description: edit(`highlight.${highlight.key}.description`, highlight.description)}}
               index={i}
               premiumImage={hotel.rooms[0]?.image || highlight.image}
               onNavigate={() => navigateTo(`/hotel/${id}/${toSlug(highlight.title)}`)}
@@ -393,7 +397,7 @@ const HotelPage = () => {
             <HighlightCard
               key={highlight.key || i}
               hotelId={hotel.id}
-              highlight={highlight}
+              highlight={{...highlight, title: edit(`highlight.${highlight.key}.title`, highlight.title), description: edit(`highlight.${highlight.key}.description`, highlight.description)}}
               index={i}
               onNavigate={() => navigateTo(`/hotel/${id}/${toSlug(highlight.title)}`)}
             />
@@ -544,7 +548,7 @@ const HotelPage = () => {
             />
             <div className="max-w-6xl mx-auto space-y-20">
               {hotel.rooms.map((room, i) => (
-                <RoomSection key={room.key} hotelId={hotel.id} room={room} index={i} />
+                <RoomSection key={room.key} hotelId={hotel.id} room={{...room, name: edit(`room.${room.key}.name`, room.name), description: edit(`room.${room.key}.description`, room.description)}} index={i} />
               ))}
             </div>
             <div className="text-center mt-14">

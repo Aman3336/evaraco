@@ -2,10 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 type SiteHeaderProps = { property?: boolean; links?: { label: string; href: string }[] };
 
 export default function SiteHeader({ property = false, links = [] }: SiteHeaderProps) {
+  const content = useSiteContent();
+  const email = content("site.contact.email", "info@hotelevara.in");
+  const brand = content("site.brand", "Evara");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -19,7 +23,7 @@ export default function SiteHeader({ property = false, links = [] }: SiteHeaderP
   return (
     <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="site-header__inner">
-        <Link to="/" className="site-header__name" aria-label="Evara home">{property ? <>Hotel <em>Evara</em></> : "Evara"}</Link>
+        <Link to="/" className="site-header__name" aria-label="Evara home">{property ? <>Hotel <em>Evara</em></> : brand}</Link>
         <nav className="site-header__links" aria-label="Page navigation">
           {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>
@@ -31,7 +35,7 @@ export default function SiteHeader({ property = false, links = [] }: SiteHeaderP
         <Link to="/" onClick={() => setOpen(false)}>Home</Link>
         {property && <Link to="/hotel/$id" params={{ id: "evara" }} onClick={() => setOpen(false)}>Hotel Evara</Link>}
         {links.map(({ label, href }) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a href="mailto:info@hotelevara.in" onClick={() => setOpen(false)}>Contact</a>
+        <a href={`mailto:${email}`} onClick={() => setOpen(false)}>Contact</a>
       </nav>}
     </header>
   );

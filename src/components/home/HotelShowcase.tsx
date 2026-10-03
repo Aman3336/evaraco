@@ -6,6 +6,7 @@ import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { Button } from "@/components/ui/button";
 import evaraFallback from "@/assets/hotel-evara.jpg";
 import BrandLogo from "@/components/BrandLogo";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 type Hotel = (typeof hotels)[number];
 
@@ -27,6 +28,7 @@ function HotelEditorialRow({
   index: number;
   onClickHotel: (hotel: Hotel) => void;
 }) {
+  const content = useSiteContent();
   const rowRef = useRef<HTMLElement>(null);
   const inView = useInView(rowRef, { once: true, margin: "-12% 0px" });
   const reducedMotion = useReducedMotion();
@@ -38,6 +40,9 @@ function HotelEditorialRow({
   const localFallback = hotel.id === "evara" ? evaraFallback : hotel.cardImage;
   const imageSrc = imageFailed && mediaUrl !== localFallback ? localFallback : mediaUrl;
   const copy = presentation[index] ?? { name: hotel.name, tagline: hotel.tagline };
+  const name = content(`home.hotel.${hotel.id}.title`, copy.name);
+  const tagline = content(`home.hotel.${hotel.id}.tagline`, copy.tagline);
+  const description = content(`home.hotel.${hotel.id}.description`, hotel.description === "Opening Soon" ? "A new chapter of hospitality is on its way." : "A considered place for stays, dining and celebrations.");
   const reverse = index % 2 === 1;
 
   return (
@@ -58,8 +63,9 @@ function HotelEditorialRow({
           <span>{String(index + 1).padStart(2, "0")}</span>
           <i aria-hidden />
         </div>
-        <h3>{minimalTitle(copy.name)}</h3>
-        <p className="hotel-editorial-tagline">{copy.tagline}</p>
+        <h3>{minimalTitle(name)}</h3>
+        <p className="hotel-editorial-tagline">{tagline}</p>
+        <p className="hotel-editorial-description">{description}</p>
         <div className="hotel-editorial-action">
           <Button
             type="button"
@@ -114,17 +120,19 @@ function HotelEditorialRow({
         )}
         <span className="hotel-editorial-sheen" aria-hidden />
       </motion.div>
+      <span className="hotel-editorial-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     </motion.article>
   );
 }
 
 export default function HotelShowcase({ onClickHotel }: { onClickHotel: (hotel: Hotel) => void }) {
+  const content = useSiteContent();
   return (
     <section id="properties" className="hotel-editorial-section">
       <div className="hotel-editorial-intro">
-        <span>Our destinations</span>
-        <h2>Three expressions of <em>Evara</em></h2>
-        <p>City refinement, restorative nature, and a new chapter of modern hospitality.</p>
+        <span>{content("home.destinations.eyebrow", "Our destinations")}</span>
+        <h2>{content("home.destinations.title", "Three expressions of")} <em>{content("home.destinations.accent", "Evara")}</em></h2>
+        <p>{content("home.destinations.description", "City refinement, restorative nature, and a new chapter of modern hospitality.")}</p>
       </div>
       <div className="hotel-editorial-list">
         {hotels.map((hotel, index) => (

@@ -11,6 +11,8 @@ import { ArrowLeft, Upload, Trash2, Loader2, Save, Image as ImageIcon, Video as 
 import { toast } from "sonner";
 import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import BotanicalDivider from "@/components/BotanicalDivider";
+import ContentEditor, { type ContentField } from "@/components/admin/ContentEditor";
+import { checkOwner } from "@/pages/AdminLogin";
 
 interface MediaRow {
   id: string;
@@ -38,14 +40,13 @@ const AdminHotel = () => {
   const [savingPrice, setSavingPrice] = useState<string | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
 
-  // Verify admin via passcode gate
+  // Verify the authenticated owner through the database
   useEffect(() => {
-    if (sessionStorage.getItem("admin_gate") !== "1") {
-      navigate("/admin/login");
-      return;
-    }
-    setIsAdmin(true);
-    setChecking(false);
+    checkOwner().then(allowed => {
+      if (!allowed) navigate("/admin/login");
+      setIsAdmin(allowed);
+      setChecking(false);
+    });
   }, [navigate]);
 
   // Load all media for this hotel + auto-heal old broken public URLs
@@ -113,6 +114,7 @@ const AdminHotel = () => {
   const heroSections: SectionDef[] = [
     { key: "homepage-card", label: "Homepage Card Image", hint: "Main picture shown for this hotel on the homepage grid" },
     { key: "hero", label: "Hero Image", hint: "First image visible when the hotel page opens" },
+    { key: "welcome-background", label: "Welcome Background", hint: "Background behind the welcome section" },
     { key: "main-gallery", label: "Main Gallery (Moments & Spaces mosaic)", hint: "Used on the Hotel Evara page mosaic" },
     { key: "evara-loop-video", label: "Step Into Evara — Looping Video", hint: "Cinematic 9:16 video tile after Explore Experiences" },
   ];
@@ -246,6 +248,21 @@ const AdminHotel = () => {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 md:px-10 py-12 space-y-16">
+        <ContentEditor title="Property wording" fields={[
+          { key: `hotel.${hotel.id}.name`, label: "Property name", initial: hotel.name },
+          { key: `hotel.${hotel.id}.tagline`, label: "Tagline", initial: hotel.tagline },
+          { key: `hotel.${hotel.id}.description`, label: "Welcome description", initial: hotel.description, multiline: true },
+          { key: `hotel.${hotel.id}.address`, label: "Address", initial: hotel.address },
+          ...hotel.highlights.flatMap(h => [
+            { key: `hotel.${hotel.id}.highlight.${h.key}.title`, label: `${h.title} title`, initial: h.title },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.description`, label: `${h.title} description`, initial: h.description, multiline: true },
+          ]),
+          ...hotel.rooms.flatMap(r => [
+            { key: `hotel.${hotel.id}.room.${r.key}.name`, label: `${r.name} name`, initial: r.name },
+            { key: `hotel.${hotel.id}.room.${r.key}.description`, label: `${r.name} description`, initial: r.description, multiline: true },
+            { key: `hotel.${hotel.id}.room.${r.key}.amenities`, label: `${r.name} amenities (one per line)`, initial: (r.amenities || []).join("\n"), multiline: true },
+          ]),
+        ] satisfies ContentField[]} />
         {/* GROUP 01 — HOTEL PAGE ESSENTIALS */}
         <GroupHeader eyebrow="Group 01" title="Hotel Page Essentials" description="Hero image, main gallery and the looping intro video." />
         <div className="grid gap-5">
