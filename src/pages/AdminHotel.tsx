@@ -285,6 +285,10 @@ const AdminHotel = () => {
           ...hotel.highlights.flatMap(h => [
             { key: `hotel.${hotel.id}.highlight.${h.key}.title`, label: `${h.title} title`, initial: h.title },
             { key: `hotel.${hotel.id}.highlight.${h.key}.description`, label: `${h.title} description`, initial: h.description, multiline: true },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.gallery.title`, label: `${h.title} gallery heading`, initial: "Gallery" },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.closing.eyebrow`, label: `${h.title} closing label`, initial: "Interested?" },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.closing.title`, label: `${h.title} closing heading`, initial: "Make a Reservation" },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.closing.description`, label: `${h.title} closing description`, initial: `Contact us to book or learn more about ${h.title}.`, multiline: true },
             ...(() => { const details = highlightDetails[h.title]; return details ? [
               ...(details.hours ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.hours`, label: `${h.title} hours`, initial: details.hours }] : []),
               ...(details.capacity ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.capacity`, label: `${h.title} capacity`, initial: details.capacity }] : []),

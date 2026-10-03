@@ -109,7 +109,7 @@ const HighlightPage = () => {
               <Star key={i} className="w-2.5 h-2.5 text-primary fill-primary" />
             ))}
           </div>
-          <span className="text-[9px] tracking-[0.3em] uppercase text-primary-foreground/40 font-body" style={{ fontWeight: 300 }}>{hotel.name}</span>
+          <span className="text-[9px] tracking-[0.3em] uppercase text-primary-foreground/40 font-body" style={{ fontWeight: 300 }}>{content(`hotel.${id}.name`, hotel.name)}</span>
           <h1 className="text-xl sm:text-2xl md:text-4xl font-display text-primary-foreground mt-1 tracking-wide" style={{ fontWeight: 300 }}>
              {title}
           </h1>
@@ -197,24 +197,24 @@ const HighlightPage = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <MediaGallery items={gallery} title="Gallery" />
+          <MediaGallery items={gallery} title={detail("gallery.title", "Gallery")} />
         </motion.div>
       </section>
 
 
       {/* CTA */}
       <section className="section-padding text-center" style={{ background: "hsl(var(--foreground))" }}>
-        <span className="text-[9px] tracking-[0.3em] uppercase text-primary/75 font-body" style={{ fontWeight: 300 }}>Interested?</span>
-        <h2 className="text-lg sm:text-xl md:text-2xl font-display mt-2 text-background tracking-wide" style={{ fontWeight: 300 }}>Make a Reservation</h2>
+        <span className="text-[9px] tracking-[0.3em] uppercase text-primary/75 font-body" style={{ fontWeight: 300 }}>{detail("closing.eyebrow", "Interested?")}</span>
+        <h2 className="text-lg sm:text-xl md:text-2xl font-display mt-2 text-background tracking-wide" style={{ fontWeight: 300 }}>{detail("closing.title", "Make a Reservation")}</h2>
         <div className="gold-divider mt-3 mb-5" />
         <p className="text-background/50 font-body max-w-sm mx-auto text-sm" style={{ fontWeight: 300 }}>
-          Contact us to book or learn more about {highlight.title}.
+          {detail("closing.description", `Contact us to book or learn more about ${highlight.title}.`)}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
-          <a href="tel:+919031027961" className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground text-[9px] tracking-[0.25em] uppercase font-body rounded-full hover:shadow-lg hover:shadow-primary/20 transition-all duration-300" style={{ fontWeight: 400 }}>
+          <a href={`tel:${content("site.contact.phone", "+91 9031027961").replace(/\s/g, "")}`} className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground text-[9px] tracking-[0.25em] uppercase font-body rounded-full hover:shadow-lg hover:shadow-primary/20 transition-all duration-300" style={{ fontWeight: 400 }}>
             <Phone className="w-3 h-3" /> Call Now
           </a>
-          <a href="mailto:info@hotelevara.in" className="inline-flex items-center gap-2 px-6 py-2.5 border border-background/15 text-background text-[9px] tracking-[0.25em] uppercase font-body rounded-full hover:bg-background/10 transition-all duration-300" style={{ fontWeight: 400 }}>
+          <a href={`mailto:${content("site.contact.email", "info@hotelevara.in")}`} className="inline-flex items-center gap-2 px-6 py-2.5 border border-background/15 text-background text-[9px] tracking-[0.25em] uppercase font-body rounded-full hover:bg-background/10 transition-all duration-300" style={{ fontWeight: 400 }}>
             <Mail className="w-3 h-3" /> Email
           </a>
         </div>
