@@ -548,7 +548,7 @@ const HotelPage = () => {
             />
             <div className="max-w-6xl mx-auto space-y-20">
               {hotel.rooms.map((room, i) => (
-                <RoomSection key={room.key} hotelId={hotel.id} room={{...room, name: edit(`room.${room.key}.name`, room.name), description: edit(`room.${room.key}.description`, room.description)}} index={i} />
+                <RoomSection key={room.key} hotelId={hotel.id} room={{...room, name: edit(`room.${room.key}.name`, room.name), description: edit(`room.${room.key}.description`, room.description), amenities: edit(`room.${room.key}.amenities`, (room.amenities || []).join("\n")).split("\n").map(item => item.trim()).filter(Boolean)}} index={i} />
               ))}
             </div>
             <div className="text-center mt-14">

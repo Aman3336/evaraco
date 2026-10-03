@@ -62,7 +62,7 @@ const RoomSection = ({
               {[BedDouble, Wind, Wifi, Coffee].map((Icon, i) => (
                 <span key={i} className="flex items-center gap-2 text-[11px] font-body text-foreground min-w-0">
                   <Icon className="w-4 h-4 shrink-0 text-accent" strokeWidth={1.5} />
-                  <span>{["Comfortable bed", "Air conditioning", "Complimentary Wi-Fi", "Tea & coffee"][i]}</span>
+                  <span>{room.amenities?.[i] || ["Comfortable bed", "Air conditioning", "Complimentary Wi-Fi", "Tea & coffee"][i]}</span>
                 </span>
               ))}
             </div>
