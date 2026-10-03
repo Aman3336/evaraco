@@ -215,6 +215,9 @@ const HotelPage = () => {
 
   // Admin overrides for main page media (always called — safe defaults when hotel missing)
   const heroImageOverride = useMediaUrl(id || "", "hero", hotel?.id === "evara" ? goldenHourHotel : hotel?.heroImage || "");
+  const journeyFirstImage = useMediaUrl(id || "", "journey-first", hotel?.gallery[1] || hotel?.heroImage || "");
+  const journeySecondImage = useMediaUrl(id || "", "journey-second", hotel?.gallery[2] || hotel?.heroImage || "");
+  const galleryItems = useGallery(id || "", "main-gallery", hotel?.gallery || []);
   const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], evaraCompatibleVideo.url);
   const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || evaraCompatibleVideo.url;
 
@@ -425,7 +428,7 @@ const HotelPage = () => {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <img src={hotel.gallery[1] || hotel.heroImage} alt="Hotel interior" className="w-full h-full object-cover" loading="lazy" />
+                  <img src={journeyFirstImage} alt="Hotel interior" className="w-full h-full object-cover" loading="lazy" />
                 </motion.div>
                 <motion.div
                   className="absolute bottom-0 right-0 w-[55%] h-[65%] rounded-2xl overflow-hidden shadow-2xl"
@@ -433,7 +436,7 @@ const HotelPage = () => {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <img src={hotel.gallery[2] || hotel.heroImage} alt="Hotel room" className="w-full h-full object-cover" loading="lazy" />
+                  <img src={journeySecondImage} alt="Hotel room" className="w-full h-full object-cover" loading="lazy" />
                 </motion.div>
                 {/* Arrow accent */}
                 <div className="absolute top-[10%] right-[38%] w-10 h-10 rounded-full bg-background shadow-lg flex items-center justify-center z-10">
@@ -479,7 +482,7 @@ const HotelPage = () => {
           <div className="max-w-6xl mx-auto">
             {/* Atlantis-style scattered mosaic gallery */}
             <div className="relative w-full" style={{ minHeight: "clamp(400px, 60vw, 700px)" }}>
-              {hotel.gallery.map((img, i) => {
+              {galleryItems.filter(item => item.type === "image").map(({ url: img }, i) => {
                 // Atlantis-style scattered layout positions
                 const positions = [
                   { top: "0%", left: "5%", width: "28%", height: "45%", rotate: -2 },

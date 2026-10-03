@@ -117,6 +117,8 @@ const AdminHotel = () => {
     { key: "hero", label: "Hero Image", hint: "First image visible when the hotel page opens" },
     { key: "welcome-background", label: "Welcome Background", hint: "Background behind the welcome section" },
     { key: "main-gallery", label: "Main Gallery (Moments & Spaces mosaic)", hint: "Used on the Hotel Evara page mosaic" },
+    { key: "journey-first", label: "Journey First Photo", hint: "First image in Plan Your Stay" },
+    { key: "journey-second", label: "Journey Second Photo", hint: "Second image in Plan Your Stay" },
     { key: "evara-loop-video", label: "Step Into Evara — Looping Video", hint: "Cinematic 9:16 video tile after Explore Experiences" },
   ];
   const highlightGroups = hotel.highlights.map((h) => ({
