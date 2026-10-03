@@ -262,12 +262,12 @@ const Index = () => {
               {content("home.hero.description", "Three extraordinary stays, one refined experience.")}
             </p>
             <div className="collection-hero__amenities" aria-label="Collection highlights">
-              <span><i><BedDouble aria-hidden="true" /></i><b>Refined stays</b></span>
-              <span><i><UtensilsCrossed aria-hidden="true" /></i><b>Fine dining</b></span>
-              <span><i><Sparkles aria-hidden="true" /></i><b>Curated experiences</b></span>
+              <span><i><BedDouble aria-hidden="true" /></i><b>{content("home.hero.amenity.0", "Refined stays")}</b></span>
+              <span><i><UtensilsCrossed aria-hidden="true" /></i><b>{content("home.hero.amenity.1", "Fine dining")}</b></span>
+              <span><i><Sparkles aria-hidden="true" /></i><b>{content("home.hero.amenity.2", "Curated experiences")}</b></span>
             </div>
             <Button asChild variant="outline" className="collection-hero__cta">
-              <a href="#properties">Explore the collection <ArrowRight aria-hidden="true" /></a>
+              <a href="#properties">{content("home.hero.action", "Explore the collection")} <ArrowRight aria-hidden="true" /></a>
             </Button>
           </motion.div>
         </div>
@@ -287,7 +287,7 @@ const Index = () => {
           {/* Logo section */}
           <div className="text-center mb-12">
             <BrandLogo light className="brand-logo--footer mx-auto mb-2" />
-            <span className="text-[8px] tracking-[0.5em] uppercase font-body" style={{ fontWeight: 300, color: "hsl(var(--gold) / 0.5)" }}>Luxury Hospitality</span>
+            <span className="text-[8px] tracking-[0.5em] uppercase font-body" style={{ fontWeight: 300, color: "hsl(var(--gold) / 0.5)" }}>{content("site.footer.tagline", "Luxury Hospitality")}</span>
             <LuxuryOrnament width={160} className="mx-auto mt-4" tone="light" />
           </div>
 
@@ -308,7 +308,7 @@ const Index = () => {
               <span className="text-[8px] tracking-[0.4em] uppercase text-background/50 font-body block mb-4" style={{ fontWeight: 500 }}>Get in Touch</span>
               <a href={`tel:${content("site.contact.phone", "+91 9031027961").replace(/\s/g, "")}`} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>{content("site.contact.phone", "+91 9031027961")}</a>
               <a href={`mailto:${content("site.contact.email", "info@hotelevara.in")}`} className="block text-[11px] text-background/55 hover:text-background/70 transition-colors font-body mb-2" style={{ fontWeight: 300 }}>{content("site.contact.email", "info@hotelevara.in")}</a>
-              <p className="text-[10px] text-background/45 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>Darbhanga, Bihar, India</p>
+              <p className="text-[10px] text-background/45 font-body mt-3 max-w-xs mx-auto leading-relaxed" style={{ fontWeight: 300 }}>{content("site.footer.location", "Darbhanga, Bihar, India")}</p>
             </div>
 
             {/* Social */}

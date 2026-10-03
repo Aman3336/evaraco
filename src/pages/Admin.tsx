@@ -16,6 +16,8 @@ const homeFields: ContentField[] = [
   { key: "home.hero.title", label: "Opening title", initial: "Experience the" },
   { key: "home.hero.accent", label: "Opening accent", initial: "Luxury" },
   { key: "home.hero.description", label: "Opening description", initial: "Three extraordinary stays, one refined experience.", multiline: true },
+  ...["Refined stays", "Fine dining", "Curated experiences"].map((initial, index) => ({ key: `home.hero.amenity.${index}`, label: `Opening highlight ${index + 1}`, initial })),
+  { key: "home.hero.action", label: "Opening button", initial: "Explore the collection" },
 ];
 const destinationFields: ContentField[] = [
   { key: "home.destinations.eyebrow", label: "Section label", initial: "Our destinations" },
@@ -32,6 +34,8 @@ const sharedFields: ContentField[] = [
   { key: "site.brand", label: "Header name", initial: "Evara" },
   { key: "site.contact.email", label: "Contact email", initial: "info@hotelevara.in" },
   { key: "site.contact.phone", label: "Contact phone", initial: "+91 9031027961" },
+  { key: "site.footer.tagline", label: "Footer tagline", initial: "Luxury Hospitality" },
+  { key: "site.footer.location", label: "Footer location", initial: "Darbhanga, Bihar, India" },
 ];
 
 const Admin = () => {

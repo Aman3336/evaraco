@@ -548,7 +548,7 @@ const HotelPage = () => {
               eyebrow={edit("rooms.eyebrow", "Accommodations")}
               title={edit("rooms.title", "Rooms &")}
               accent={edit("rooms.accent", "Suites")}
-              subtitle="Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed."
+              subtitle={edit("rooms.subtitle", "Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed.")}
               className="mb-12"
             />
             <div className="max-w-6xl mx-auto space-y-20">
@@ -642,7 +642,7 @@ const HotelPage = () => {
               eyebrow={edit("booking.eyebrow", "Reservations")}
               title={edit("booking.title", "Reserve Your")}
               accent={edit("booking.accent", "Stay")}
-              subtitle="Three quiet steps. Our team will contact you to confirm availability."
+              subtitle={edit("booking.subtitle", "Three quiet steps. Our team will contact you to confirm availability.")}
               className="mb-10"
             />
             <ReserveFlow hotelId={hotel.id} hotelName={hotel.name} rooms={hotel.rooms} />
@@ -659,7 +659,7 @@ const HotelPage = () => {
             className="mb-2"
           />
           <p className="text-background/55 font-body max-w-sm mx-auto text-sm mt-3" style={{ fontWeight: 300 }}>
-            Reserve your stay and discover unparalleled luxury.
+            {edit("closing.description", "Reserve your stay and discover unparalleled luxury.")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-7">
             <a

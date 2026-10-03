@@ -262,6 +262,9 @@ const AdminHotel = () => {
             { key: `hotel.${hotel.id}.welcome.amenity.${index}.value`, label: `Welcome amenity ${index + 1} detail`, initial: value },
           ]),
           { key: `hotel.${hotel.id}.video.title`, label: "Video section title", initial: "Step Into Evara" },
+          { key: `hotel.${hotel.id}.rooms.subtitle`, label: "Rooms introduction", initial: "Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed.", multiline: true },
+          { key: `hotel.${hotel.id}.booking.subtitle`, label: "Reservations introduction", initial: "Three quiet steps. Our team will contact you to confirm availability.", multiline: true },
+          { key: `hotel.${hotel.id}.closing.description`, label: "Closing introduction", initial: "Reserve your stay and discover unparalleled luxury.", multiline: true },
           ...[["journey", "The Journey", "Plan Your", "Stay"], ["gallery", "Gallery", "Moments &", "Spaces"], ["rooms", "Accommodations", "Rooms &", "Suites"], ["amenities", "Curated Experience", "Hotel", "Amenities"], ["booking", "Reservations", "Reserve Your", "Stay"]].flatMap(([key, eyebrow, title, accent]) => [
             { key: `hotel.${hotel.id}.${key}.eyebrow`, label: `${key} label`, initial: eyebrow },
             { key: `hotel.${hotel.id}.${key}.title`, label: `${key} title`, initial: title },
