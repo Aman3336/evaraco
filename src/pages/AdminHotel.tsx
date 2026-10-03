@@ -257,6 +257,9 @@ const AdminHotel = () => {
           { key: `hotel.${hotel.id}.description`, label: "Welcome description", initial: hotel.description, multiline: true },
           { key: `hotel.${hotel.id}.amenities.items`, label: "Hotel amenities (one per line)", initial: hotel.amenities.join("\n"), multiline: true },
           { key: `hotel.${hotel.id}.welcome.motto`, label: "Welcome motto", initial: "Stay · Dine · Celebrate" },
+          { key: `hotel.${hotel.id}.welcome.eyebrow`, label: "Welcome label", initial: "Welcome to" },
+          { key: `hotel.${hotel.id}.welcome.reserve`, label: "Welcome reservation button", initial: "Reserve a stay" },
+          { key: `hotel.${hotel.id}.welcome.explore`, label: "Welcome exploration button", initial: "Explore experiences" },
           ...[["High-Speed WiFi", "Complimentary"], ["Valet Parking", "Available"], ["Concierge", "24/7"]].flatMap(([label, value], index) => [
             { key: `hotel.${hotel.id}.welcome.amenity.${index}.label`, label: `Welcome amenity ${index + 1}`, initial: label },
             { key: `hotel.${hotel.id}.welcome.amenity.${index}.value`, label: `Welcome amenity ${index + 1} detail`, initial: value },
@@ -265,6 +268,8 @@ const AdminHotel = () => {
           { key: `hotel.${hotel.id}.rooms.subtitle`, label: "Rooms introduction", initial: "Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed.", multiline: true },
           { key: `hotel.${hotel.id}.booking.subtitle`, label: "Reservations introduction", initial: "Three quiet steps. Our team will contact you to confirm availability.", multiline: true },
           { key: `hotel.${hotel.id}.closing.description`, label: "Closing introduction", initial: "Reserve your stay and discover unparalleled luxury.", multiline: true },
+          { key: `hotel.${hotel.id}.closing.eyebrow`, label: "Closing label", initial: "Ready to Experience" },
+          { key: `hotel.${hotel.id}.closing.action`, label: "Closing reservation button", initial: "Reserve Now" },
           ...[["journey", "The Journey", "Plan Your", "Stay"], ["gallery", "Gallery", "Moments &", "Spaces"], ["rooms", "Accommodations", "Rooms &", "Suites"], ["amenities", "Curated Experience", "Hotel", "Amenities"], ["booking", "Reservations", "Reserve Your", "Stay"]].flatMap(([key, eyebrow, title, accent]) => [
             { key: `hotel.${hotel.id}.${key}.eyebrow`, label: `${key} label`, initial: eyebrow },
             { key: `hotel.${hotel.id}.${key}.title`, label: `${key} title`, initial: title },
@@ -280,6 +285,10 @@ const AdminHotel = () => {
           ...hotel.highlights.flatMap(h => [
             { key: `hotel.${hotel.id}.highlight.${h.key}.title`, label: `${h.title} title`, initial: h.title },
             { key: `hotel.${hotel.id}.highlight.${h.key}.description`, label: `${h.title} description`, initial: h.description, multiline: true },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.gallery.title`, label: `${h.title} gallery heading`, initial: "Gallery" },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.closing.eyebrow`, label: `${h.title} closing label`, initial: "Interested?" },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.closing.title`, label: `${h.title} closing heading`, initial: "Make a Reservation" },
+            { key: `hotel.${hotel.id}.highlight.${h.key}.closing.description`, label: `${h.title} closing description`, initial: `Contact us to book or learn more about ${h.title}.`, multiline: true },
             ...(() => { const details = highlightDetails[h.title]; return details ? [
               ...(details.hours ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.hours`, label: `${h.title} hours`, initial: details.hours }] : []),
               ...(details.capacity ? [{ key: `hotel.${hotel.id}.highlight.${h.key}.capacity`, label: `${h.title} capacity`, initial: details.capacity }] : []),
@@ -294,6 +303,9 @@ const AdminHotel = () => {
             { key: `hotel.${hotel.id}.room.${r.key}.name`, label: `${r.name} name`, initial: r.name },
             { key: `hotel.${hotel.id}.room.${r.key}.description`, label: `${r.name} description`, initial: r.description, multiline: true },
             { key: `hotel.${hotel.id}.room.${r.key}.amenities`, label: `${r.name} amenities (one per line)`, initial: (r.amenities || []).join("\n"), multiline: true },
+            { key: `hotel.${hotel.id}.room.${r.key}.amenities.title`, label: `${r.name} amenities heading`, initial: "Made for a restful stay." },
+            { key: `hotel.${hotel.id}.room.${r.key}.booking.title`, label: `${r.name} booking heading`, initial: "Request your stay." },
+            { key: `hotel.${hotel.id}.room.${r.key}.booking.description`, label: `${r.name} booking description`, initial: "Select your preferred dates and share your details. We’ll be in touch to confirm.", multiline: true },
           ]),
         ] satisfies ContentField[]} />
         {/* GROUP 01 — HOTEL PAGE ESSENTIALS */}

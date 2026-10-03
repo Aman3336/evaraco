@@ -10,8 +10,8 @@ import { connectOwner } from "@/lib/owner.functions";
 export async function checkOwner() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return false;
-  const { data } = await supabase.rpc("is_admin", { _uid: user.id });
-  return data === true;
+  const { data, error } = await supabase.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  return !error && data?.user_id === user.id;
 }
 
 export default function AdminLogin() {

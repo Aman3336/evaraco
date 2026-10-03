@@ -21,6 +21,6 @@
 - [x] Verify home and hotel mobile/desktop layout and menu navigation.
 
 - [x] Redesign home opening, destinations and shared header; remove stay edit.
-- [ ] Expand admin coverage to all remaining section text and media for home, property, rooms and experiences; secure access.
-- [ ] Verify authenticated editor save/readback; requires a signed-in verified owner account.
+- [ ] Expand admin coverage to every remaining element and allow adding new sections, beyond the existing editable wording, pictures, videos and pricing; this is not yet complete.
+- [ ] Verify authenticated editor save/readback; blocked until the verified owner signs in with Google and connects the owner account.
 - [x] Verify signed-out editor gate and mobile/desktop destination layouts.

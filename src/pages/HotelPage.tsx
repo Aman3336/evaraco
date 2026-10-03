@@ -350,7 +350,7 @@ const HotelPage = () => {
           <div className="evara-welcome__arc" aria-hidden="true" />
           <div className="evara-welcome__line" aria-hidden="true"><span>✦</span></div>
           <div className="evara-welcome__content">
-            <span className="evara-welcome__eyebrow">Welcome to</span>
+            <span className="evara-welcome__eyebrow">{edit("welcome.eyebrow", "Welcome to")}</span>
             <div className="evara-welcome__spark" aria-hidden="true">✦</div>
             <h2>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span><em>Evara</em></> : <span>{edit("name", hotel.name)}</span>}</h2>
             <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
@@ -359,8 +359,8 @@ const HotelPage = () => {
               {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }, index) => <div key={index}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{edit(`welcome.amenity.${index}.label`, label)}</strong><small>{edit(`welcome.amenity.${index}.value`, value)}</small></div>)}
             </div>
             <div className="evara-welcome__actions">
-              <Button asChild><a href="#booking">Reserve a stay <ArrowRight aria-hidden="true" /></a></Button>
-              <Button asChild variant="outline"><a href="#experience">Explore experiences <ArrowUpRight aria-hidden="true" /></a></Button>
+              <Button asChild><a href="#booking">{edit("welcome.reserve", "Reserve a stay")} <ArrowRight aria-hidden="true" /></a></Button>
+              <Button asChild variant="outline"><a href="#experience">{edit("welcome.explore", "Explore experiences")} <ArrowUpRight aria-hidden="true" /></a></Button>
             </div>
           </div>
         </section>
@@ -653,8 +653,8 @@ const HotelPage = () => {
       <section className="section-padding text-center" style={{ background: "hsl(var(--foreground))" }}>
         <FadeSection>
           <SectionHeader
-            eyebrow="Ready to Experience"
-            title={hotel.name}
+            eyebrow={edit("closing.eyebrow", "Ready to Experience")}
+            title={edit("name", hotel.name)}
             tone="light"
             className="mb-2"
           />
@@ -667,10 +667,10 @@ const HotelPage = () => {
               className="luxe-shimmer px-8 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 transition-all duration-300"
               style={{ background: "hsl(var(--gold))", color: "hsl(var(--foreground))", fontWeight: 500 }}
             >
-              Reserve Now <ArrowRight className="w-3 h-3" />
+              {edit("closing.action", "Reserve Now")} <ArrowRight className="w-3 h-3" />
             </a>
-            <a href="tel:+919031027961" className="px-7 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 text-background/70 hover:text-background transition-colors" style={{ border: "1px solid hsl(var(--background) / 0.25)", fontWeight: 400 }}>
-              <Phone className="w-3 h-3" /> +91 9031027961
+            <a href={`tel:${content("site.contact.phone", "+91 9031027961").replace(/\s/g, "")}`} className="px-7 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2 text-background/70 hover:text-background transition-colors" style={{ border: "1px solid hsl(var(--background) / 0.25)", fontWeight: 400 }}>
+              <Phone className="w-3 h-3" /> {content("site.contact.phone", "+91 9031027961")}
             </a>
           </div>
         </FadeSection>
@@ -716,8 +716,8 @@ const HotelPage = () => {
             <div className="flex gap-3">
               {[
                 { href: "https://instagram.com", icon: Instagram },
-                { href: "mailto:info@hotelevara.in", icon: Mail },
-                { href: "tel:+919031027961", icon: Phone },
+                { href: `mailto:${content("site.contact.email", "info@hotelevara.in")}`, icon: Mail },
+                { href: `tel:${content("site.contact.phone", "+91 9031027961").replace(/\s/g, "")}`, icon: Phone },
               ].map((link, i) => (
                 <a key={i} href={link.href} className="w-9 h-9 rounded-full flex items-center justify-center text-background/50 hover:text-background/70 transition-all duration-300" style={{ border: "1px solid hsl(var(--gold) / 0.15)" }}>
                   <link.icon className="w-3.5 h-3.5" />
