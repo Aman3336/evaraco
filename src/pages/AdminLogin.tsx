@@ -1,98 +1,46 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import LuxuryOrnament from "@/components/LuxuryOrnament";
 import BrandLogo from "@/components/BrandLogo";
 
-const PASSCODE = "0000";
+export async function checkOwner() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return false;
+  const { data } = await supabase.rpc("is_admin", { _uid: user.id });
+  return data === true;
+}
 
-const AdminLogin = () => {
+export default function AdminLogin() {
   const navigate = useNavigate();
-  const [digits, setDigits] = useState<string[]>(["", "", "", ""]);
-  const [error, setError] = useState(false);
-  const inputs = useRef<Array<HTMLInputElement | null>>([]);
-
+  const [signedIn, setSignedIn] = useState(false);
+  const [checking, setChecking] = useState(true);
+  const [error, setError] = useState("");
   useEffect(() => {
-    if (sessionStorage.getItem("admin_gate") === "1") navigate("/admin");
-    inputs.current[0]?.focus();
+    let active = true;
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!active) return;
+      setSignedIn(Boolean(user));
+      if (user && await checkOwner()) navigate("/admin");
+      if (active) setChecking(false);
+    })();
+    return () => { active = false; };
   }, [navigate]);
-
-  const handleChange = (i: number, v: string) => {
-    const val = v.replace(/\D/g, "").slice(-1);
-    const next = [...digits];
-    next[i] = val;
-    setDigits(next);
-    setError(false);
-    if (val && i < 3) inputs.current[i + 1]?.focus();
-    if (next.every((d) => d !== "")) tryUnlock(next.join(""));
-  };
-
-  const handleKey = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Backspace" && !digits[i] && i > 0) inputs.current[i - 1]?.focus();
-  };
-
-  const tryUnlock = (code: string) => {
-    if (code === PASSCODE) {
-      sessionStorage.setItem("admin_gate", "1");
-      toast.success("Welcome back");
-      navigate("/admin");
-    } else {
-      setError(true);
-      setDigits(["", "", "", ""]);
-      setTimeout(() => inputs.current[0]?.focus(), 50);
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex items-center justify-center px-5" style={{ background: "hsl(var(--background))" }}>
-      <div className="w-full max-w-sm text-center">
-        <LuxuryOrnament width={140} className="mx-auto mb-6" />
-        <BrandLogo className="brand-logo--footer mx-auto mb-3" />
-        <h1 className="font-display text-3xl" style={{ fontWeight: 300, color: "hsl(var(--foreground))" }}>
-          EVARA <span className="italic" style={{ color: "hsl(var(--gold))" }}>Admin</span>
-        </h1>
-        <p className="text-[10px] tracking-[0.45em] uppercase mt-3 mb-10" style={{ color: "hsl(var(--muted-foreground))" }}>
-          Enter passcode
-        </p>
-
-        <div className={`flex justify-center gap-3 mb-6 ${error ? "animate-[shake_0.4s_ease-in-out]" : ""}`}>
-          {digits.map((d, i) => (
-            <input
-              key={i}
-              ref={(el) => {
-                inputs.current[i] = el;
-              }}
-              type="password"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={1}
-              value={d}
-              onChange={(e) => handleChange(i, e.target.value)}
-              onKeyDown={(e) => handleKey(i, e)}
-              className="w-14 h-16 text-center text-2xl font-display rounded-xl outline-none transition-all"
-              style={{
-                border: `1px solid ${error ? "hsl(var(--destructive) / 0.6)" : "hsl(var(--border))"}`,
-                background: "hsl(var(--card))",
-                color: "hsl(var(--foreground))",
-                boxShadow: d ? "0 0 0 3px hsl(var(--gold) / 0.15)" : "none",
-              }}
-            />
-          ))}
-        </div>
-
-        {error && (
-          <p className="text-xs" style={{ color: "hsl(var(--destructive))" }}>
-            Incorrect passcode — please try again
-          </p>
-        )}
-
-        <p className="text-[9px] mt-10 leading-relaxed" style={{ color: "hsl(var(--muted-foreground) / 0.75)" }}>
-          Owner access only. This gate protects the content manager for EVARA properties.
-        </p>
-      </div>
-      <style>{`@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }`}</style>
+  async function claim() {
+    const { data, error: claimError } = await supabase.rpc("claim_admin");
+    if (claimError || !data) setError(claimError?.message || "An owner already exists. Ask them for access.");
+    else { toast.success("Owner account connected"); navigate("/admin"); }
+  }
+  return <main className="min-h-screen bg-background grid place-items-center px-6">
+    <div className="max-w-sm w-full text-center space-y-6">
+      <BrandLogo className="brand-logo--footer mx-auto" />
+      <h1 className="font-display text-4xl">Evara <em>Studio</em></h1>
+      <p className="text-sm text-muted-foreground">Sign in to manage your properties and website.</p>
+      {!checking && (signedIn ? <Button onClick={claim} className="w-full">Connect owner account</Button> : <Button className="w-full" onClick={() => lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/admin/login` })}>Continue with Google</Button>)}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     </div>
-  );
-};
-
-export default AdminLogin;
+  </main>;
+}

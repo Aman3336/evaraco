@@ -7,22 +7,43 @@ import { ArrowRight, LogOut, Image as ImageIcon, ShieldCheck } from "lucide-reac
 import BotanicalDivider from "@/components/BotanicalDivider";
 import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import ThemeManager from "@/components/admin/ThemeManager";
+import ContentEditor, { type ContentField } from "@/components/admin/ContentEditor";
+import HomeMediaEditor from "@/components/admin/HomeMediaEditor";
+import { checkOwner } from "@/pages/AdminLogin";
+import { supabase } from "@/integrations/supabase/client";
+
+const homeFields: ContentField[] = [
+  { key: "home.hero.title", label: "Opening title", initial: "Experience the" },
+  { key: "home.hero.accent", label: "Opening accent", initial: "Luxury" },
+  { key: "home.hero.description", label: "Opening description", initial: "Three extraordinary stays, one refined experience.", multiline: true },
+];
+const destinationFields: ContentField[] = [
+  { key: "home.destinations.eyebrow", label: "Section label", initial: "Our destinations" },
+  { key: "home.destinations.title", label: "Section heading", initial: "Three expressions of" },
+  { key: "home.destinations.accent", label: "Section accent", initial: "Evara" },
+  { key: "home.destinations.description", label: "Section description", initial: "City refinement, restorative nature, and a new chapter of modern hospitality.", multiline: true },
+  ...hotels.flatMap((hotel, index) => [
+    { key: `home.hotel.${hotel.id}.title`, label: `${hotel.name} card title`, initial: ["The Evara", "The Dalaan Resort", "Evara Exotica"][index] || hotel.name },
+    { key: `home.hotel.${hotel.id}.tagline`, label: `${hotel.name} card tagline`, initial: ["A refined urban escape", "Nature meets luxury", "Where elegance lives"][index] || hotel.tagline },
+    { key: `home.hotel.${hotel.id}.description`, label: `${hotel.name} card description`, initial: hotel.description === "Opening Soon" ? "A new chapter of hospitality is on its way." : "A considered place for stays, dining and celebrations.", multiline: true },
+  ]),
+];
+const sharedFields: ContentField[] = [
+  { key: "site.brand", label: "Header name", initial: "Evara" },
+  { key: "site.contact.email", label: "Contact email", initial: "info@hotelevara.in" },
+  { key: "site.contact.phone", label: "Contact phone", initial: "+91 9031027961" },
+];
 
 const Admin = () => {
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem("admin_gate") !== "1") {
-      navigate("/admin/login");
-      return;
-    }
-    setReady(true);
+    checkOwner().then(allowed => { if (allowed) setReady(true); else navigate("/admin/login"); });
   }, [navigate]);
 
   const signOut = () => {
-    sessionStorage.removeItem("admin_gate");
-    navigate("/admin/login");
+    supabase.auth.signOut().then(() => navigate("/admin/login"));
   };
 
   if (!ready) {
@@ -90,6 +111,10 @@ const Admin = () => {
           ))}
         </div>
 
+        <ContentEditor title="Homepage opening" fields={homeFields} />
+        <HomeMediaEditor />
+        <ContentEditor title="Destinations" fields={destinationFields} />
+        <ContentEditor title="Header & footer" fields={sharedFields} />
         {/* Site-wide settings */}
         <div className="mb-6">
           <span className="text-[10px] tracking-[0.45em] uppercase text-muted-foreground font-body">Site Settings</span>
