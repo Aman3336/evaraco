@@ -252,6 +252,18 @@ const AdminHotel = () => {
           { key: `hotel.${hotel.id}.name`, label: "Property name", initial: hotel.name },
           { key: `hotel.${hotel.id}.tagline`, label: "Tagline", initial: hotel.tagline },
           { key: `hotel.${hotel.id}.description`, label: "Welcome description", initial: hotel.description, multiline: true },
+          { key: `hotel.${hotel.id}.welcome.motto`, label: "Welcome motto", initial: "Stay · Dine · Celebrate" },
+          { key: `hotel.${hotel.id}.video.title`, label: "Video section title", initial: "Step Into Evara" },
+          ...[["journey", "The Journey", "Plan Your", "Stay"], ["gallery", "Gallery", "Moments &", "Spaces"], ["rooms", "Accommodations", "Rooms &", "Suites"], ["amenities", "Curated Experience", "Hotel", "Amenities"], ["booking", "Reservations", "Reserve Your", "Stay"]].flatMap(([key, eyebrow, title, accent]) => [
+            { key: `hotel.${hotel.id}.${key}.eyebrow`, label: `${key} label`, initial: eyebrow },
+            { key: `hotel.${hotel.id}.${key}.title`, label: `${key} title`, initial: title },
+            { key: `hotel.${hotel.id}.${key}.accent`, label: `${key} accent`, initial: accent },
+          ]),
+          ...["Luxury Hotel", "Premium Rooms", "Fine Dining", "Modern Amenities"].map((label, index) => ({ key: `hotel.${hotel.id}.hero.feature.${index}`, label: `Hero feature ${index + 1}`, initial: label })),
+          ...["Explore Our Spaces", "Choose Your Room", "Book Securely"].flatMap((title, index) => [
+            { key: `hotel.${hotel.id}.journey.step.${index}.title`, label: `Journey step ${index + 1} title`, initial: title },
+            { key: `hotel.${hotel.id}.journey.step.${index}.description`, label: `Journey step ${index + 1} description`, initial: ["Discover our restaurants, banquet halls, and luxury rooms.", "Select from Twin Deluxe, Deluxe, or Suite rooms for the perfect stay.", "Reserve instantly via phone or in-person. Best rates guaranteed."][index] },
+          ]),
           { key: `hotel.${hotel.id}.address`, label: "Address", initial: hotel.address },
           ...hotel.highlights.flatMap(h => [
             { key: `hotel.${hotel.id}.highlight.${h.key}.title`, label: `${h.title} title`, initial: h.title },

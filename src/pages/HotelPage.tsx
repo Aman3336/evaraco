@@ -328,10 +328,10 @@ const HotelPage = () => {
         <div className="evara-hero__details">
           <div className="evara-hero__features">
             {[
-              { icon: Star, label: "Luxury Hotel" },
-              { icon: BedDouble, label: "Premium Rooms" },
-              { icon: UtensilsCrossed, label: "Fine Dining" },
-              { icon: Flower2, label: "Modern Amenities" },
+              { icon: Star, label: edit("hero.feature.0", "Luxury Hotel") },
+              { icon: BedDouble, label: edit("hero.feature.1", "Premium Rooms") },
+              { icon: UtensilsCrossed, label: edit("hero.feature.2", "Fine Dining") },
+              { icon: Flower2, label: edit("hero.feature.3", "Modern Amenities") },
             ].map(({ icon: Icon, label }) => (
               <div className="evara-hero__feature" key={label}><Icon aria-hidden="true" strokeWidth={1.3} /><span>{label}</span></div>
             ))}
@@ -348,7 +348,7 @@ const HotelPage = () => {
             <span className="evara-welcome__eyebrow">Welcome to</span>
             <div className="evara-welcome__spark" aria-hidden="true">✦</div>
             <h2><span>Hotel</span><em>Evara</em></h2>
-            <p className="evara-welcome__motto">Stay <span>·</span> Dine <span>·</span> Celebrate</p>
+            <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
             <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
             <div className="evara-welcome__amenities">
               {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }) => <div key={label}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{label}</strong><small>{value}</small></div>)}
@@ -371,7 +371,7 @@ const HotelPage = () => {
                 <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
               </div>
               <div className="evara-step__copy">
-                <h2>Step Into <em>Evara</em></h2>
+                <h2>{edit("video.title", "Step Into Evara")}</h2>
               </div>
             </div>
           </section>
@@ -413,7 +413,7 @@ const HotelPage = () => {
              <div className="absolute bottom-12 -left-20 w-52 h-52 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
            </div>
            <div className="relative max-w-6xl mx-auto">
-            <SectionHeader eyebrow="The Journey" title="Plan Your" accent="Stay" className="mb-10" />
+            <SectionHeader eyebrow={edit("journey.eyebrow", "The Journey")} title={edit("journey.title", "Plan Your")} accent={edit("journey.accent", "Stay")} className="mb-10" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
               {/* Images stack */}
@@ -442,9 +442,9 @@ const HotelPage = () => {
               {/* Steps */}
               <div className="space-y-6">
                 {[
-                  { title: "Explore Our Spaces", desc: "Discover our restaurants, banquet halls, and luxury rooms." },
-                  { title: "Choose Your Room", desc: "Select from Twin Deluxe, Deluxe, or Suite rooms for the perfect stay." },
-                  { title: "Book Securely", desc: "Reserve instantly via phone or in-person. Best rates guaranteed." },
+                  { title: edit("journey.step.0.title", "Explore Our Spaces"), desc: edit("journey.step.0.description", "Discover our restaurants, banquet halls, and luxury rooms.") },
+                  { title: edit("journey.step.1.title", "Choose Your Room"), desc: edit("journey.step.1.description", "Select from Twin Deluxe, Deluxe, or Suite rooms for the perfect stay.") },
+                  { title: edit("journey.step.2.title", "Book Securely"), desc: edit("journey.step.2.description", "Reserve instantly via phone or in-person. Best rates guaranteed.") },
                 ].map((step, i) => (
                   <motion.div
                     key={i}
@@ -472,7 +472,7 @@ const HotelPage = () => {
       {/* Mosaic Gallery — inspired by Atlantis Royal reference pic 5 */}
       <FadeSection>
         <section id="gallery" className="section-padding bg-secondary">
-          <SectionHeader eyebrow="Gallery" title="Moments &" accent="Spaces" className="mb-10" />
+          <SectionHeader eyebrow={edit("gallery.eyebrow", "Gallery")} title={edit("gallery.title", "Moments &")} accent={edit("gallery.accent", "Spaces")} className="mb-10" />
 
           <div className="max-w-6xl mx-auto">
             {/* Atlantis-style scattered mosaic gallery */}
@@ -540,9 +540,9 @@ const HotelPage = () => {
              </div>
              <div className="relative">
             <SectionHeader
-              eyebrow="Accommodations"
-              title="Rooms &"
-              accent="Suites"
+              eyebrow={edit("rooms.eyebrow", "Accommodations")}
+              title={edit("rooms.title", "Rooms &")}
+              accent={edit("rooms.accent", "Suites")}
               subtitle="Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed."
               className="mb-12"
             />
@@ -578,7 +578,7 @@ const HotelPage = () => {
             <div className="absolute bottom-12 right-[5%] w-24 h-24 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
           </div>
           <div className="relative">
-          <SectionHeader eyebrow="Curated Experience" title="Hotel" accent="Amenities" className="mb-10" />
+          <SectionHeader eyebrow={edit("amenities.eyebrow", "Curated Experience")} title={edit("amenities.title", "Hotel")} accent={edit("amenities.accent", "Amenities")} className="mb-10" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 md:gap-3 max-w-4xl mx-auto">
             {hotel.amenities.map((amenity, i) => (
@@ -634,9 +634,9 @@ const HotelPage = () => {
         <section id="booking" className="section-padding scroll-mt-16">
           <div className="max-w-4xl mx-auto">
             <SectionHeader
-              eyebrow="Reservations"
-              title="Reserve Your"
-              accent="Stay"
+              eyebrow={edit("booking.eyebrow", "Reservations")}
+              title={edit("booking.title", "Reserve Your")}
+              accent={edit("booking.accent", "Stay")}
               subtitle="Three quiet steps. Our team will contact you to confirm availability."
               className="mb-10"
             />
