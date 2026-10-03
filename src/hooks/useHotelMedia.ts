@@ -11,6 +11,17 @@ export interface MediaItem {
 // Cache to avoid re-fetching
 const cache = new Map<string, MediaItem[]>();
 const listeners = new Set<() => void>();
+let mediaListening = false;
+
+function listenForMediaChanges() {
+  if (mediaListening) return;
+  mediaListening = true;
+  supabase.channel("hotel-media-live").on("postgres_changes", { event: "*", schema: "public", table: "hotel_media" }, (payload) => {
+    const current = payload.new as { hotel_id?: string } | undefined;
+    const previous = payload.old as { hotel_id?: string } | undefined;
+    invalidateMedia(current?.hotel_id || previous?.hotel_id);
+  }).subscribe();
+}
 
 const notify = () => listeners.forEach((l) => l());
 
@@ -29,6 +40,7 @@ export function useHotelMedia(hotelId: string, sectionKey: string, fallback: Med
   const [loading, setLoading] = useState(!cache.has(cacheKey));
 
   useEffect(() => {
+    listenForMediaChanges();
     let cancelled = false;
     const load = async () => {
       if (cache.has(cacheKey)) {
@@ -79,7 +91,7 @@ export function useRoomPrice(hotelId: string, roomKey: string, fallback: { singl
   const [price, setPrice] = useState(fallback);
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    const loadPrice = async () => {
       const { data } = await supabase
         .from("room_pricing")
         .select("single_price, double_price, display_price")
@@ -92,8 +104,10 @@ export function useRoomPrice(hotelId: string, roomKey: string, fallback: { singl
         double: data.double_price ?? fallback.double,
         display: data.display_price ?? fallback.display,
       });
-    })();
-    return () => { cancelled = true; };
+    };
+    loadPrice();
+    const channel = supabase.channel(`room-price-${hotelId}-${roomKey}`).on("postgres_changes", { event: "*", schema: "public", table: "room_pricing", filter: `hotel_id=eq.${hotelId}` }, () => { loadPrice(); }).subscribe();
+    return () => { cancelled = true; supabase.removeChannel(channel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hotelId, roomKey]);
   return price;

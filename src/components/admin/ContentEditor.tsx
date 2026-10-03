@@ -12,11 +12,15 @@ export type ContentField = { key: string; label: string; initial: string; multil
 export default function ContentEditor({ title, fields }: { title: string; fields: ContentField[] }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState<string | null>(null);
+  const fieldKeys = fields.map(field => field.key).join("\u0000");
   useEffect(() => {
-    supabase.from("site_content").select("key,value").in("key", fields.map(f => f.key)).then(({ data }) => {
-      if (data) setValues(Object.fromEntries(data.map(row => [row.key, row.value])));
+    let active = true;
+    supabase.from("site_content").select("key,value").in("key", fieldKeys.split("\u0000")).then(({ data, error }) => {
+      if (error) toast.error("Could not load saved wording");
+      if (active && data) setValues(Object.fromEntries(data.map(row => [row.key, row.value])));
     });
-  }, [fields]);
+    return () => { active = false; };
+  }, [fieldKeys]);
   async function save(field: ContentField) {
     setSaving(field.key);
     const value = values[field.key] ?? field.initial;

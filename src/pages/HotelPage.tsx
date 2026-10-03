@@ -151,12 +151,14 @@ const EvaraExperience = ({
   premiumImage: string;
   onNavigate: () => void;
 }) => {
+  const content = useSiteContent();
   const image = useMediaUrl(hotelId, `highlight-${highlight.key}-main`, index === 2 ? premiumImage : highlight.image);
   const feature = [
     { label: "Experience", first: "CHAUKAA", second: "Restaurant", description: "A multi-cuisine restaurant with a warm ambience, perfect for family dining and celebrations.", action: "Explore" },
     { label: "Experience", first: "Mandap", second: "Banquet Hall", description: "An elegant space for weddings, engagements, birthday parties and corporate events.", action: "Explore" },
     { label: "Rooms & Suites", first: "Premium", second: "Room", description: "Spacious interiors, hand-finished textures and a serene retreat with city views.", action: "Explore room" },
   ][index];
+  const field = (key: string, fallback: string) => content(`hotel.${hotelId}.experience.${index}.${key}`, fallback);
 
   return (
     <article
@@ -166,13 +168,13 @@ const EvaraExperience = ({
         <div className="evara-experience__line-art" aria-hidden="true">
           {index === 0 ? <UtensilsCrossed /> : index === 1 ? <Sparkles /> : <BedDouble />}
         </div>
-        <div className="evara-experience__eyebrow">{feature.label}<span aria-hidden="true" /></div>
-        <h3 className="evara-experience__title">{feature.first}<br /><em>{feature.second}</em></h3>
+        <div className="evara-experience__eyebrow">{field("label", feature.label)}<span aria-hidden="true" /></div>
+        <h3 className="evara-experience__title">{field("first", feature.first)}<br /><em>{field("second", feature.second)}</em></h3>
         <span className="evara-experience__rule" aria-hidden="true" />
-        <p className="evara-experience__description">{feature.description}</p>
+        <p className="evara-experience__description">{field("description", feature.description)}</p>
         <Button variant="ghost" onClick={onNavigate} className="evara-experience__action" aria-label={`${feature.action} ${highlight.title}`}>
           <span className="evara-experience__action-icon"><ArrowRight aria-hidden="true" /></span>
-          <span className="evara-experience__action-label">{feature.action}</span>
+          <span className="evara-experience__action-label">{field("action", feature.action)}</span>
         </Button>
         <div className="evara-experience__index" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><i /></div>
       </div>
@@ -213,6 +215,9 @@ const HotelPage = () => {
 
   // Admin overrides for main page media (always called — safe defaults when hotel missing)
   const heroImageOverride = useMediaUrl(id || "", "hero", hotel?.id === "evara" ? goldenHourHotel : hotel?.heroImage || "");
+  const journeyFirstImage = useMediaUrl(id || "", "journey-first", hotel?.gallery[1] || hotel?.heroImage || "");
+  const journeySecondImage = useMediaUrl(id || "", "journey-second", hotel?.gallery[2] || hotel?.heroImage || "");
+  const galleryItems = useGallery(id || "", "main-gallery", hotel?.gallery || []);
   const stepIntoVideoItems = useGallery(id || "", "evara-loop-video", [], evaraCompatibleVideo.url);
   const stepIntoVideoUrl = stepIntoVideoItems[0]?.url || evaraCompatibleVideo.url;
 
@@ -253,7 +258,7 @@ const HotelPage = () => {
           <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.6)" }} />
         </div>
 
-        <h1 className="text-3xl md:text-5xl font-display text-foreground relative z-10" style={{ fontWeight: 300 }}>{hotel.name}</h1>
+        <h1 className="text-3xl md:text-5xl font-display text-foreground relative z-10" style={{ fontWeight: 300 }}>{edit("name", hotel.name)}</h1>
 
         {/* Animated shimmering Coming Soon */}
         <div className="relative z-10 mt-5 overflow-hidden">
@@ -319,7 +324,7 @@ const HotelPage = () => {
 
           <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
             <span className="evara-hero__top-line" aria-hidden="true" />
-            <h1><span>Hotel</span> <em>Evara</em></h1>
+            <h1>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span> <em>Evara</em></> : edit("name", hotel.name)}</h1>
             <p>{edit("tagline", "WHERE COMFORT MEETS ELEGANCE")}</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
             <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
@@ -328,10 +333,10 @@ const HotelPage = () => {
         <div className="evara-hero__details">
           <div className="evara-hero__features">
             {[
-              { icon: Star, label: "Luxury Hotel" },
-              { icon: BedDouble, label: "Premium Rooms" },
-              { icon: UtensilsCrossed, label: "Fine Dining" },
-              { icon: Flower2, label: "Modern Amenities" },
+              { icon: Star, label: edit("hero.feature.0", "Luxury Hotel") },
+              { icon: BedDouble, label: edit("hero.feature.1", "Premium Rooms") },
+              { icon: UtensilsCrossed, label: edit("hero.feature.2", "Fine Dining") },
+              { icon: Flower2, label: edit("hero.feature.3", "Modern Amenities") },
             ].map(({ icon: Icon, label }) => (
               <div className="evara-hero__feature" key={label}><Icon aria-hidden="true" strokeWidth={1.3} /><span>{label}</span></div>
             ))}
@@ -347,11 +352,11 @@ const HotelPage = () => {
           <div className="evara-welcome__content">
             <span className="evara-welcome__eyebrow">Welcome to</span>
             <div className="evara-welcome__spark" aria-hidden="true">✦</div>
-            <h2><span>Hotel</span><em>Evara</em></h2>
-            <p className="evara-welcome__motto">Stay <span>·</span> Dine <span>·</span> Celebrate</p>
+            <h2>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span><em>Evara</em></> : <span>{edit("name", hotel.name)}</span>}</h2>
+            <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
             <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
             <div className="evara-welcome__amenities">
-              {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }) => <div key={label}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{label}</strong><small>{value}</small></div>)}
+              {[{ icon: Wifi, label: "High-Speed WiFi", value: "Complimentary" }, { icon: Car, label: "Valet Parking", value: "Available" }, { icon: Phone, label: "Concierge", value: "24/7" }].map(({ icon: Icon, label, value }, index) => <div key={index}><i><Icon aria-hidden="true" strokeWidth={1.5} /></i><strong>{edit(`welcome.amenity.${index}.label`, label)}</strong><small>{edit(`welcome.amenity.${index}.value`, value)}</small></div>)}
             </div>
             <div className="evara-welcome__actions">
               <Button asChild><a href="#booking">Reserve a stay <ArrowRight aria-hidden="true" /></a></Button>
@@ -371,7 +376,7 @@ const HotelPage = () => {
                 <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
               </div>
               <div className="evara-step__copy">
-                <h2>Step Into <em>Evara</em></h2>
+                <h2>{edit("video.title", "Step Into Evara")}</h2>
               </div>
             </div>
           </section>
@@ -413,7 +418,7 @@ const HotelPage = () => {
              <div className="absolute bottom-12 -left-20 w-52 h-52 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
            </div>
            <div className="relative max-w-6xl mx-auto">
-            <SectionHeader eyebrow="The Journey" title="Plan Your" accent="Stay" className="mb-10" />
+            <SectionHeader eyebrow={edit("journey.eyebrow", "The Journey")} title={edit("journey.title", "Plan Your")} accent={edit("journey.accent", "Stay")} className="mb-10" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
               {/* Images stack */}
@@ -423,7 +428,7 @@ const HotelPage = () => {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <img src={hotel.gallery[1] || hotel.heroImage} alt="Hotel interior" className="w-full h-full object-cover" loading="lazy" />
+                  <img src={journeyFirstImage} alt="Hotel interior" className="w-full h-full object-cover" loading="lazy" />
                 </motion.div>
                 <motion.div
                   className="absolute bottom-0 right-0 w-[55%] h-[65%] rounded-2xl overflow-hidden shadow-2xl"
@@ -431,7 +436,7 @@ const HotelPage = () => {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <img src={hotel.gallery[2] || hotel.heroImage} alt="Hotel room" className="w-full h-full object-cover" loading="lazy" />
+                  <img src={journeySecondImage} alt="Hotel room" className="w-full h-full object-cover" loading="lazy" />
                 </motion.div>
                 {/* Arrow accent */}
                 <div className="absolute top-[10%] right-[38%] w-10 h-10 rounded-full bg-background shadow-lg flex items-center justify-center z-10">
@@ -442,9 +447,9 @@ const HotelPage = () => {
               {/* Steps */}
               <div className="space-y-6">
                 {[
-                  { title: "Explore Our Spaces", desc: "Discover our restaurants, banquet halls, and luxury rooms." },
-                  { title: "Choose Your Room", desc: "Select from Twin Deluxe, Deluxe, or Suite rooms for the perfect stay." },
-                  { title: "Book Securely", desc: "Reserve instantly via phone or in-person. Best rates guaranteed." },
+                  { title: edit("journey.step.0.title", "Explore Our Spaces"), desc: edit("journey.step.0.description", "Discover our restaurants, banquet halls, and luxury rooms.") },
+                  { title: edit("journey.step.1.title", "Choose Your Room"), desc: edit("journey.step.1.description", "Select from Twin Deluxe, Deluxe, or Suite rooms for the perfect stay.") },
+                  { title: edit("journey.step.2.title", "Book Securely"), desc: edit("journey.step.2.description", "Reserve instantly via phone or in-person. Best rates guaranteed.") },
                 ].map((step, i) => (
                   <motion.div
                     key={i}
@@ -472,12 +477,12 @@ const HotelPage = () => {
       {/* Mosaic Gallery — inspired by Atlantis Royal reference pic 5 */}
       <FadeSection>
         <section id="gallery" className="section-padding bg-secondary">
-          <SectionHeader eyebrow="Gallery" title="Moments &" accent="Spaces" className="mb-10" />
+          <SectionHeader eyebrow={edit("gallery.eyebrow", "Gallery")} title={edit("gallery.title", "Moments &")} accent={edit("gallery.accent", "Spaces")} className="mb-10" />
 
           <div className="max-w-6xl mx-auto">
             {/* Atlantis-style scattered mosaic gallery */}
             <div className="relative w-full" style={{ minHeight: "clamp(400px, 60vw, 700px)" }}>
-              {hotel.gallery.map((img, i) => {
+              {galleryItems.filter(item => item.type === "image").map(({ url: img }, i) => {
                 // Atlantis-style scattered layout positions
                 const positions = [
                   { top: "0%", left: "5%", width: "28%", height: "45%", rotate: -2 },
@@ -540,15 +545,15 @@ const HotelPage = () => {
              </div>
              <div className="relative">
             <SectionHeader
-              eyebrow="Accommodations"
-              title="Rooms &"
-              accent="Suites"
-              subtitle="Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed."
+              eyebrow={edit("rooms.eyebrow", "Accommodations")}
+              title={edit("rooms.title", "Rooms &")}
+              accent={edit("rooms.accent", "Suites")}
+              subtitle={edit("rooms.subtitle", "Premium, Deluxe, Executive, Twin Deluxe and Suite residences — each thoughtfully composed.")}
               className="mb-12"
             />
             <div className="max-w-6xl mx-auto space-y-20">
               {hotel.rooms.map((room, i) => (
-                <RoomSection key={room.key} hotelId={hotel.id} room={{...room, name: edit(`room.${room.key}.name`, room.name), description: edit(`room.${room.key}.description`, room.description)}} index={i} />
+                <RoomSection key={room.key} hotelId={hotel.id} room={{...room, name: edit(`room.${room.key}.name`, room.name), description: edit(`room.${room.key}.description`, room.description), amenities: edit(`room.${room.key}.amenities`, (room.amenities || []).join("\n")).split("\n").map(item => item.trim()).filter(Boolean)}} index={i} />
               ))}
             </div>
             <div className="text-center mt-14">
@@ -578,10 +583,10 @@ const HotelPage = () => {
             <div className="absolute bottom-12 right-[5%] w-24 h-24 rotate-45 border" style={{ borderColor: "hsl(var(--gold) / 0.14)" }} />
           </div>
           <div className="relative">
-          <SectionHeader eyebrow="Curated Experience" title="Hotel" accent="Amenities" className="mb-10" />
+          <SectionHeader eyebrow={edit("amenities.eyebrow", "Curated Experience")} title={edit("amenities.title", "Hotel")} accent={edit("amenities.accent", "Amenities")} className="mb-10" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 md:gap-3 max-w-4xl mx-auto">
-            {hotel.amenities.map((amenity, i) => (
+            {edit("amenities.items", hotel.amenities.join("\n")).split("\n").map(item => item.trim()).filter(Boolean).map((amenity, i) => (
               <motion.div
                 key={i}
                 className="flex flex-col items-center gap-1.5 p-3 md:p-4 glass-card rounded-lg hover-gold-border luxe-fog text-center transition-all duration-300"
@@ -609,7 +614,7 @@ const HotelPage = () => {
           <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {[
               { value: hotel.rooms.length + "+", label: "Room Types" },
-              { value: hotel.amenities.length + "+", label: "Amenities" },
+              { value: edit("amenities.items", hotel.amenities.join("\n")).split("\n").filter(Boolean).length + "+", label: "Amenities" },
               { value: hotel.highlights.length, label: "Experiences" },
               { value: "5.0", label: "Rating" },
             ].map((stat, i) => (
@@ -634,10 +639,10 @@ const HotelPage = () => {
         <section id="booking" className="section-padding scroll-mt-16">
           <div className="max-w-4xl mx-auto">
             <SectionHeader
-              eyebrow="Reservations"
-              title="Reserve Your"
-              accent="Stay"
-              subtitle="Three quiet steps. Our team will contact you to confirm availability."
+              eyebrow={edit("booking.eyebrow", "Reservations")}
+              title={edit("booking.title", "Reserve Your")}
+              accent={edit("booking.accent", "Stay")}
+              subtitle={edit("booking.subtitle", "Three quiet steps. Our team will contact you to confirm availability.")}
               className="mb-10"
             />
             <ReserveFlow hotelId={hotel.id} hotelName={hotel.name} rooms={hotel.rooms} />
@@ -654,7 +659,7 @@ const HotelPage = () => {
             className="mb-2"
           />
           <p className="text-background/55 font-body max-w-sm mx-auto text-sm mt-3" style={{ fontWeight: 300 }}>
-            Reserve your stay and discover unparalleled luxury.
+            {edit("closing.description", "Reserve your stay and discover unparalleled luxury.")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-7">
             <a

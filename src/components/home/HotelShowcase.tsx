@@ -60,7 +60,7 @@ function HotelEditorialRow({
         transition={{ duration: 0.8, delay: 0.12 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="hotel-editorial-number">
-          <span>{String(index + 1).padStart(2, "0")}</span>
+          <span>Experience</span>
           <i aria-hidden />
         </div>
         <h3>{minimalTitle(name)}</h3>
@@ -73,7 +73,7 @@ function HotelEditorialRow({
             size="icon"
             className="hotel-editorial-arrow"
             onClick={() => onClickHotel(hotel)}
-            aria-label={`Explore ${copy.name}`}
+            aria-label={`Explore ${name}`}
           >
             <ArrowRight aria-hidden />
           </Button>
@@ -92,19 +92,15 @@ function HotelEditorialRow({
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") onClickHotel(hotel);
         }}
-        aria-label={`Open ${copy.name}`}
-        initial={{ clipPath: reverse ? "polygon(0 0, 0 0, 0 100%, 0 100%)" : "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" }}
-        animate={inView ? {
-          clipPath: reverse
-            ? "polygon(0 0, 86% 0, 100% 100%, 0 100%)"
-            : "polygon(14% 0, 100% 0, 100% 100%, 0 100%)",
-        } : {}}
+        aria-label={`Open ${name}`}
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
         transition={{ duration: 1.05, delay: 0.08 + index * 0.08, ease: [0.76, 0, 0.24, 1] }}
       >
         {!fallbackFailed ? (
           <motion.img
             src={imageSrc}
-            alt={copy.name}
+            alt={name}
             onError={() => imageSrc === localFallback ? setFallbackFailed(true) : setImageFailed(true)}
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"

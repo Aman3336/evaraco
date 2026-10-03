@@ -23,7 +23,7 @@ export default function SiteHeader({ property = false, links = [] }: SiteHeaderP
   return (
     <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="site-header__inner">
-        <Link to="/" className="site-header__name" aria-label="Evara home">{property ? <>Hotel <em>Evara</em></> : brand}</Link>
+        <Link to="/" className="site-header__name" aria-label="Evara home">{property ? content("hotel.evara.name", "Hotel Evara") : brand}</Link>
         <nav className="site-header__links" aria-label="Page navigation">
           {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>

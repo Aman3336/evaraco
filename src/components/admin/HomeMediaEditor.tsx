@@ -16,10 +16,13 @@ export default function HomeMediaEditor() {
       if (error) throw error;
       const { data, error: signedError } = await supabase.storage.from("hotel-media").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
       if (signedError || !data?.signedUrl) throw signedError || new Error("Could not display image");
-      const { error: deleteError } = await supabase.from("hotel_media").delete().eq("hotel_id", "__site__").eq("section_key", "home-hero");
-      if (deleteError) throw deleteError;
-      const { error: insertError } = await supabase.from("hotel_media").insert({ hotel_id: "__site__", section_key: "home-hero", media_type: "image", url: data.signedUrl, sort_order: 0 });
-      if (insertError) throw insertError;
+      const { data: existing, error: readError } = await supabase.from("hotel_media").select("id").eq("hotel_id", "__site__").eq("section_key", "home-hero").limit(1);
+      if (readError) throw readError;
+      const first = existing?.[0];
+      const result = first
+        ? await supabase.from("hotel_media").update({ url: data.signedUrl }).eq("id", first.id)
+        : await supabase.from("hotel_media").insert({ hotel_id: "__site__", section_key: "home-hero", media_type: "image", url: data.signedUrl, sort_order: 0 });
+      if (result.error) throw result.error;
       invalidateMedia("__site__");
       toast.success("Homepage picture updated");
     } catch (error) { toast.error(error instanceof Error ? error.message : "Upload failed"); }
