@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Authenticated users can check admins" ON public.admins;
+CREATE POLICY "Owners can read their own admin record" ON public.admins FOR SELECT TO authenticated USING (user_id = auth.uid());
