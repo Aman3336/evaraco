@@ -5,25 +5,25 @@
 
 @layer base {
   :root {
-    /* Ivory, forest glass and bronze — futuristic hospitality */
+    /* Ivory, dark olive and bronze — Evara hospitality */
     --background: 48 35% 97%;
-    --foreground: 157 30% 15%;
+    --foreground: 78 24% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 157 28% 20%;
+    --card-foreground: 78 24% 20%;
 
     --popover: 48 35% 97%;
-    --popover-foreground: 145 22% 12%;
+    --popover-foreground: 78 25% 13%;
 
-    /* Deep forest green as primary */
-    --primary: 157 30% 24%;
+    /* Dark olive as primary */
+    --primary: 78 28% 25%;
     --primary-foreground: 48 35% 97%;
 
-    --secondary: 145 15% 89%;
-    --secondary-foreground: 145 22% 12%;
+    --secondary: 78 17% 89%;
+    --secondary-foreground: 78 25% 13%;
 
-    --muted: 145 13% 92%;
-    --muted-foreground: 155 12% 32%;
+    --muted: 78 13% 92%;
+    --muted-foreground: 78 12% 32%;
 
     /* Warm bronze accent */
     --accent: 38 41% 45%;
@@ -32,9 +32,9 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 140 12% 84%;
-    --input: 140 12% 84%;
-    --ring: 157 30% 24%;
+    --border: 78 12% 84%;
+    --input: 78 12% 84%;
+    --ring: 78 28% 25%;
 
     --radius: 0.5rem;
 
@@ -44,29 +44,29 @@
     --gold-dark: 32 48% 28%;
     --cream: 48 35% 97%;
     --cream-dark: 40 18% 88%;
-    --charcoal: 145 22% 12%;
-    --charcoal-light: 145 14% 22%;
-    /* Forest greens */
-    --forest: 157 30% 24%;
-    --forest-deep: 158 32% 16%;
-    --forest-mid: 153 20% 38%;
+    --charcoal: 78 25% 13%;
+    --charcoal-light: 78 18% 23%;
+    /* Legacy token names retained for existing site styles; all now resolve to olive. */
+    --forest: 78 28% 25%;
+    --forest-deep: 78 31% 17%;
+    --forest-mid: 78 22% 36%;
     --moss: 100 18% 42%;
     --moss-light: 96 20% 62%;
-    --olive: 82 22% 30%;
-    --olive-light: 82 18% 42%;
+    --olive: 78 28% 25%;
+    --olive-light: 78 19% 40%;
 
     --font-display: 'EB Garamond', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
     --font-editorial: 'EB Garamond', Georgia, serif;
 
     --sidebar-background: 48 30% 95%;
-    --sidebar-foreground: 145 22% 12%;
-    --sidebar-primary: 157 30% 24%;
+    --sidebar-foreground: 78 25% 13%;
+    --sidebar-primary: 78 28% 25%;
     --sidebar-primary-foreground: 48 35% 97%;
-    --sidebar-accent: 145 13% 92%;
-    --sidebar-accent-foreground: 145 22% 12%;
+    --sidebar-accent: 78 13% 92%;
+    --sidebar-accent-foreground: 78 25% 13%;
     --sidebar-border: 90 10% 86%;
-    --sidebar-ring: 148 34% 18%;
+    --sidebar-ring: 78 31% 17%;
   }
 }
 
@@ -1705,6 +1705,17 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 .site-header__toggle:hover { background: hsl(var(--background) / .85); }
 .site-header__menu { right: max(5%, calc((100vw - 85rem)/2)); }
 @media (max-width: 850px) { .site-header__inner { min-height: 4.5rem; } }
+.site-header { border-bottom-color: hsl(var(--gold) / .23); }
+.site-header:not(.site-header--scrolled) { background: linear-gradient(to bottom, hsl(var(--background) / .48), transparent); }
+.site-header__inner { min-height: 5.4rem; padding-inline: clamp(1.3rem, 4vw, 4rem); }
+.site-header__name { font-size: 1.85rem; color: hsl(var(--forest-deep)); }
+.site-header__name::after { width: 2.1rem; margin-top: .45rem; background: hsl(var(--gold)); }
+.site-header__links { gap: 1.25rem; }
+.site-header__links a { padding-block: .6rem; font: 600 .6rem/1.3 var(--font-body); letter-spacing: .08em; transition: color .2s; }
+.site-header__toggle { width: 2.75rem; height: 2.75rem; background: hsl(var(--background) / .72); border-color: hsl(var(--forest-deep) / .25); }
+.site-header__toggle:hover { background: hsl(var(--background)); border-color: hsl(var(--gold)); }
+.site-header__menu { padding: 1.4rem 1.6rem; border-top: 2px solid hsl(var(--gold)); box-shadow: 0 1.2rem 3rem hsl(var(--forest-deep) / .16); }
+@media (max-width: 850px) { .site-header__inner { min-height: 4.9rem; } .site-header__name { font-size: 1.7rem; } }
 .hotel-editorial-media { clip-path: none; }
 .hotel-editorial-row:first-child .hotel-editorial-media { border-radius: 48% 0 0 48%; }
 .hotel-editorial-row--reverse .hotel-editorial-media { border-radius: 0 48% 48% 0; }
@@ -1716,3 +1727,62 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
  .hotel-editorial-row--reverse .hotel-editorial-media { border-radius: 0 48% 48% 0; }
  .hotel-editorial-index { font-size: 4.6rem; }
 }
+
+/* The hotel photograph runs beyond the first viewport, dissolving into the amenity band. */
+.evara-hero__visual { height: 108svh; }
+.evara-hero__image { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 83%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 83%, transparent 100%); }
+.evara-hero__details { margin-top: -8rem; padding: 4rem clamp(1rem, 5vw, 4rem) 2.4rem; background: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / .9) 49%, hsl(var(--background)) 78%); }
+.evara-hero__features { max-width: 60rem; border-top: 1px solid hsl(var(--gold) / .38); border-bottom: 1px solid hsl(var(--gold) / .3); }
+.evara-hero__feature { min-height: 5.7rem; padding: 1rem .35rem; }
+.evara-hero__feature span { line-height: 1.25; }
+@media (max-width: 700px) {
+  .evara-hero__visual { height: 116svh; min-height: 0; }
+  .evara-hero__image { object-position: 57% center; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%); }
+  .evara-hero__details { margin-top: -8.5rem; padding: 4.5rem .65rem 1.6rem; }
+  .evara-hero__feature { min-height: 6.3rem; gap: .6rem; padding: .9rem .2rem; }
+  .evara-hero__feature svg { width: 1.45rem; height: 1.45rem; }
+  .evara-hero__feature span { font: 600 .62rem/1.25 var(--font-body); }
+}
+
+/* Welcome: restrained architectural rules, direct typography and a quiet amenity rail. */
+.evara-welcome { padding: clamp(5.5rem, 8vw, 8rem) 1.5rem clamp(5rem, 7vw, 7rem); background-color: hsl(var(--background)); text-align: left; }
+.evara-welcome::after { display: none; }
+.evara-welcome__content { max-width: 68rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); align-items: start; column-gap: clamp(2rem, 6vw, 7rem); }
+.evara-welcome__eyebrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; color: hsl(var(--gold-dark)); font: 600 .65rem/1.3 var(--font-body); letter-spacing: .18em; }
+.evara-welcome__eyebrow::before { content: ''; display: block; width: 2.8rem; height: 1px; background: hsl(var(--gold)); }
+.evara-welcome h2 { grid-column: 1; display: block; margin: 2.5rem 0 0; font: 400 clamp(4.8rem, 9vw, 8rem)/.84 var(--font-editorial); }
+.evara-welcome h2 span, .evara-welcome h2 em { display: block; }
+.evara-welcome h2 em { margin: .05em 0 0 .37em; }
+.evara-welcome__motto { grid-column: 1; margin: 2rem 0 0; font-size: .68rem; letter-spacing: .17em; }
+.evara-welcome__description { grid-column: 2; grid-row: 2 / span 2; margin: 3.1rem 0 0; max-width: 23rem; padding-left: 1.6rem; border-left: 1px solid hsl(var(--gold) / .5); font-size: .95rem; line-height: 1.8; }
+.evara-welcome__amenities { grid-column: 1 / -1; width: 100%; max-width: none; margin: 3.5rem 0 0; padding: 1.4rem 0; border-top: 1px solid hsl(var(--gold) / .34); border-bottom: 1px solid hsl(var(--gold) / .34); }
+.evara-welcome__amenities > div { flex-direction: row; justify-content: center; flex-wrap: wrap; column-gap: .7rem; padding-inline: .8rem; }
+.evara-welcome__amenities i { width: 2.5rem; height: 2.5rem; margin: 0; border: 1px solid hsl(var(--gold) / .3); background: transparent; }
+.evara-welcome__amenities svg { width: 1.15rem; height: 1.15rem; }
+.evara-welcome__amenities strong { font-size: .68rem; }
+.evara-welcome__amenities small { font-size: .7rem; }
+.evara-welcome__actions { grid-column: 1 / -1; display: flex; width: auto; margin: 2rem 0 0; gap: .8rem; }
+.evara-welcome__actions a { min-width: 12rem; height: 3rem; padding-inline: 1.15rem; border-radius: 2px; }
+@media (max-width: 700px) {
+  .evara-welcome { padding: 5.5rem 6% 5rem; }
+  .evara-welcome__content { display: flex; flex-direction: column; }
+  .evara-welcome h2 { margin-top: 2rem; font-size: clamp(4.4rem, 17vw, 6.5rem); }
+  .evara-welcome__motto { margin-top: 1.8rem; font-size: .62rem; }
+  .evara-welcome__description { margin: 2rem 0 0; max-width: 27rem; padding-left: 1.2rem; font-size: .84rem; }
+  .evara-welcome__amenities { margin-top: 2.5rem; }
+  .evara-welcome__amenities > div { flex-direction: column; gap: .35rem; padding-inline: .2rem; }
+  .evara-welcome__amenities i { width: 2.2rem; height: 2.2rem; }
+  .evara-welcome__amenities strong { font-size: .55rem; text-align: center; }
+  .evara-welcome__amenities small { font-size: .63rem; }
+  .evara-welcome__actions { flex-wrap: wrap; margin-top: 1.7rem; }
+  .evara-welcome__actions a { min-width: 0; flex: 1 1 10rem; font-size: .62rem; }
+}
+
+/* A cinema-like single column: title above a deliberately smaller portrait film. */
+.evara-step { padding-block: clamp(4rem, 7vw, 7rem); background: hsl(var(--secondary) / .22); }
+.evara-step__grid { max-width: 42rem; gap: 1.8rem; }
+.evara-step__copy { width: 100%; text-align: center; border-bottom: 1px solid hsl(var(--gold) / .45); padding-bottom: 1.3rem; }
+.evara-step__copy h2 { font: 400 clamp(2.8rem, 6vw, 5rem)/.95 var(--font-editorial); color: hsl(var(--forest-deep)); }
+.evara-step__media { width: min(100%, 19rem); margin: 0 auto; padding: .55rem; border: 1px solid hsl(var(--gold) / .35); }
+.evara-step__video { border-radius: 0; box-shadow: 0 1rem 2.5rem -1.5rem hsl(var(--forest-deep) / .3); }
+@media (max-width: 700px) { .evara-step { padding-block: 4rem; } .evara-step__grid { gap: 1.5rem; } .evara-step__copy h2 { font-size: clamp(2.8rem, 11vw, 4rem); } .evara-step__media { width: min(74%, 17rem); } }
