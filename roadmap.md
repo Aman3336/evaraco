@@ -24,3 +24,5 @@
 - [ ] Expand admin coverage to every remaining element and allow adding new sections, beyond the existing editable wording, pictures, videos and pricing; this is not yet complete.
 - [ ] Verify authenticated editor save/readback; blocked until the verified owner signs in with Google and connects the owner account.
 - [x] Verify signed-out editor gate and mobile/desktop destination layouts.
+- [ ] Replace forest-green site colors with dark olive; refine shared header and Hotel Evara opening, welcome and video compositions.
+- [ ] Check revised hotel and home views on phone and desktop, including amenities legibility and section transitions.
