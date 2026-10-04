@@ -347,11 +347,8 @@ const HotelPage = () => {
       {/* Welcome */}
       <FadeSection>
         <section id="about" className="evara-welcome" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
-          <div className="evara-welcome__arc" aria-hidden="true" />
-          <div className="evara-welcome__line" aria-hidden="true"><span>✦</span></div>
           <div className="evara-welcome__content">
             <span className="evara-welcome__eyebrow">{edit("welcome.eyebrow", "Welcome to")}</span>
-            <div className="evara-welcome__spark" aria-hidden="true">✦</div>
             <h2>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span><em>Evara</em></> : <span>{edit("name", hotel.name)}</span>}</h2>
             <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
             <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
@@ -372,11 +369,11 @@ const HotelPage = () => {
         <FadeSection>
           <section className="section-padding relative overflow-hidden evara-step">
             <div className="evara-step__grid">
-              <div className="relative evara-step__media">
-                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
-              </div>
               <div className="evara-step__copy">
                 <h2>{edit("video.title", "Step Into Evara")}</h2>
+              </div>
+              <div className="relative evara-step__media">
+                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
               </div>
             </div>
           </section>
