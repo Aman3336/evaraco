@@ -17,7 +17,7 @@
 - Reservation requests are validated in a TanStack server function and stored privately with the server-only client; visitors must never be able to read guest contact details.
 - A successful reservation opens a noindex confirmation route with a session-only receipt; email notification is gated by verified sender-domain setup, and requests must not be described as guaranteed availability.
 - The home collection hero layers a hosted reference-derived stone/floor detail over its architecture image; keeping the overlay scoped to that hero preserves other page imagery.
-- Evara's shared brand mark lives in `BrandLogo`, with the favicon at `public/favicon.png`; the forest/ivory/gold palette and EB Garamond/DM Sans typography live in `src/styles.css`. Room detail routes show live price overrides when present and use the existing private inquiry form; do not describe inquiries as confirmed inventory.
+- Evara's shared brand mark lives in `BrandLogo`, with the favicon at `public/favicon.png`; the dark olive/ivory/gold palette and EB Garamond/DM Sans typography live in `src/styles.css`. Room detail routes show live price overrides when present and use the existing private inquiry form; do not describe inquiries as confirmed inventory.
 - The Hotel Evara property and room pages use their own `HotelEvaraLogo` and property favicon, leaving the Evara Group identity on collection pages.
 - Public page navigation uses the shared `SiteHeader` wordmark and menu so transparent behavior and Home access stay consistent across page types.
 

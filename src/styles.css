@@ -1780,8 +1780,8 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 
 /* A cinema-like single column: title above a deliberately smaller portrait film. */
 .evara-step { padding-block: clamp(4rem, 7vw, 7rem); background: hsl(var(--secondary) / .22); }
-.evara-step__grid { max-width: 64rem; gap: 1.8rem; }
-.evara-step__copy { width: 100%; text-align: left; border-bottom: 1px solid hsl(var(--gold) / .45); padding-bottom: 1.3rem; }
+.evara-step__grid { max-width: 42rem; gap: 1.8rem; }
+.evara-step__copy { width: 100%; text-align: center; border-bottom: 1px solid hsl(var(--gold) / .45); padding-bottom: 1.3rem; }
 .evara-step__copy h2 { font: 400 clamp(2.8rem, 6vw, 5rem)/.95 var(--font-editorial); color: hsl(var(--forest-deep)); }
 .evara-step__media { width: min(100%, 19rem); margin: 0 auto; padding: .55rem; border: 1px solid hsl(var(--gold) / .35); }
 .evara-step__video { border-radius: 0; box-shadow: 0 1rem 2.5rem -1.5rem hsl(var(--forest-deep) / .3); }
