@@ -26,6 +26,7 @@ import RoomSection from "@/components/RoomSection";
 import BrandLogo from "@/components/BrandLogo";
 import HotelEvaraLogo from "@/components/HotelEvaraLogo";
 import SiteHeader from "@/components/SiteHeader";
+import CustomSections from "@/components/CustomSections";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { useGallery, useMediaUrl } from "@/hooks/useHotelMedia";
 import goldenHourHotel from "@/assets/hotel-evara-golden-hour.jpg";
@@ -236,7 +237,9 @@ const HotelPage = () => {
 
   if (isComingSoon) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background section-padding text-center overflow-hidden relative">
+      <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader property links={[{ label: "Information", href: "#about" }]} />
+      <div className="min-h-[90svh] flex flex-col items-center justify-center section-padding text-center overflow-hidden relative">
         {/* Subtle gold pattern backdrop */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8860B' stroke-width='0.5'/%3E%3C/svg%3E")`,
@@ -274,8 +277,8 @@ const HotelPage = () => {
             }}
             animate={{ backgroundPosition: ["200% 0%", "-200% 0%"] }}
             transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-          >
-            Coming Soon
+           >
+             {edit("status", "Coming Soon")}
           </motion.p>
         </div>
 
@@ -303,6 +306,28 @@ const HotelPage = () => {
         >
           Back to Home <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
         </button>
+      </div>
+      <section id="about" className="evara-welcome" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+        <div className="evara-welcome__content">
+          <span className="evara-welcome__eyebrow">{edit("welcome.eyebrow", "Welcome to")}</span>
+          <h2><span>{edit("name", hotel.name)}</span></h2>
+          <p className="evara-welcome__motto">{edit("tagline", hotel.tagline)}</p>
+          {edit("description", hotel.description) !== "Opening Soon" && <p className="evara-welcome__description">{edit("description", hotel.description)}</p>}
+          <div className="evara-welcome__amenities">
+            {edit("address", hotel.address) !== "Coming Soon" && edit("address", hotel.address) && <div><i><Car aria-hidden="true" strokeWidth={1.5} /></i><strong>Address</strong><small>{edit("address", hotel.address)}</small></div>}
+            {edit("phone", "") && <div><i><Phone aria-hidden="true" strokeWidth={1.5} /></i><strong>Phone</strong><small><a href={`tel:${edit("phone", "").replace(/[^+\d]/g, "")}`}>{edit("phone", "")}</a></small></div>}
+            {edit("hours", "") && <div><i><Clock aria-hidden="true" strokeWidth={1.5} /></i><strong>Opening hours</strong><small>{edit("hours", "")}</small></div>}
+          </div>
+        </div>
+      </section>
+      <section className="section-padding text-center bg-background">
+        <div className="max-w-xl mx-auto">
+          <span className="evara-welcome__eyebrow">Information</span>
+          <h2>{edit("info.title", "Plan your visit")}</h2>
+          <p className="mt-4 text-muted-foreground">{edit("info.description", "Details for your visit will be shared as the property prepares to open.")}</p>
+        </div>
+      </section>
+      <CustomSections scope={`hotel.${hotel.id}`} />
       </div>
     );
   }
@@ -673,6 +698,8 @@ const HotelPage = () => {
         </FadeSection>
 
       </section>
+
+      <CustomSections scope={`hotel.${hotel.id}`} />
 
       {/* Lightbox Modal */}
       <AnimatePresence>

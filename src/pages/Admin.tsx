@@ -9,6 +9,7 @@ import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import ThemeManager from "@/components/admin/ThemeManager";
 import ContentEditor, { type ContentField } from "@/components/admin/ContentEditor";
 import HomeMediaEditor from "@/components/admin/HomeMediaEditor";
+import CustomSectionsEditor from "@/components/admin/CustomSectionsEditor";
 import { checkOwner } from "@/pages/AdminLogin";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -118,6 +119,7 @@ const Admin = () => {
         <ContentEditor title="Homepage opening" fields={homeFields} />
         <HomeMediaEditor />
         <ContentEditor title="Destinations" fields={destinationFields} />
+        <CustomSectionsEditor scope="home" title="Add sections to the homepage" />
         <ContentEditor title="Header & footer" fields={sharedFields} />
         {/* Site-wide settings */}
         <div className="mb-6">
