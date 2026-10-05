@@ -307,7 +307,7 @@ const HotelPage = () => {
           Back to Home <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
         </button>
       </div>
-      <section id="about" className="evara-welcome" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+      <section id="about" className="evara-welcome evara-welcome--upcoming" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
         <div className="evara-welcome__content">
           <span className="evara-welcome__eyebrow">{edit("welcome.eyebrow", "Welcome to")}</span>
           <h2><span>{edit("name", hotel.name)}</span></h2>

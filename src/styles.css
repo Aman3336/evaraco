@@ -77,6 +77,10 @@
 .custom-section__inner p { max-width: 42rem; margin: 1rem auto 1.5rem; white-space: pre-line; color: hsl(var(--muted-foreground)); line-height: 1.8; overflow-wrap: anywhere; }
 .custom-section__media { max-width: 48rem; margin: 2rem auto 0; }
 .custom-section__media img, .custom-section__media video { width: 100%; max-height: 38rem; object-fit: cover; display: block; }
+.evara-welcome--upcoming h2 { font-size: clamp(3.2rem, 8vw, 7rem); line-height: 1; overflow-wrap: anywhere; }
+.evara-welcome--upcoming .evara-welcome__amenities { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+.evara-welcome--upcoming .evara-welcome__amenities > div { flex: 1 1 12rem; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .evara-welcome--upcoming h2 { font-size: clamp(3.2rem, 13vw, 5rem); } }
 
 @layer base {
   * {
