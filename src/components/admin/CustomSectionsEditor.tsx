@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { refreshSiteContent } from "@/hooks/useSiteContent";
-import { readCustomSections, type CustomSection } from "@/lib/custom-sections";
+import { readCustomSections, safeSectionUrl, type CustomSection } from "@/lib/custom-sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ArrowDown, ArrowUp, ImagePlus, Link2, Plus, Save, Trash2, Type, Video } from "lucide-react";
+import { ArrowDown, ArrowUp, ImagePlus, Link2, Save, Trash2, Type, Video } from "lucide-react";
 import { toast } from "sonner";
 
 export default function CustomSectionsEditor({ scope, title }: { scope: string; title: string }) {
@@ -51,6 +51,8 @@ export default function CustomSectionsEditor({ scope, title }: { scope: string; 
     finally { setBusy(false); }
   }
   async function save() {
+    if (sections.some(section => section.url && !safeSectionUrl(section.url))) { toast.error("Use a secure web address or a site path starting with /"); return; }
+    if (sections.some(section => (section.type === "image" || section.type === "video") && !section.url)) { toast.error("Upload media for every image and video section before publishing"); return; }
     setBusy(true);
     const { error } = await supabase.from("site_content").upsert({ key, value: JSON.stringify(sections) });
     setBusy(false);

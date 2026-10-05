@@ -70,6 +70,14 @@
   }
 }
 
+.custom-section { padding: clamp(3rem, 7vw, 6rem) 1.5rem; border-top: 1px solid hsl(var(--border) / .6); background: hsl(var(--background)); }
+.custom-section:nth-child(even) { background: hsl(var(--secondary) / .35); }
+.custom-section__inner { max-width: 64rem; margin: 0 auto; text-align: center; }
+.custom-section__inner h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.7rem); color: hsl(var(--foreground)); }
+.custom-section__inner p { max-width: 42rem; margin: 1rem auto 1.5rem; white-space: pre-line; color: hsl(var(--muted-foreground)); line-height: 1.8; overflow-wrap: anywhere; }
+.custom-section__media { max-width: 48rem; margin: 2rem auto 0; }
+.custom-section__media img, .custom-section__media video { width: 100%; max-height: 38rem; object-fit: cover; display: block; }
+
 @layer base {
   * {
     @apply border-border;

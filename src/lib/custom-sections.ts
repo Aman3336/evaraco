@@ -14,6 +14,12 @@ export type CustomSection = z.infer<typeof customSectionSchema>;
 export function readCustomSections(value: string): CustomSection[] {
   try {
     const parsed = z.array(customSectionSchema).max(100).safeParse(JSON.parse(value));
-    return parsed.success ? parsed.data : [];
+    return parsed.success ? parsed.data.filter(section => !section.url || safeSectionUrl(section.url)) : [];
   } catch { return []; }
+}
+
+export function safeSectionUrl(url: string): boolean {
+  if (url.startsWith("/") && !url.startsWith("//")) return true;
+  try { const parsed = new URL(url); return parsed.protocol === "https:" || parsed.protocol === "http:"; }
+  catch { return false; }
 }
