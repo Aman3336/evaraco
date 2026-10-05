@@ -11,6 +11,7 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 import heroArch from "@/assets/evara-hero-arch.png.asset.json";
 import BrandLogo from "@/components/BrandLogo";
 import SiteHeader from "@/components/SiteHeader";
+import CustomSections from "@/components/CustomSections";
 
 // Staggered card component with scroll-triggered animation
 const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; index: number; onClickHotel: (hotel: typeof hotels[0]) => void }) => {
@@ -276,6 +277,7 @@ const Index = () => {
       {/* ===== PROPERTIES SECTION — futuristic luxury showcase ===== */}
       <main>
         <HotelShowcase onClickHotel={handleClickHotel} />
+        <CustomSections scope="home" />
       </main>
 
       {/* ===== LUXURY FOOTER ===== */}

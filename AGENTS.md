@@ -24,3 +24,5 @@
 - Public wording overrides live in `site_content` and are read through `useSiteContent`; the editor writes only under authenticated admin RLS and realtime refreshes open pages, because visitors must not be able to change content.
 - Admin ownership is granted only by a server function after verifying the configured owner email and authenticated user; the historical public first-claim RPC is revoked, because a browser passcode or first-visitor claim is not secure.
 - Public hotel media and room prices subscribe to database change events and invalidate their read caches, because owner edits should appear in open visitor pages without reloading.
+- Extra hotel/home sections are validated JSON overrides in `site_content` rendered through `CustomSections`; admin-only uploads live in the private media bucket and use signed links, so added text, image, video and link sections can be reordered without changing the original layouts.
+- Upcoming hotels retain their construction view and use the Evara welcome composition for editable property information; unknown contact details and hours remain blank until confirmed by the owner.

@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import TransitionVideoManager from "@/components/admin/TransitionVideoManager";
 import BotanicalDivider from "@/components/BotanicalDivider";
 import ContentEditor, { type ContentField } from "@/components/admin/ContentEditor";
+import CustomSectionsEditor from "@/components/admin/CustomSectionsEditor";
 import { checkOwner } from "@/pages/AdminLogin";
 import { highlightDetails } from "@/pages/HighlightPage";
 
@@ -254,6 +255,7 @@ const AdminHotel = () => {
         <ContentEditor title="Property wording" fields={[
           { key: `hotel.${hotel.id}.name`, label: "Property name", initial: hotel.name },
           { key: `hotel.${hotel.id}.tagline`, label: "Tagline", initial: hotel.tagline },
+           { key: `hotel.${hotel.id}.status`, label: "Opening status (upcoming properties)", initial: "Coming Soon" },
           { key: `hotel.${hotel.id}.description`, label: "Welcome description", initial: hotel.description, multiline: true },
           { key: `hotel.${hotel.id}.amenities.items`, label: "Hotel amenities (one per line)", initial: hotel.amenities.join("\n"), multiline: true },
           { key: `hotel.${hotel.id}.welcome.motto`, label: "Welcome motto", initial: "Stay · Dine · Celebrate" },
@@ -282,6 +284,10 @@ const AdminHotel = () => {
             { key: `hotel.${hotel.id}.journey.step.${index}.description`, label: `Journey step ${index + 1} description`, initial: ["Discover our restaurants, banquet halls, and luxury rooms.", "Select from Twin Deluxe, Deluxe, or Suite rooms for the perfect stay.", "Reserve instantly via phone or in-person. Best rates guaranteed."][index] },
           ]),
           { key: `hotel.${hotel.id}.address`, label: "Address", initial: hotel.address },
+           { key: `hotel.${hotel.id}.info.title`, label: "Information section heading", initial: "Plan your visit" },
+           { key: `hotel.${hotel.id}.info.description`, label: "Information section description", initial: "Details for your visit will be shared as the property prepares to open.", multiline: true },
+           { key: `hotel.${hotel.id}.phone`, label: "Property phone (leave blank until confirmed)", initial: hotel.id === "evara" ? "+91 9031027961" : "" },
+           { key: `hotel.${hotel.id}.hours`, label: "Opening hours (leave blank until confirmed)", initial: "" },
           ...hotel.highlights.flatMap(h => [
             { key: `hotel.${hotel.id}.highlight.${h.key}.title`, label: `${h.title} title`, initial: h.title },
             { key: `hotel.${hotel.id}.highlight.${h.key}.description`, label: `${h.title} description`, initial: h.description, multiline: true },
@@ -308,6 +314,7 @@ const AdminHotel = () => {
             { key: `hotel.${hotel.id}.room.${r.key}.booking.description`, label: `${r.name} booking description`, initial: "Select your preferred dates and share your details. We’ll be in touch to confirm.", multiline: true },
           ]),
         ] satisfies ContentField[]} />
+         <CustomSectionsEditor scope={`hotel.${hotel.id}`} title="Add sections to this hotel page" />
         {/* GROUP 01 — HOTEL PAGE ESSENTIALS */}
         <GroupHeader eyebrow="Group 01" title="Hotel Page Essentials" description="Hero image, main gallery and the looping intro video." />
         <div className="grid gap-5">
