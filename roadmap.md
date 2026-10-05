@@ -26,3 +26,6 @@
 - [x] Verify signed-out editor gate and mobile/desktop destination layouts.
 - [x] Replace forest-green site colors with dark olive; refine shared header and Hotel Evara opening, welcome and video compositions.
 - [x] Check revised hotel and home views on phone and desktop, including amenities legibility and section transitions.
+- [ ] Finish editable content and add/reorder/remove custom text, image, video and link sections across home and hotel pages.
+- [ ] Add property information to both coming-soon hotel pages without publishing unverified contact details or hours.
+- [ ] Verify owner sign-in and edit/readback where an owner session is available; document owner steps.
