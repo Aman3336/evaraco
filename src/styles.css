@@ -5,25 +5,25 @@
 
 @layer base {
   :root {
-    /* Ivory, dark olive and bronze — Evara hospitality */
+    /* Ivory, matte emerald and bronze — Evara hospitality */
     --background: 48 35% 97%;
-    --foreground: 78 24% 15%;
+    --foreground: 156 25% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 78 24% 20%;
+    --card-foreground: 156 25% 20%;
 
     --popover: 48 35% 97%;
-    --popover-foreground: 78 25% 13%;
+    --popover-foreground: 156 28% 13%;
 
-    /* Dark olive as primary */
-    --primary: 78 28% 25%;
+    /* Matte emerald as primary */
+    --primary: 156 30% 27%;
     --primary-foreground: 48 35% 97%;
 
-    --secondary: 78 17% 89%;
-    --secondary-foreground: 78 25% 13%;
+    --secondary: 156 12% 90%;
+    --secondary-foreground: 156 28% 13%;
 
-    --muted: 78 13% 92%;
-    --muted-foreground: 78 12% 32%;
+    --muted: 156 10% 93%;
+    --muted-foreground: 156 12% 32%;
 
     /* Warm bronze accent */
     --accent: 38 41% 45%;
@@ -32,9 +32,9 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 78 12% 84%;
-    --input: 78 12% 84%;
-    --ring: 78 28% 25%;
+    --border: 156 10% 84%;
+    --input: 156 10% 84%;
+    --ring: 156 30% 27%;
 
     --radius: 0.5rem;
 
@@ -44,29 +44,29 @@
     --gold-dark: 32 48% 28%;
     --cream: 48 35% 97%;
     --cream-dark: 40 18% 88%;
-    --charcoal: 78 25% 13%;
-    --charcoal-light: 78 18% 23%;
-    /* Legacy token names retained for existing site styles; all now resolve to olive. */
-    --forest: 78 28% 25%;
-    --forest-deep: 78 31% 17%;
-    --forest-mid: 78 22% 36%;
-    --moss: 100 18% 42%;
-    --moss-light: 96 20% 62%;
-    --olive: 78 28% 25%;
-    --olive-light: 78 19% 40%;
+    --charcoal: 156 28% 13%;
+    --charcoal-light: 156 23% 23%;
+    /* Legacy token names retained for existing site styles; all now resolve to matte emerald. */
+    --forest: 156 30% 27%;
+    --forest-deep: 156 32% 18%;
+    --forest-mid: 156 23% 38%;
+    --moss: 156 18% 43%;
+    --moss-light: 156 17% 63%;
+    --olive: 156 30% 27%;
+    --olive-light: 156 22% 42%;
 
     --font-display: 'EB Garamond', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
     --font-editorial: 'EB Garamond', Georgia, serif;
 
     --sidebar-background: 48 30% 95%;
-    --sidebar-foreground: 78 25% 13%;
-    --sidebar-primary: 78 28% 25%;
+    --sidebar-foreground: 156 28% 13%;
+    --sidebar-primary: 156 30% 27%;
     --sidebar-primary-foreground: 48 35% 97%;
-    --sidebar-accent: 78 13% 92%;
-    --sidebar-accent-foreground: 78 25% 13%;
-    --sidebar-border: 90 10% 86%;
-    --sidebar-ring: 78 31% 17%;
+    --sidebar-accent: 156 10% 93%;
+    --sidebar-accent-foreground: 156 28% 13%;
+    --sidebar-border: 156 10% 86%;
+    --sidebar-ring: 156 32% 18%;
   }
 }
 
@@ -1805,4 +1805,33 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 @media (max-width: 700px) {
   .evara-hero__copy { top: 18%; }
   .evara-hero__copy p.evara-hero__description { max-width: 15rem; font-size: .7rem; }
+}
+
+/* Matte emerald signature: quiet header and architectural film presentation. */
+.site-header:not(.site-header--scrolled) { background: transparent; }
+.site-header__inner { min-height: 4rem; }
+.site-header__name { font-size: 1.15rem; letter-spacing: 0; }
+.site-header__name::after { width: 1.2rem; margin-top: .3rem; opacity: .65; }
+.site-header__toggle { width: 2.3rem; height: 2.3rem; border-radius: 4px; background: transparent; border-color: hsl(var(--gold) / .3); }
+.site-header__toggle svg { width: 1.05rem; height: 1.05rem; }
+.site-header__links a { letter-spacing: 0; }
+.evara-hero__feature span { font-size: .68rem; letter-spacing: 0; }
+.evara-welcome__amenities strong { font-size: .6rem; letter-spacing: 0; }
+.collection-hero__amenities span { font-size: .6rem; letter-spacing: 0; }
+.evara-step { isolation: isolate; background: hsl(var(--background)); padding-block: 5rem; }
+.evara-step::before { content: ''; position: absolute; inset: 2rem 8%; border: 1px solid hsl(var(--forest) / .09); border-radius: 50% 50% 0 0; pointer-events: none; z-index: -1; }
+.evara-step__grid { width: 100%; max-width: 48rem; gap: 2rem; }
+.evara-step__copy { border: 0; padding: 0; }
+.evara-step__copy h2 { font: 400 3.25rem/1.08 var(--font-editorial); letter-spacing: 0; max-width: 30rem; margin: 0 auto; text-wrap: balance; }
+.evara-step__copy::after { content: ''; display: block; width: 2.5rem; height: 1px; background: hsl(var(--gold) / .7); margin: 1.25rem auto 0; }
+.evara-step__media { width: min(78%, 18rem); padding: .65rem; border: 1px solid hsl(var(--gold) / .4); border-radius: 7rem 7rem 2px 2px; }
+.evara-step__video { border-radius: 6.5rem 6.5rem 0 0; box-shadow: none; }
+@media (max-width: 700px) {
+ .site-header__inner { min-height: 3.8rem; }
+ .site-header__name { font-size: 1rem; }
+ .evara-hero__feature span { font-size: .56rem; }
+ .evara-welcome__amenities strong { font-size: .52rem; }
+ .evara-step { padding-block: 3.7rem; }
+ .evara-step__copy h2 { font-size: 2.4rem; max-width: 17rem; }
+ .evara-step__media { width: min(78%, 16rem); }
 }
