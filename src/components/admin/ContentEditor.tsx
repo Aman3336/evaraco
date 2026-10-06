@@ -24,10 +24,16 @@ export default function ContentEditor({ title, fields }: { title: string; fields
   async function save(field: ContentField) {
     setSaving(field.key);
     const value = values[field.key] ?? field.initial;
-    const { error } = await supabase.from("site_content").upsert({ key: field.key, value });
-    setSaving(null);
-    if (error) toast.error(error.message);
-    else { refreshSiteContent(); toast.success(`${field.label} saved`); }
+    try {
+      const { data, error } = await supabase.from("site_content").upsert({ key: field.key, value, updated_at: new Date().toISOString() }, { onConflict: "key" }).select("key,value").single();
+      if (error) throw error;
+      if (data?.value !== value) throw new Error("The saved wording could not be verified. Please try again.");
+      await refreshSiteContent();
+      toast.success(`${field.label} saved`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : (error && typeof error === "object" && "message" in error ? String(error.message) : "Could not save. Please try again.");
+      toast.error(/row-level|permission|jwt/i.test(message) ? "Owner access is required. Open /admin/login and sign in with your owner Google account." : message);
+    } finally { setSaving(null); }
   }
   return <section className="space-y-5 border-t border-border py-8">
     <h3 className="font-display text-2xl">{title}</h3>

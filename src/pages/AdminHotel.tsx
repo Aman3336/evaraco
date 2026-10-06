@@ -255,6 +255,7 @@ const AdminHotel = () => {
         <ContentEditor title="Property wording" fields={[
           { key: `hotel.${hotel.id}.name`, label: "Property name", initial: hotel.name },
           { key: `hotel.${hotel.id}.tagline`, label: "Tagline", initial: hotel.tagline },
+          { key: `hotel.${hotel.id}.hero.description`, label: "Opening description", initial: "Thoughtfully designed rooms, inviting dining and warm hospitality for a memorable stay in Darbhanga.", multiline: true },
            { key: `hotel.${hotel.id}.status`, label: "Opening status (upcoming properties)", initial: "Coming Soon" },
           { key: `hotel.${hotel.id}.description`, label: "Welcome description", initial: hotel.description, multiline: true },
           { key: `hotel.${hotel.id}.amenities.items`, label: "Hotel amenities (one per line)", initial: hotel.amenities.join("\n"), multiline: true },
