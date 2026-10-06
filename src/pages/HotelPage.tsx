@@ -351,6 +351,7 @@ const HotelPage = () => {
             <span className="evara-hero__top-line" aria-hidden="true" />
             <h1>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span> <em>Evara</em></> : edit("name", hotel.name)}</h1>
             <p>{edit("tagline", "WHERE COMFORT MEETS ELEGANCE")}</p>
+            <p className="evara-hero__description">{edit("hero.description", "Thoughtfully designed rooms, inviting dining and warm hospitality for a memorable stay in Darbhanga.")}</p>
             <div className="evara-hero__ornament" aria-hidden="true"><span /><span>✦</span><span /></div>
             <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
           </motion.div>
