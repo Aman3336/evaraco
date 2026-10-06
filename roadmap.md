@@ -32,3 +32,6 @@
 - [x] Simplify verified owner connection, verify wording save responses, and add public refresh fallback.
 - [x] Raise hotel opening copy and borderless amenities; add editable longer opening copy and faint welcome linework.
 - [ ] Verify a real authenticated save and live readback; blocked because no owner has registered through Google yet.
+
+- [ ] Verify custom section add/reorder/publish persistence and public hotel rendering.
+- [x] Apply matte emerald palette and refine small header, amenities labels and Step Into Evara.

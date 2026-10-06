@@ -11,9 +11,9 @@ const themes: {
 }[] = [
   {
     id: "forest",
-    name: "Olive Luxury",
-    tagline: "Warm ivory · dark olive · bronze accents",
-    swatch: ["#f7f4ec", "#414d2e", "#a97a3a", "#30391e"],
+    name: "Emerald Luxury",
+    tagline: "Warm ivory · matte emerald · bronze accents",
+    swatch: ["#f7f4ec", "#30604c", "#a97a3a", "#1f3d30"],
     icon: Trees,
   },
   {
@@ -31,7 +31,7 @@ const ThemeManager = () => {
   const pick = async (t: ThemeName) => {
     if (t === current) return;
     await setTheme(t);
-    toast.success(`${t === "royal" ? "Royal Palace" : "Olive Luxury"} theme applied site-wide`);
+    toast.success(`${t === "royal" ? "Royal Palace" : "Emerald Luxury"} theme applied site-wide`);
   };
 
   return (
