@@ -29,3 +29,6 @@
 - [x] Connect add/reorder/remove custom text, image, video and link sections across home and hotel pages.
 - [x] Add editable property information to both coming-soon hotel pages without publishing unverified contact details or hours.
 - [ ] Verify owner sign-in and edit/readback where an owner session is available; document owner steps.
+- [x] Simplify verified owner connection, verify wording save responses, and add public refresh fallback.
+- [x] Raise hotel opening copy and borderless amenities; add editable longer opening copy and faint welcome linework.
+- [ ] Verify a real authenticated save and live readback; blocked because no owner has registered through Google yet.
