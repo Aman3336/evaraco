@@ -110,7 +110,6 @@ const Index = () => {
 
   const handleClickHotel = useCallback((hotel: typeof hotels[0]) => {
     navigate(`/hotel/${hotel.id}`);
-    window.scrollTo(0, 0);
   }, [navigate]);
 
   return (

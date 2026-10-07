@@ -396,10 +396,13 @@ const HotelPage = () => {
           <section className="section-padding relative overflow-hidden evara-step">
             <div className="evara-step__grid">
               <div className="evara-step__copy">
-                <h2>{edit("video.title", "Step Into Evara")}</h2>
+                <span className="evara-step__kicker">A glimpse inside</span>
+                {(() => { const t = edit("video.title", "Step Into Evara").trim(); const i = t.lastIndexOf(" "); return <h2>{i > 0 ? <>{t.slice(0, i)} <em>{t.slice(i + 1)}</em></> : t}</h2>; })()}
               </div>
               <div className="relative evara-step__media">
-                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="9 / 16" />
+                <span className="evara-step__corner evara-step__corner--tl" aria-hidden="true" />
+                <span className="evara-step__corner evara-step__corner--br" aria-hidden="true" />
+                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="4 / 5" />
               </div>
             </div>
           </section>
