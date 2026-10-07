@@ -16,6 +16,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { syncThemeFromServer } from "@/hooks/useTheme";
+import FogTransition from "@/components/FogTransition";
 
 function NotFoundComponent() {
   return (
@@ -168,6 +169,7 @@ function RootComponent() {
         <Sonner />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <FogTransition />
       </TooltipProvider>
     </QueryClientProvider>
   );
