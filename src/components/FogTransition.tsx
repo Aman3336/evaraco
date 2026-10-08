@@ -5,7 +5,7 @@ import { useRouter } from "@tanstack/react-router";
 export default function FogTransition() {
   const router = useRouter();
   const [run, setRun] = useState(0);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
   useEffect(() => router.subscribe("onBeforeNavigate", (e) => {
     if (e.fromLocation && e.fromLocation.pathname === e.toLocation.pathname) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
