@@ -8,7 +8,7 @@ import { useMediaUrl } from "@/hooks/useHotelMedia";
 import HotelShowcase from "@/components/home/HotelShowcase";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
-import heroArch from "@/assets/evara-hero-arch.png.asset.json";
+import CollectionOpening from "@/components/home/CollectionOpening";
 import BrandLogo from "@/components/BrandLogo";
 import SiteHeader from "@/components/SiteHeader";
 import CustomSections from "@/components/CustomSections";
@@ -72,7 +72,6 @@ const HotelCard = ({ hotel, index, onClickHotel }: { hotel: typeof hotels[0]; in
 const Index = () => {
   const navigate = useNavigate();
   const content = useSiteContent();
-  const homeImage = useMediaUrl("__site__", "home-hero", heroArch.url);
   const [menuOpen, setMenuOpen] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
   const [introPhase, setIntroPhase] = useState(0);
@@ -239,39 +238,7 @@ const Index = () => {
       <SiteHeader links={[{ label: "Destinations", href: "#properties" }]} />
 
       {/* ===== COLLECTION HERO ===== */}
-      <motion.section
-        className="collection-hero"
-        initial={{ opacity: 0 }}
-        animate={introComplete ? { opacity: 1 } : {}}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <img className="collection-hero__image" src={homeImage} alt="Hotel Evara beyond a gilded arch" width={940} height={1672} fetchPriority="high" />
-        <div className="collection-hero__pattern" aria-hidden="true"><span /><span /><span /></div>
-        <div className="collection-hero__content">
-          <motion.div
-            className="collection-hero__copy"
-            initial={{ opacity: 0, y: 30 }}
-            animate={introComplete ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
-          >
-            <h1 className="collection-hero__title">
-              <span>{content("home.hero.title", "Experience the")}</span>
-              <em>{content("home.hero.accent", "Luxury")}</em>
-            </h1>
-            <p className="collection-hero__description">
-              {content("home.hero.description", "Three extraordinary stays, one refined experience.")}
-            </p>
-            <div className="collection-hero__amenities" aria-label="Collection highlights">
-              <span><i><BedDouble aria-hidden="true" /></i><b>{content("home.hero.amenity.0", "Refined stays")}</b></span>
-              <span><i><UtensilsCrossed aria-hidden="true" /></i><b>{content("home.hero.amenity.1", "Fine dining")}</b></span>
-              <span><i><Sparkles aria-hidden="true" /></i><b>{content("home.hero.amenity.2", "Curated experiences")}</b></span>
-            </div>
-            <Button asChild variant="outline" className="collection-hero__cta">
-              <a href="#properties">{content("home.hero.action", "Explore the collection")} <ArrowRight aria-hidden="true" /></a>
-            </Button>
-          </motion.div>
-        </div>
-      </motion.section>
+      <CollectionOpening ready={introComplete} />
 
       {/* ===== PROPERTIES SECTION — futuristic luxury showcase ===== */}
       <main>
