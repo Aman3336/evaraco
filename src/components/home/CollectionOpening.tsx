@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight, BedDouble, Sparkles, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
@@ -8,13 +9,15 @@ import exterior from "@/assets/hotel-evara-golden-hour.jpg";
 export default function CollectionOpening({ ready }: { ready: boolean }) {
   const content = useSiteContent();
   const image = useMediaUrl("__site__", "home-hero", exterior);
+  const [failedImage, setFailedImage] = useState<string | null>(null);
   const reduced = useReducedMotion();
 
   return (
     <section className="evara-arrival" aria-label="The Evara collection">
       <motion.img
         className="evara-arrival__image"
-        src={image}
+        src={failedImage === image ? exterior : image}
+        onError={() => setFailedImage(image)}
         alt="The Hotel Evara exterior in warm evening light"
         fetchPriority="high"
         initial={{ scale: reduced ? 1 : 1.035 }}
