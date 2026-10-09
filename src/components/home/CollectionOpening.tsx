@@ -1,24 +1,31 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, BedDouble, Sparkles, UtensilsCrossed } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { useSiteContent } from "@/hooks/useSiteContent";
-import exterior from "@/assets/hotel-evara-golden-hour.jpg";
+import exterior from "@/assets/evara-legacy-opening.jpg";
+import type { HotelData } from "@/data/hotels";
 
-export default function CollectionOpening({ ready }: { ready: boolean }) {
+export default function CollectionOpening({ ready, hotel }: { ready: boolean; hotel?: HotelData }) {
   const content = useSiteContent();
-  const image = useMediaUrl("__site__", "home-hero", exterior);
+  const image = useMediaUrl(hotel?.id || "__site__", hotel ? "hero" : "home-legacy-hero", hotel?.heroImage || exterior);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const reduced = useReducedMotion();
+  const target = hotel ? "#about" : "#properties";
+  const title = hotel ? content(`hotel.${hotel.id}.name`, hotel.name) : "";
+  const words = title.split(" ");
+  const accent = words.pop();
 
   return (
-    <section className="evara-arrival" aria-label="The Evara collection">
+    <section className={`evara-arrival ${hotel ? "evara-arrival--property" : ""}`} aria-label={hotel ? `${hotel.name} introduction` : "The Evara collection"}>
       <motion.img
         className="evara-arrival__image"
         src={failedImage === image ? exterior : image}
         onError={() => setFailedImage(image)}
-        alt="The Hotel Evara exterior in warm evening light"
+        alt={hotel ? `${hotel.name} property preview` : "Architectural concept of a gold-lit resort beside a reflecting pool"}
+        width={1024}
+        height={1920}
         fetchPriority="high"
         initial={{ scale: reduced ? 1 : 1.035 }}
         animate={ready ? { scale: 1 } : {}}
@@ -31,35 +38,17 @@ export default function CollectionOpening({ ready }: { ready: boolean }) {
         animate={ready ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: .9, delay: .15 }}
       >
-        <span className="evara-arrival__eyebrow">Hotels · Resorts · Experiences</span>
-        <h1>{content("site.brand", "Evara")}<span className="evara-arrival__full-stop">.</span></h1>
-        <p className="evara-arrival__headline">{content("home.hero.title", "Experience the")} <em>{content("home.hero.accent", "Luxury")}</em></p>
-      </motion.div>
-      <motion.div
-        className="evara-arrival__invitation"
-        initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-        animate={ready ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: .8, delay: .4 }}
-      >
-        <p>{content("home.hero.description", "Three extraordinary stays, one refined experience.")}</p>
+        <span className="evara-arrival__eyebrow"><i aria-hidden="true" />{hotel ? "The Evara Collection" : content("home.legacy.eyebrow", "The Evara Collection")}</span>
+        <h1>{hotel ? <><span>{words.join(" ")}</span><em>{accent}</em></> : <><span>{content("home.legacy.title", "Where")}</span><em>{content("home.legacy.accent", "Luxury")}</em><span>{content("home.legacy.ending", "Meets Legacy")}</span></>}</h1>
+        <p className="evara-arrival__description">{hotel ? content(`hotel.${hotel.id}.tagline`, hotel.tagline) : content("home.legacy.description", "Three extraordinary hotels, one defining philosophy — every stay is a story written in gold, silence, and pure indulgence.")}</p>
+        {hotel && <span className="evara-arrival__status">{content(`hotel.${hotel.id}.status`, "Coming Soon")}</span>}
         <Button asChild variant="outline" className="evara-arrival__explore">
-          <a href="#properties">{content("home.hero.action", "Explore the collection")}<ArrowUpRight aria-hidden="true" /></a>
+          <a href={target}>{hotel ? "Explore property" : content("home.legacy.action", "Explore hotels")}<ArrowRight aria-hidden="true" /></a>
         </Button>
+        <Button asChild variant="link" className="evara-arrival__discover"><a href={target}>{hotel ? "Property information" : "Discover more"}<ArrowRight aria-hidden="true" /></a></Button>
       </motion.div>
-      <div className="evara-arrival__foot">
-        <div className="evara-arrival__highlights" aria-label="Collection highlights">
-          {[
-            { Icon: BedDouble, fallback: "Refined stays" },
-            { Icon: UtensilsCrossed, fallback: "Fine dining" },
-            { Icon: Sparkles, fallback: "Curated experiences" },
-          ].map(({ Icon, fallback }, index) => (
-            <span key={fallback}><Icon aria-hidden="true" /><b>{content(`home.hero.amenity.${index}`, fallback)}</b></span>
-          ))}
-        </div>
-        <Button asChild variant="ghost" size="icon" className="evara-arrival__scroll">
-          <a href="#properties" aria-label="Discover Evara destinations"><ArrowDown aria-hidden="true" /></a>
-        </Button>
-      </div>
+      <a className="evara-arrival__rail" href={target}><i aria-hidden="true" /><span>{hotel ? "The next chapter" : "Our destinations"}</span><b aria-hidden="true" /></a>
+      <a className="evara-arrival__scroll" href={target}><ArrowDown aria-hidden="true" /><span>Scroll to discover</span><i aria-hidden="true" /></a>
     </section>
   );
 }

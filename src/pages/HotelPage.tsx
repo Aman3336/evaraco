@@ -16,7 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import constructionImg from "@/assets/construction-coming-soon.png";
+import CollectionOpening from "@/components/home/CollectionOpening";
 import SectionHeader from "@/components/SectionHeader";
 import BotanicalDivider from "@/components/BotanicalDivider";
 import ReserveFlow from "@/components/ReserveFlow";
@@ -238,75 +238,8 @@ const HotelPage = () => {
   if (isComingSoon) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader property links={[{ label: "Information", href: "#about" }]} />
-      <div className="min-h-[90svh] flex flex-col items-center justify-center section-padding text-center overflow-hidden relative">
-        {/* Subtle gold pattern backdrop */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8860B' stroke-width='0.5'/%3E%3C/svg%3E")`,
-          backgroundSize: '60px 60px',
-        }} />
-
-        <motion.img
-          src={constructionImg}
-          alt="Under Construction"
-          className="w-56 md:w-80 mb-8 opacity-80 relative z-10"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 0.85, scale: 1, y: [0, -8, 0] }}
-          transition={{ opacity: { duration: 0.8 }, scale: { duration: 0.8 }, y: { duration: 4, repeat: Infinity, ease: "easeInOut" } }}
-        />
-
-        <div className="relative z-10 flex items-center gap-3 mb-4">
-          <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.6)" }} />
-          <span className="text-[10px] tracking-[0.45em] uppercase font-body" style={{ color: "hsl(var(--gold))", fontWeight: 400 }}>Under Construction</span>
-          <span className="h-px w-10" style={{ background: "hsl(var(--gold) / 0.6)" }} />
-        </div>
-
-        <h1 className="text-3xl md:text-5xl font-display text-foreground relative z-10" style={{ fontWeight: 300 }}>{edit("name", hotel.name)}</h1>
-
-        {/* Animated shimmering Coming Soon */}
-        <div className="relative z-10 mt-5 overflow-hidden">
-          <motion.p
-            className="text-base md:text-xl font-display tracking-[0.4em] uppercase"
-            style={{
-              backgroundImage: "linear-gradient(90deg, hsl(var(--gold) / 0.4) 0%, hsl(var(--gold)) 50%, hsl(var(--gold) / 0.4) 100%)",
-              backgroundSize: "200% 100%",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              color: "transparent",
-              fontWeight: 400,
-            }}
-            animate={{ backgroundPosition: ["200% 0%", "-200% 0%"] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-           >
-             {edit("status", "Coming Soon")}
-          </motion.p>
-        </div>
-
-        <motion.div
-          className="relative z-10 flex gap-1.5 mt-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-        >
-          {[0, 1, 2].map((i) => (
-            <motion.span
-              key={i}
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ background: "hsl(var(--gold))" }}
-              animate={{ opacity: [0.2, 1, 0.2] }}
-              transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
-            />
-          ))}
-        </motion.div>
-
-        <button
-          onClick={() => navigateWithTransition("/")}
-          className="relative z-10 mt-10 group inline-flex items-center gap-2 border border-primary/30 text-primary px-7 py-2.5 text-[9px] tracking-[0.25em] uppercase font-body hover:bg-primary/5 hover:border-primary/50 transition-all duration-300 rounded-full"
-          style={{ fontWeight: 400 }}
-        >
-          Back to Home <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-        </button>
-      </div>
+      <SiteHeader cinematic links={[{ label: "Information", href: "#about" }]} />
+      <CollectionOpening ready hotel={hotel} />
       <section id="about" className="evara-welcome evara-welcome--upcoming" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
         <div className="evara-welcome__content">
           <span className="evara-welcome__eyebrow">{edit("welcome.eyebrow", "Welcome to")}</span>

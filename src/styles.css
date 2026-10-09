@@ -37,7 +37,11 @@
     --ring: 156 30% 27%;
 
     --radius: 0.5rem;
-    --arrival-shade: linear-gradient(180deg, transparent 40%, hsl(var(--forest-deep) / .12) 55%, hsl(var(--forest-deep) / .88) 91%);
+    --arrival-background: 210 12% 9%;
+    --arrival-ink: 45 20% 94%;
+    --arrival-gold: 38 38% 67%;
+    --arrival-shade: linear-gradient(90deg, hsl(var(--arrival-background) / .22), transparent 85%);
+    --arrival-property-shade: linear-gradient(90deg, hsl(var(--arrival-background) / .94), hsl(var(--arrival-background) / .62) 55%, hsl(var(--arrival-background) / .18)), linear-gradient(180deg, hsl(var(--arrival-background) / .6), transparent 80%);
     --arrival-button-shadow: 0 8px 24px hsl(var(--forest-deep) / .12);
 
     /* Bronze / gold accent scale (kept "gold-*" names for compatibility) */
@@ -126,47 +130,56 @@
   }
 }
 
-/* Cinematic collection opening — independent of the property page styles. */
-.evara-arrival { position: relative; isolation: isolate; min-height: 48rem; height: 94svh; max-height: 70rem; overflow: hidden; background: hsl(var(--background)); }
-.evara-arrival__image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 58%; }
+/* Reference-inspired dark editorial openings, scoped to home and upcoming properties. */
+.evara-arrival { position: relative; isolation: isolate; min-height: 56rem; height: 98svh; max-height: 76rem; overflow: hidden; background: hsl(var(--arrival-background)); color: hsl(var(--arrival-ink)); }
+.evara-arrival__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 67%; }
 .evara-arrival__shade { position: absolute; inset: 0; background: var(--arrival-shade); pointer-events: none; }
-.evara-arrival__identity { position: absolute; top: 7.2rem; left: 7%; right: 7%; color: hsl(var(--forest-deep)); }
-.evara-arrival__eyebrow { display: block; font: 500 .68rem/1.4 var(--font-body); letter-spacing: 0; text-transform: uppercase; }
-.evara-arrival h1 { margin: .4rem 0 0; font: 400 9.5rem/.95 var(--font-editorial); letter-spacing: 0; color: hsl(var(--forest-deep)); }
-.evara-arrival__full-stop { color: hsl(var(--gold-dark)); }
-.evara-arrival__headline { margin: .75rem 0 0; font: 400 2.2rem/1.15 var(--font-editorial); text-wrap: balance; }
-.evara-arrival__headline em { font-weight: 400; }
-.evara-arrival__invitation { position: absolute; left: 7%; bottom: 8rem; max-width: 23rem; color: hsl(var(--primary-foreground)); }
-.evara-arrival__invitation p { max-width: 19rem; margin-bottom: 1.35rem; font: 400 .94rem/1.65 var(--font-body); }
-.evara-arrival__explore { display: inline-flex; justify-content: space-between; gap: 1.8rem; height: 3.2rem; max-width: 100%; padding: 0 1.3rem; border: 1px solid hsl(var(--primary-foreground) / .7); border-radius: 0; color: hsl(var(--primary-foreground)); background: transparent; font: 500 .74rem/1.2 var(--font-body); box-shadow: var(--arrival-button-shadow); }
-.evara-arrival__explore:hover { background: hsl(var(--primary-foreground)); color: hsl(var(--forest-deep)); }
-.evara-arrival__explore svg { width: 1.2rem; height: 1.2rem; flex: none; }
-.evara-arrival__foot { position: absolute; bottom: 0; left: 7%; right: 7%; min-height: 5.8rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; border-top: 1px solid hsl(var(--primary-foreground) / .35); color: hsl(var(--primary-foreground)); }
-.evara-arrival__highlights { display: flex; align-items: center; gap: 3rem; }
-.evara-arrival__highlights span { display: inline-flex; align-items: center; gap: .7rem; }
-.evara-arrival__highlights svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.4; color: hsl(var(--gold-light)); flex: none; }
-.evara-arrival__highlights b { font: 400 .7rem/1.4 var(--font-body); }
-.evara-arrival__scroll { border: 1px solid hsl(var(--primary-foreground) / .4); border-radius: 50%; color: hsl(var(--primary-foreground)); flex: none; }
-.evara-arrival__scroll:hover { background: hsl(var(--primary-foreground)); color: hsl(var(--forest-deep)); }
-@media (min-width: 1600px) { .evara-arrival__image { object-position: center 62%; } }
+.evara-arrival__identity { position: relative; z-index: 1; width: min(80%, 42rem); padding-top: 10rem; margin-left: 7%; }
+.evara-arrival__eyebrow { display: flex; align-items: center; gap: 1.2rem; color: hsl(var(--arrival-gold)); font: 500 .7rem/1.5 var(--font-body); text-transform: uppercase; letter-spacing: 0; }
+.evara-arrival__eyebrow i { width: 3rem; height: 1px; background: hsl(var(--arrival-gold)); flex: none; }
+.evara-arrival h1 { color: hsl(var(--arrival-ink)); font: 400 5.6rem/.98 var(--font-editorial); margin: 2rem 0 1.7rem; letter-spacing: 0; }
+.evara-arrival h1 span, .evara-arrival h1 em { display: block; }
+.evara-arrival h1 em { color: hsl(var(--arrival-gold)); font-weight: 400; }
+.evara-arrival__description { max-width: 25rem; font: 400 .96rem/1.7 var(--font-body); color: hsl(var(--arrival-ink) / .9); }
+.evara-arrival__explore { display: inline-flex; height: 3.5rem; min-width: 17rem; max-width: 100%; justify-content: center; gap: 1rem; border: 1px solid hsl(var(--arrival-gold)); border-radius: 0; margin-top: 1.7rem; background: hsl(var(--arrival-background) / .55); color: hsl(var(--arrival-gold)); font: 500 .75rem/1.4 var(--font-body); text-transform: uppercase; }
+.evara-arrival__explore:hover { background: hsl(var(--arrival-gold)); color: hsl(var(--arrival-background)); }
+.evara-arrival__discover { display: flex; width: fit-content; justify-content: flex-start; gap: .75rem; padding: 0; margin-top: 1.3rem; color: hsl(var(--arrival-gold)); text-transform: uppercase; font: 500 .7rem/1.4 var(--font-body); }
+.evara-arrival__discover:hover { color: hsl(var(--arrival-ink)); }
+.evara-arrival__rail { position: absolute; top: 8rem; right: 7%; display: flex; flex-direction: column; align-items: center; gap: .9rem; width: 3.4rem; color: hsl(var(--arrival-ink)); }
+.evara-arrival__rail i { border: 1px dotted hsl(var(--arrival-gold)); border-radius: 50%; width: 1rem; height: 1rem; position: relative; }
+.evara-arrival__rail i::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: hsl(var(--arrival-gold)); }
+.evara-arrival__rail span { text-align: center; font: 500 .54rem/1.5 var(--font-body); text-transform: uppercase; }
+.evara-arrival__rail b { width: 1px; height: 8rem; background: hsl(var(--arrival-gold) / .7); }
+.evara-arrival__scroll { position: absolute; bottom: 2rem; left: 7%; display: flex; align-items: center; gap: 1rem; color: hsl(var(--arrival-gold)); writing-mode: vertical-rl; }
+.evara-arrival__scroll svg { height: 1.25rem; width: 1.25rem; }
+.evara-arrival__scroll span { font: 500 .6rem/1.3 var(--font-body); text-transform: uppercase; }
+.evara-arrival__scroll i { width: 1px; height: 3rem; background: hsl(var(--arrival-gold)); }
+.evara-arrival__status { display: block; font: 500 .7rem/1.5 var(--font-body); text-transform: uppercase; color: hsl(var(--arrival-gold)); margin-top: 1rem; }
+.evara-arrival--property .evara-arrival__shade { background: var(--arrival-property-shade); }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__name { position: static; transform: none; margin-right: auto; color: hsl(var(--arrival-ink)); font: 400 1.25rem/1 var(--font-body); letter-spacing: 0; }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__name em { color: hsl(var(--arrival-gold)); font-family: var(--font-editorial); font-size: 1.4rem; font-style: normal; }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__name::after { display: none; }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__inner { display: flex; min-height: 5.2rem; padding-inline: 7%; }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__links { display: none; }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__toggle { color: hsl(var(--arrival-gold)); border: 0; background: transparent; }
+.site-header--cinematic:not(.site-header--scrolled) .site-header__toggle svg { width: 1.8rem; height: 1.8rem; stroke-width: 1.25; }
 @media (max-width: 700px) {
-  .evara-arrival { height: 94svh; min-height: 42rem; max-height: none; }
-  .evara-arrival__image { object-position: 55% center; }
-  .evara-arrival__identity { top: 6.6rem; left: 7%; right: 7%; }
-  .evara-arrival__eyebrow { font-size: .58rem; }
-  .evara-arrival h1 { font-size: 6.3rem; margin-top: .5rem; }
-  .evara-arrival__headline { font-size: 1.7rem; max-width: 18rem; margin-top: .5rem; }
-  .evara-arrival__invitation { bottom: 7.4rem; left: 7%; right: 7%; max-width: 20rem; }
-  .evara-arrival__invitation p { font-size: .8rem; max-width: 16rem; margin-bottom: 1rem; }
-  .evara-arrival__explore { height: 2.9rem; font-size: .67rem; padding-inline: 1rem; }
-  .evara-arrival__foot { min-height: 5.6rem; gap: .7rem; }
-  .evara-arrival__highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1; gap: .7rem; }
-  .evara-arrival__highlights span { flex-direction: column; align-items: flex-start; gap: .45rem; }
-  .evara-arrival__highlights b { font-size: .56rem; }
-  .evara-arrival__scroll { width: 2rem; height: 2rem; }
+ .evara-arrival { min-height: 46rem; height: 98svh; max-height: none; }
+ .evara-arrival__identity { padding-top: 9.8rem; width: 83%; }
+ .evara-arrival__eyebrow { font-size: .61rem; gap: 1rem; }
+ .evara-arrival__eyebrow i { width: 2.4rem; }
+ .evara-arrival h1 { font-size: 3.65rem; margin: 1.7rem 0 1.5rem; }
+ .evara-arrival__description { max-width: 17rem; font-size: .83rem; line-height: 1.65; }
+ .evara-arrival__explore { min-width: 15rem; height: 3rem; font-size: .66rem; margin-top: 1.5rem; }
+ .evara-arrival__discover { font-size: .6rem; margin-top: 1rem; }
+ .evara-arrival__rail { top: 7.7rem; right: 5%; width: 2.5rem; }
+ .evara-arrival__rail span { font-size: .47rem; }
+ .evara-arrival__rail b { height: 5rem; }
+ .evara-arrival__scroll { bottom: 1.5rem; gap: .6rem; }
+ .evara-arrival__scroll span { font-size: .5rem; }
+ .evara-arrival--property h1 { font-size: 3.65rem; }
 }
-@media (max-width: 360px) { .evara-arrival h1 { font-size: 5.6rem; } .evara-arrival__headline { font-size: 1.5rem; } }
-@media (prefers-reduced-motion: reduce) { .evara-arrival * { scroll-behavior: auto; } }
+@media (max-width: 380px) { .evara-arrival h1 { font-size: 3.15rem; } .evara-arrival__identity { padding-top: 8.6rem; } }
 
 /* Collection opening — contained styling; other sections retain their treatment. */
 .collection-hero {

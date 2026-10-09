@@ -16,7 +16,7 @@
 - The hotel hero uses its own generated golden-hour image as the default but keeps the existing admin media override; this preserves media editing without changing other hotel imagery.
 - Reservation requests are validated in a TanStack server function and stored privately with the server-only client; visitors must never be able to read guest contact details.
 - A successful reservation opens a noindex confirmation route with a session-only receipt; email notification is gated by verified sender-domain setup, and requests must not be described as guaranteed availability.
-- The homepage opening lives in CollectionOpening with scoped arrival styles and retains the existing home-hero media and wording keys, so owner edits survive presentation changes without affecting property pages.
+- CollectionOpening shares the dark editorial opening across home and upcoming properties; home uses home-legacy-hero media and home.legacy wording keys while properties retain their existing hero/name/tagline/status overrides, keeping editor controls aligned without replacing owner-uploaded property imagery.
 - Evara's shared brand mark lives in `BrandLogo`, with the favicon at `public/favicon.png`; the semantic green/ivory/gold palette and EB Garamond/DM Sans typography live in `src/styles.css`. Room detail routes show live price overrides when present and use the existing private inquiry form; do not describe inquiries as confirmed inventory.
 - The Hotel Evara property and room pages use their own `HotelEvaraLogo` and property favicon, leaving the Evara Group identity on collection pages.
 - Public page navigation uses the shared `SiteHeader` wordmark and menu so transparent behavior and Home access stay consistent across page types.
@@ -26,4 +26,4 @@
 - Owner Google sign-in automatically connects the verified owner through the existing protected server function; content saves read back the written row and public wording refreshes on focus and periodically as a realtime fallback.
 - Public hotel media and room prices subscribe to database change events and invalidate their read caches, because owner edits should appear in open visitor pages without reloading.
 - Extra hotel/home sections are validated JSON overrides in `site_content` rendered through `CustomSections`; admin-only uploads live in the private media bucket and use signed links, so added text, image, video and link sections can be reordered without changing the original layouts.
-- Upcoming hotels retain their construction view and use the Evara welcome composition for editable property information; unknown contact details and hours remain blank until confirmed by the owner.
+- Upcoming hotels retain their coming-soon status within the shared cinematic opening and use the Evara welcome composition for editable property information; unknown contact details and hours remain blank until confirmed by the owner.

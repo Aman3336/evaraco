@@ -14,11 +14,12 @@ import { checkOwner } from "@/pages/AdminLogin";
 import { supabase } from "@/integrations/supabase/client";
 
 const homeFields: ContentField[] = [
-  { key: "home.hero.title", label: "Opening title", initial: "Experience the" },
-  { key: "home.hero.accent", label: "Opening accent", initial: "Luxury" },
-  { key: "home.hero.description", label: "Opening description", initial: "Three extraordinary stays, one refined experience.", multiline: true },
-  ...["Refined stays", "Fine dining", "Curated experiences"].map((initial, index) => ({ key: `home.hero.amenity.${index}`, label: `Opening highlight ${index + 1}`, initial })),
-  { key: "home.hero.action", label: "Opening button", initial: "Explore the collection" },
+  { key: "home.legacy.eyebrow", label: "Opening label", initial: "The Evara Collection" },
+  { key: "home.legacy.title", label: "Opening first line", initial: "Where" },
+  { key: "home.legacy.accent", label: "Opening gold line", initial: "Luxury" },
+  { key: "home.legacy.ending", label: "Opening final line", initial: "Meets Legacy" },
+  { key: "home.legacy.description", label: "Opening description", initial: "Three extraordinary hotels, one defining philosophy — every stay is a story written in gold, silence, and pure indulgence.", multiline: true },
+  { key: "home.legacy.action", label: "Opening button", initial: "Explore hotels" },
 ];
 const destinationFields: ContentField[] = [
   { key: "home.destinations.eyebrow", label: "Section label", initial: "Our destinations" },
