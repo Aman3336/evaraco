@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { useSiteContent } from "@/hooks/useSiteContent";
-import exterior from "@/assets/evara-legacy-opening.jpg";
+import exterior from "@/assets/evara-minimal-opening.jpg";
 import type { HotelData } from "@/data/hotels";
 
 export default function CollectionOpening({ ready, hotel }: { ready: boolean; hotel?: HotelData }) {
@@ -18,12 +18,12 @@ export default function CollectionOpening({ ready, hotel }: { ready: boolean; ho
   const accent = words.pop();
 
   return (
-    <section className={`evara-arrival ${hotel ? "evara-arrival--property" : ""}`} aria-label={hotel ? `${hotel.name} introduction` : "The Evara collection"}>
+    <section className={`evara-arrival ${hotel ? "evara-arrival--property" : "evara-arrival--home"}`} aria-label={hotel ? `${hotel.name} introduction` : "The Evara collection"}>
       <motion.img
         className="evara-arrival__image"
         src={failedImage === image ? exterior : image}
         onError={() => setFailedImage(image)}
-        alt={hotel ? `${hotel.name} property preview` : "Architectural concept of a gold-lit resort beside a reflecting pool"}
+        alt={hotel ? `${hotel.name} property preview` : "Hotel Evara facade in a minimal dusk setting"}
         width={1024}
         height={1920}
         fetchPriority="high"
