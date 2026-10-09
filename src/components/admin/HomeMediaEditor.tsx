@@ -11,17 +11,17 @@ export default function HomeMediaEditor() {
     if (!file.type.startsWith("image/")) { toast.error("Choose an image"); return; }
     setBusy(true);
     try {
-      const path = `__site__/home-hero/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g, "-")}`;
+      const path = `__site__/home-legacy-hero/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g, "-")}`;
       const { error } = await supabase.storage.from("hotel-media").upload(path, file, { contentType: file.type });
       if (error) throw error;
       const { data, error: signedError } = await supabase.storage.from("hotel-media").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
       if (signedError || !data?.signedUrl) throw signedError || new Error("Could not display image");
-      const { data: existing, error: readError } = await supabase.from("hotel_media").select("id").eq("hotel_id", "__site__").eq("section_key", "home-hero").limit(1);
+      const { data: existing, error: readError } = await supabase.from("hotel_media").select("id").eq("hotel_id", "__site__").eq("section_key", "home-legacy-hero").limit(1);
       if (readError) throw readError;
       const first = existing?.[0];
       const result = first
         ? await supabase.from("hotel_media").update({ url: data.signedUrl }).eq("id", first.id)
-        : await supabase.from("hotel_media").insert({ hotel_id: "__site__", section_key: "home-hero", media_type: "image", url: data.signedUrl, sort_order: 0 });
+        : await supabase.from("hotel_media").insert({ hotel_id: "__site__", section_key: "home-legacy-hero", media_type: "image", url: data.signedUrl, sort_order: 0 });
       if (result.error) throw result.error;
       invalidateMedia("__site__");
       toast.success("Homepage picture updated");

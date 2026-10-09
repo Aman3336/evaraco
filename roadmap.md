@@ -1,4 +1,5 @@
 - [x] Redesign only the homepage opening with a cinematic editorial concept; verify image, text and collection navigation on mobile and desktop.
+- [ ] Match the dark-and-gold reference on home and both upcoming-property openings, preserving editable information and checking readability/navigation.
 - [x] Home opening: replace Explore with luxury amenity details.
 - [x] Destinations: faint line artwork, refined heading and slightly larger actions.
 - [x] Hotel: transparent Reserve, overlapping feature strip, open welcome composition.

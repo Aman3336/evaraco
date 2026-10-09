@@ -4,9 +4,9 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
-type SiteHeaderProps = { property?: boolean; links?: { label: string; href: string }[] };
+type SiteHeaderProps = { property?: boolean; cinematic?: boolean; links?: { label: string; href: string }[] };
 
-export default function SiteHeader({ property = false, links = [] }: SiteHeaderProps) {
+export default function SiteHeader({ property = false, cinematic = false, links = [] }: SiteHeaderProps) {
   const content = useSiteContent();
   const email = content("site.contact.email", "info@hotelevara.in");
   const brand = content("site.brand", "Evara");
@@ -21,9 +21,9 @@ export default function SiteHeader({ property = false, links = [] }: SiteHeaderP
   }, []);
 
   return (
-    <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
+    <header className={`site-header ${cinematic ? "site-header--cinematic" : ""} ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="site-header__inner">
-        <Link to="/" className="site-header__name" aria-label="Evara home">{property ? content("hotel.evara.name", "Hotel Evara") : brand}</Link>
+        <Link to="/" className="site-header__name" aria-label="Evara home">{cinematic ? <>{brand.toUpperCase()} <em>Co.</em></> : property ? content("hotel.evara.name", "Hotel Evara") : brand}</Link>
         <nav className="site-header__links" aria-label="Page navigation">
           {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>
