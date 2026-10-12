@@ -45,7 +45,7 @@ const SectionHeader = ({
           fontSize: "10px",
           fontWeight: 400,
           letterSpacing: "0.45em",
-          color: isLight ? "hsl(var(--background) / 0.55)" : "hsl(var(--muted-foreground) / 0.85)",
+          color: isLight ? "hsl(var(--background))" : "hsl(var(--muted-foreground))",
         }}
       >
         {eyebrow}
@@ -61,7 +61,7 @@ const SectionHeader = ({
         }}
       >
         {accentPosition === "before" && accent && (
-          <span className="italic mr-2" style={{ color: "hsl(var(--gold))" }}>
+          <span className="italic mr-2" style={{ color: isLight ? "hsl(var(--gold))" : "hsl(var(--gold-dark))" }}>
             {accent}
           </span>
         )}
@@ -69,7 +69,7 @@ const SectionHeader = ({
         {accentPosition === "after" && accent && (
           <>
             {" "}
-            <span className="italic" style={{ color: "hsl(var(--gold))" }}>
+            <span className="italic" style={{ color: isLight ? "hsl(var(--gold))" : "hsl(var(--gold-dark))" }}>
               {accent}
             </span>
           </>
@@ -93,7 +93,7 @@ const SectionHeader = ({
           className={`mt-5 max-w-md text-sm font-body leading-relaxed ${align === "center" ? "mx-auto" : ""}`}
           style={{
             fontWeight: 300,
-            color: isLight ? "hsl(var(--background) / 0.6)" : "hsl(var(--muted-foreground))",
+            color: isLight ? "hsl(var(--background))" : "hsl(var(--muted-foreground))",
           }}
         >
           {subtitle}

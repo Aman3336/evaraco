@@ -1,3 +1,5 @@
+- [ ] Match the latest ivory homepage opening reference, preserve header structure, and verify hotel navigation.
+- [ ] Apply the exact EVARA palette and accessible text/control variants site-wide; check phone, tablet and desktop without changing other layouts.
 - [x] Redesign only the homepage opening with a cinematic editorial concept; verify image, text and collection navigation on mobile and desktop.
 - [x] Match the dark-and-gold reference on home and both upcoming-property openings, preserving editable information and checking readability/navigation.
 - [x] Home opening: replace Explore with luxury amenity details.

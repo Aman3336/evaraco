@@ -16,7 +16,8 @@
 - The hotel hero uses its own generated golden-hour image as the default but keeps the existing admin media override; this preserves media editing without changing other hotel imagery.
 - Reservation requests are validated in a TanStack server function and stored privately with the server-only client; visitors must never be able to read guest contact details.
 - A successful reservation opens a noindex confirmation route with a session-only receipt; email notification is gated by verified sender-domain setup, and requests must not be described as guaranteed availability.
-- CollectionOpening shares the dark editorial opening across home and upcoming properties; home uses home-legacy-hero media and home.legacy wording keys while properties retain their existing hero/name/tagline/status overrides, keeping editor controls aligned without replacing owner-uploaded property imagery.
+- CollectionOpening scopes the reference-style home opening separately from upcoming-property openings; preserve home-legacy-hero and home.legacy editor keys and property overrides so a home redesign never replaces owner-uploaded property imagery.
+- Site-wide palette roles and accessible contrast derivatives live in global semantic CSS tokens shared by all themes; keep colour-only changes independent of layout and typography.
 - Evara's shared brand mark lives in `BrandLogo`, with the favicon at `public/favicon.png`; the semantic green/ivory/gold palette and EB Garamond/DM Sans typography live in `src/styles.css`. Room detail routes show live price overrides when present and use the existing private inquiry form; do not describe inquiries as confirmed inventory.
 - The Hotel Evara property and room pages use their own `HotelEvaraLogo` and property favicon, leaving the Evara Group identity on collection pages.
 - Public page navigation uses the shared `SiteHeader` wordmark and menu so transparent behavior and Home access stay consistent across page types.

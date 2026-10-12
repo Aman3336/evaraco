@@ -1916,3 +1916,131 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 .evara-step__corner--tl { top: -.45rem; left: -.45rem; border-width: 1px 0 0 1px; }
 .evara-step__corner--br { bottom: -.45rem; right: -.45rem; border-width: 0 1px 1px 0; }
 @media (max-width: 700px) { .evara-step__copy h2 { font-size: 2.3rem; max-width: none; } .evara-step__media { width: min(88%, 21rem); } }
+
+/* EVARA colour roles: exact owner palette; legacy names remain compatible. */
+:root, html[data-theme="royal"] {
+  --background: 40 60% 98.03921569%;
+  --foreground: 156.92307692 14.60674157% 17.45098039%;
+  --primary: 165.78947368 51.35135135% 14.50980392%;
+  --primary-foreground: var(--background);
+  --card: 0 0% 100%;
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --gold: 37.5 43.1372549% 60%;
+  --gold-light: var(--gold);
+  --gold-dark: 37.5 43.1372549% 32%;
+  --sage: 112.94117647 10.6918239% 68.82352941%;
+  --secondary: var(--sage);
+  --secondary-foreground: var(--primary);
+  --secondary-text: 54.54545455 4.52674897% 52.35294118%;
+  --muted: 40 24% 93%;
+  --muted-foreground: 54.54545455 4.52674897% 38%;
+  --accent: var(--gold);
+  --accent-foreground: var(--primary);
+  --promotion: 312.85714286 14.28571429% 19.21568627%;
+  --promotion-foreground: var(--background);
+  --border: 40 16% 86%;
+  --control-border: 54.54545455 4.52674897% 48%;
+  --input: var(--control-border);
+  --ring: var(--primary);
+  --destructive: var(--promotion);
+  --destructive-foreground: var(--background);
+  --forest: var(--primary);
+  --forest-deep: var(--primary);
+  --forest-mid: var(--primary);
+  --moss: var(--sage);
+  --moss-light: var(--sage);
+  --olive: var(--primary);
+  --olive-light: var(--sage);
+  --cream: var(--background);
+  --cream-dark: var(--muted);
+  --charcoal: var(--primary);
+  --charcoal-light: var(--foreground);
+  --arrival-background: var(--primary);
+  --arrival-ink: var(--background);
+  --arrival-gold: var(--gold);
+  --sidebar-background: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--background);
+  --sidebar-accent: var(--sage);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--primary);
+}
+h1,h2,h3,h4,h5,h6 { color: hsl(var(--primary)); }
+body { color: hsl(var(--foreground)); }
+footer { background-color: hsl(var(--primary)) !important; }
+footer h1,footer h2,footer h3,footer h4 { color: hsl(var(--background)); }
+[class*="text-muted-foreground/"] { color: hsl(var(--muted-foreground)); }
+[class*="text-background/"] { color: hsl(var(--background)); }
+[class*="text-gold"] { color: hsl(var(--gold-dark)); }
+footer [class*="text-gold"] { color: hsl(var(--gold)); }
+[style*="color: hsl(var(--muted-foreground) /"] { color: hsl(var(--muted-foreground)) !important; }
+[style*="color: hsl(var(--background) /"] { color: hsl(var(--background)) !important; }
+[style*="color: hsl(var(--gold))"] { color: hsl(var(--gold-dark)) !important; }
+footer [style*="color: hsl(var(--gold)"] { color: hsl(var(--gold)) !important; }
+input,textarea,select { border-color: hsl(var(--control-border)) !important; color: hsl(var(--foreground)); }
+input::placeholder,textarea::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+button:disabled,input:disabled,select:disabled,textarea:disabled { opacity: 1; color: hsl(var(--muted-foreground)); background-color: hsl(var(--muted)); }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline: 2px solid hsl(var(--background)); outline-offset: 2px; box-shadow: 0 0 0 5px hsl(var(--primary)); }
+.site-header,.site-header:not(.site-header--scrolled),.site-header--scrolled { background: hsl(var(--primary)); border-bottom-color: hsl(var(--gold) / .35); }
+.site-header .site-header__name,.site-header .site-header__links a,.site-header .site-header__toggle { color: hsl(var(--background)); }
+.site-header .site-header__name em,.site-header--cinematic:not(.site-header--scrolled) .site-header__name em { color: hsl(var(--gold)); }
+.site-header .site-header__menu { background: hsl(var(--primary)); border-color: hsl(var(--gold)); }
+.site-header .site-header__menu a { color: hsl(var(--background)); }
+.site-header .site-header__menu a:hover { color: hsl(var(--gold)); }
+.evara-welcome__amenities svg,.evara-hero__feature svg,.room-page__amenity-grid svg { color: hsl(var(--primary)); }
+.collection-hero__amenities i { background: hsl(var(--sage)); color: hsl(var(--primary)); }
+#booking,.room-page__booking { background: hsl(var(--promotion)); color: hsl(var(--background)); }
+#booking > div > h2,#booking > div > p,.room-page__booking > h2,.room-page__booking > p { color: hsl(var(--background)); }
+#booking .reserve-flow { color: hsl(var(--foreground)); }
+.reserve-flow button { border-color: hsl(var(--control-border)) !important; }
+.reserve-flow button[style*="background: hsl(var(--foreground))"],.reserve-flow button[style*="background: hsl(var(--gold))"] { background: hsl(var(--primary)) !important; color: hsl(var(--background)) !important; }
+.reserve-flow .opacity-60 { opacity: 1; }
+
+/* Homepage-only ivory editorial opening. Header geometry remains untouched. */
+.evara-arrival--home { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.evara-arrival--home .evara-arrival__image { width: 76%; left: auto; right: 0; object-fit: cover; object-position: center 65%; }
+.evara-arrival--home .evara-arrival__shade { background: linear-gradient(90deg,hsl(var(--background)),hsl(var(--background) / .92) 22%,hsl(var(--background) / .12) 62%,transparent 80%); }
+.evara-arrival--home::after { height: 17%; background: linear-gradient(to bottom,transparent,hsl(var(--background)) 60%); }
+.evara-arrival--home .evara-arrival__identity { padding-top: 11rem; width: min(80%,42rem); }
+.evara-arrival--home h1 { color: hsl(var(--primary)); }
+.evara-arrival--home h1 em { color: hsl(var(--gold-dark)); }
+.evara-arrival--home .evara-arrival__eyebrow { color: hsl(var(--gold-dark)); }
+.evara-arrival__copy-rule { display: block; width: 2.6rem; height: 1px; background: hsl(var(--gold)); margin: 1.4rem 0 1rem; }
+.evara-arrival--home .evara-arrival__description { color: hsl(var(--foreground)); white-space: pre-line; max-width: 22rem; }
+.evara-arrival--home .evara-arrival__explore { background: hsl(var(--primary)); color: hsl(var(--background)); border-color: hsl(var(--gold)); min-width: 17rem; }
+.evara-arrival--home .evara-arrival__explore:hover { background: hsl(var(--foreground)); }
+.evara-arrival--home .evara-arrival__rail { color: hsl(var(--muted-foreground)); z-index: 1; top: 10.5rem; }
+.evara-arrival__arc { position: absolute; top: 28%; left: 65%; width: 65%; aspect-ratio: 1; border: 1px solid hsl(var(--gold) / .65); border-radius: 50%; pointer-events: none; }
+.evara-arrival__amenities { position: absolute; z-index: 2; bottom: 2rem; left: 7%; right: 7%; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; }
+.evara-arrival__amenities li { display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; border-right: 1px solid hsl(var(--border)); }
+.evara-arrival__amenities li:last-child { border: 0; }
+.evara-arrival__amenities svg { width: 2rem; height: 2rem; color: hsl(var(--gold-dark)); stroke-width: 1.3; }
+.evara-arrival__amenities span { white-space: pre-line; color: hsl(var(--muted-foreground)); font: 500 .65rem/1.6 var(--font-body); text-transform: uppercase; }
+.evara-arrival__amenities i { width: 1.5rem; height: 1px; background: hsl(var(--gold)); }
+@media (max-width:700px) {
+ .evara-arrival--home { height: 98svh; min-height: 54rem; max-height: 68rem; }
+ .evara-arrival--home .evara-arrival__image { width: 100%; object-position: center 65%; }
+ .evara-arrival--home .evara-arrival__shade { background: linear-gradient(180deg,hsl(var(--background) / .25),transparent 70%),linear-gradient(90deg,hsl(var(--background) / .65),transparent 80%); }
+ .evara-arrival--home .evara-arrival__identity { padding-top: 9rem; width: 85%; }
+ .evara-arrival--home h1 { font-size: 3.65rem; line-height: .98; margin: 1.7rem 0 .9rem; }
+ .evara-arrival--home .evara-arrival__description { font-size: .92rem; max-width: 19rem; line-height: 1.7; }
+ .evara-arrival--home .evara-arrival__rail { top: 8.8rem; }
+ .evara-arrival--home .evara-arrival__explore { min-width: 16.8rem; margin-top: 1.5rem; }
+ .evara-arrival__arc { top: 28%; left: 66%; width: 85%; }
+ .evara-arrival__amenities { left: 5%; right: 5%; bottom: 2rem; }
+ .evara-arrival__amenities li { gap: .7rem; }
+ .evara-arrival__amenities svg { width: 1.6rem; height: 1.6rem; }
+ .evara-arrival__amenities span { font-size: .56rem; }
+}
+@media (max-width:380px) { .evara-arrival--home h1 { font-size: 3.1rem; } .evara-arrival--home .evara-arrival__description { font-size: .85rem; } .evara-arrival__amenities span { font-size: .5rem; } }
+.hotel-editorial-index,.evara-experience__index span { color: hsl(var(--muted-foreground)); }
+footer [style*="color: hsl(var(--gold) /"] { color: hsl(var(--gold)) !important; }
+[class*="text-muted-foreground"].opacity-60,[class*="text-muted-foreground"].opacity-70,[class*="text-muted-foreground"].opacity-80 { opacity: 1; }
+#booking > div > div:not(.reserve-flow) h2,#booking > div > div:not(.reserve-flow) p,#booking > div > div:not(.reserve-flow) > span { color: hsl(var(--background)) !important; }
+#booking > div > div:not(.reserve-flow) h2 span { color: hsl(var(--gold)) !important; }
+.room-page__booking > .room-page__section-label { color: hsl(var(--background)); }
+.evara-arrival--home .evara-arrival__amenities { background: hsl(var(--background) / .9); }

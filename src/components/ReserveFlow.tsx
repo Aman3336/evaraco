@@ -108,8 +108,8 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
   // ---- UI ----
   return (
     <motion.div
-      className="rounded-2xl bg-card overflow-hidden luxe-fog"
-      style={{ border: "1px solid hsl(var(--border) / 0.4)", boxShadow: "0 10px 50px -20px hsl(30 10% 12% / 0.12)" }}
+      className="reserve-flow rounded-2xl bg-card overflow-hidden luxe-fog"
+      style={{ border: "1px solid hsl(var(--border) / 0.4)", boxShadow: "0 10px 50px -20px hsl(var(--primary) / 0.12)" }}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -126,7 +126,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                 <motion.div
                   className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-body shrink-0"
                   style={{
-                    background: done ? "hsl(var(--gold))" : active ? "hsl(var(--foreground))" : "transparent",
+                    background: done ? "hsl(var(--primary))" : active ? "hsl(var(--foreground))" : "transparent",
                     color: done || active ? "hsl(var(--background))" : "hsl(var(--muted-foreground))",
                     border: done || active ? "none" : "1px solid hsl(var(--border))",
                     fontWeight: 500,
@@ -186,12 +186,12 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                         disabled={lockRoom}
                         className="text-left p-3 rounded-lg transition-all duration-300 luxe-shimmer"
                         style={{
-                          border: active ? "1px solid hsl(var(--gold))" : "1px solid hsl(var(--border) / 0.5)",
+                          border: active ? "1px solid hsl(var(--primary))" : "1px solid hsl(var(--control-border))",
                           background: active ? "hsl(var(--gold) / 0.06)" : "transparent",
                         }}
                       >
                         <div className="flex items-center gap-2">
-                          <BedDouble className="w-3.5 h-3.5" style={{ color: active ? "hsl(var(--gold))" : "hsl(var(--muted-foreground))" }} />
+                          <BedDouble className="w-3.5 h-3.5" style={{ color: active ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))" }} />
                           <span className="text-[11px] font-body tracking-wide uppercase" style={{ fontWeight: 500, letterSpacing: "0.1em" }}>{r.name}</span>
                         </div>
                         <span className="text-[10px] text-muted-foreground/85 font-body block mt-1.5" style={{ fontWeight: 300 }}>{lockRoom ? displayedRoomPrice ?? r.price : r.price} <span className="opacity-60">/ night</span></span>
@@ -361,7 +361,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                       onClick={handleConfirm}
                       disabled={submitting}
                       className="luxe-shimmer px-8 py-3 text-[10px] tracking-[0.28em] uppercase font-body inline-flex items-center gap-2"
-                      style={{ background: "hsl(var(--gold))", color: "hsl(var(--background))", fontWeight: 500 }}
+                      style={{ background: "hsl(var(--primary))", color: "hsl(var(--background))", fontWeight: 500 }}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
