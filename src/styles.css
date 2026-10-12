@@ -2022,7 +2022,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled { opacity: 1; c
 .evara-arrival__amenities span { white-space: pre-line; color: hsl(var(--muted-foreground)); font: 500 .65rem/1.6 var(--font-body); text-transform: uppercase; }
 .evara-arrival__amenities i { width: 1.5rem; height: 1px; background: hsl(var(--gold)); }
 @media (max-width:700px) {
- .evara-arrival--home { height: 112svh; min-height: 54rem; max-height: 68rem; }
+ .evara-arrival--home { height: 98svh; min-height: 54rem; max-height: 68rem; }
  .evara-arrival--home .evara-arrival__image { width: 100%; object-position: center 65%; }
  .evara-arrival--home .evara-arrival__shade { background: linear-gradient(180deg,hsl(var(--background) / .25),transparent 70%),linear-gradient(90deg,hsl(var(--background) / .65),transparent 80%); }
  .evara-arrival--home .evara-arrival__identity { padding-top: 9rem; width: 85%; }
@@ -2037,3 +2037,10 @@ button:disabled,input:disabled,select:disabled,textarea:disabled { opacity: 1; c
  .evara-arrival__amenities span { font-size: .56rem; }
 }
 @media (max-width:380px) { .evara-arrival--home h1 { font-size: 3.1rem; } .evara-arrival--home .evara-arrival__description { font-size: .85rem; } .evara-arrival__amenities span { font-size: .5rem; } }
+.hotel-editorial-index,.evara-experience__index span { color: hsl(var(--muted-foreground)); }
+footer [style*="color: hsl(var(--gold) /"] { color: hsl(var(--gold)) !important; }
+[class*="text-muted-foreground"].opacity-60,[class*="text-muted-foreground"].opacity-70,[class*="text-muted-foreground"].opacity-80 { opacity: 1; }
+#booking > div > div:not(.reserve-flow) h2,#booking > div > div:not(.reserve-flow) p,#booking > div > div:not(.reserve-flow) > span { color: hsl(var(--background)) !important; }
+#booking > div > div:not(.reserve-flow) h2 span { color: hsl(var(--gold)) !important; }
+.room-page__booking > .room-page__section-label { color: hsl(var(--background)); }
+.evara-arrival--home .evara-arrival__amenities { background: hsl(var(--background) / .9); }
