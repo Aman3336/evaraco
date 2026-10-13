@@ -1,3 +1,5 @@
+- [ ] Apply the latest plum/champagne semantic palette without changing other page compositions.
+- [ ] Use the owner's homepage photo and smaller sky-positioned copy/actions, checking building visibility and navigation across screen sizes.
 - [x] Match the latest ivory homepage opening reference, preserve header structure, and verify hotel navigation.
 - [x] Apply the exact EVARA palette and accessible text/control variants site-wide; check phone, tablet and desktop without changing other layouts.
 - [x] Redesign only the homepage opening with a cinematic editorial concept; verify image, text and collection navigation on mobile and desktop.

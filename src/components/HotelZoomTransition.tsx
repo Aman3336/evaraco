@@ -78,7 +78,7 @@ const HotelZoomTransition = ({ isActive, targetImage, cardRect, onMidpoint, onCo
           <motion.div
             className="absolute inset-0 pointer-events-none"
             style={{
-              background: `radial-gradient(ellipse at ${originX}% ${originY}%, transparent 20%, rgba(0,0,0,0.5) 100%)`,
+              background: `radial-gradient(ellipse at ${originX}% ${originY}%, transparent 20%, hsl(var(--deep) / 0.5) 100%)`,
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.3, 0.7] }}
@@ -88,7 +88,7 @@ const HotelZoomTransition = ({ isActive, targetImage, cardRect, onMidpoint, onCo
           {/* White flash — smoother */}
           <motion.div
             className="absolute inset-0 pointer-events-none"
-            style={{ background: "white" }}
+            style={{ background: "hsl(var(--background))" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0, 0, 1, 0.6, 0] }}
             transition={{
@@ -106,7 +106,7 @@ const HotelZoomTransition = ({ isActive, targetImage, cardRect, onMidpoint, onCo
               style={{
                 width: 2 + Math.random() * 3,
                 height: 2 + Math.random() * 3,
-                background: `rgba(200, 170, 110, ${0.3 + Math.random() * 0.4})`,
+                background: `hsl(var(--gold) / ${0.3 + Math.random() * 0.4})`,
                 left: `${25 + Math.random() * 50}%`,
                 top: `${25 + Math.random() * 50}%`,
               }}

@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import exterior from "@/assets/evara-minimal-opening.jpg";
-import ivoryExterior from "@/assets/evara-ivory-opening.jpg";
+import homeExterior from "@/assets/evara-home-golden-hour.png.asset.json";
 import type { HotelData } from "@/data/hotels";
 
 export default function CollectionOpening({ ready, hotel }: { ready: boolean; hotel?: HotelData }) {
   const content = useSiteContent();
-  const image = useMediaUrl(hotel?.id || "__site__", hotel ? "hero" : "home-legacy-hero", hotel?.heroImage || ivoryExterior);
+  const image = useMediaUrl(hotel?.id || "__site__", hotel ? "hero" : "home-legacy-hero", hotel?.heroImage || homeExterior.url);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const reduced = useReducedMotion();
   const target = hotel ? "#about" : "#properties";
@@ -22,7 +22,7 @@ export default function CollectionOpening({ ready, hotel }: { ready: boolean; ho
     <section className={`evara-arrival ${hotel ? "evara-arrival--property" : "evara-arrival--home"}`} aria-label={hotel ? `${hotel.name} introduction` : "The Evara collection"}>
       <motion.img
         className="evara-arrival__image"
-        src={failedImage === image ? (hotel ? exterior : ivoryExterior) : image}
+        src={failedImage === image ? (hotel ? exterior : homeExterior.url) : image}
         onError={() => setFailedImage(image)}
         alt={hotel ? `${hotel.name} property preview` : "Hotel Evara at golden hour with illuminated windows and a red-carpet entrance"}
         width={1024}
