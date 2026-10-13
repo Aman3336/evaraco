@@ -40,8 +40,8 @@ const CurtainIntro = ({ onDone }: { onDone: () => void }) => {
         className="absolute inset-y-0 left-0 w-1/2"
         style={{
           background:
-            "repeating-linear-gradient(90deg, hsl(350 60% 14%) 0px, hsl(350 55% 22%) 40px, hsl(350 60% 14%) 80px)",
-          boxShadow: "inset -20px 0 60px hsl(350 70% 8%)",
+            "repeating-linear-gradient(90deg, hsl(var(--primary)) 0px, hsl(var(--promotion)) 40px, hsl(var(--primary)) 80px)",
+          boxShadow: "inset -20px 0 60px hsl(var(--deep))",
         }}
       />
       <motion.div
@@ -51,8 +51,8 @@ const CurtainIntro = ({ onDone }: { onDone: () => void }) => {
         className="absolute inset-y-0 right-0 w-1/2"
         style={{
           background:
-            "repeating-linear-gradient(90deg, hsl(350 60% 14%) 0px, hsl(350 55% 22%) 40px, hsl(350 60% 14%) 80px)",
-          boxShadow: "inset 20px 0 60px hsl(350 70% 8%)",
+            "repeating-linear-gradient(90deg, hsl(var(--primary)) 0px, hsl(var(--promotion)) 40px, hsl(var(--primary)) 80px)",
+          boxShadow: "inset 20px 0 60px hsl(var(--deep))",
         }}
       />
       <motion.div
@@ -201,7 +201,7 @@ const RoyalIndex = () => {
         {menuOpen && (
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[hsl(350_60%_10%)] text-gold flex flex-col items-center justify-center gap-8"
+            className="fixed inset-0 z-50 bg-deep text-gold flex flex-col items-center justify-center gap-8"
           >
             <button className="absolute top-6 right-6" onClick={() => setMenuOpen(false)}><X className="w-6 h-6" /></button>
             <RoyalCrown className="w-24 h-12" />
@@ -219,18 +219,18 @@ const RoyalIndex = () => {
           style={{ y: heroY, opacity: heroOpacity }}
           className="absolute inset-0"
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(40_45%_94%)] via-background to-[hsl(40_30%_86%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary" />
           {/* radiating gold sunburst */}
           <svg viewBox="0 0 800 800" className="absolute inset-0 w-full h-full opacity-[0.08]">
             {Array.from({ length: 48 }).map((_, i) => (
-              <line key={i} x1="400" y1="400" x2={400 + 500 * Math.cos((i * Math.PI) / 24)} y2={400 + 500 * Math.sin((i * Math.PI) / 24)} stroke="hsl(42 60% 40%)" strokeWidth="1" />
+              <line key={i} x1="400" y1="400" x2={400 + 500 * Math.cos((i * Math.PI) / 24)} y2={400 + 500 * Math.sin((i * Math.PI) / 24)} stroke="hsl(var(--gold))" strokeWidth="1" />
             ))}
           </svg>
           {/* Fixed arch silhouette */}
           <svg viewBox="0 0 800 600" className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[110%] opacity-[0.13]" preserveAspectRatio="xMidYMax slice">
-            <path d="M100 600 V300 Q400 60, 700 300 V600 Z" fill="none" stroke="hsl(350 60% 20%)" strokeWidth="2"/>
-            <path d="M200 600 V330 Q400 150, 600 330 V600 Z" fill="none" stroke="hsl(350 60% 20%)" strokeWidth="1.5" opacity="0.6"/>
-            <path d="M380 600 V420 Q400 380, 420 420 V600 Z" fill="hsl(350 60% 20%)" opacity="0.3"/>
+            <path d="M100 600 V300 Q400 60, 700 300 V600 Z" fill="none" stroke="hsl(var(--primary))" strokeWidth="2"/>
+            <path d="M200 600 V330 Q400 150, 600 330 V600 Z" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" opacity="0.6"/>
+            <path d="M380 600 V420 Q400 380, 420 420 V600 Z" fill="hsl(var(--primary))" opacity="0.3"/>
           </svg>
         </motion.div>
 
@@ -242,7 +242,7 @@ const RoyalIndex = () => {
         >
           <RoyalCrown className="w-28 h-14 mx-auto text-gold mb-8" />
           <div className="text-[10px] tracking-[0.6em] uppercase text-gold-dark/80 mb-6 font-display">Anno · MMXXIV · Bihar</div>
-          <h1 className="font-display text-[15vw] md:text-[9vw] leading-[0.9] tracking-[0.02em] text-[hsl(350_55%_18%)]">
+          <h1 className="font-display text-[15vw] md:text-[9vw] leading-[0.9] tracking-[0.02em] text-primary">
             <span className="italic font-light">Maison</span>
             <span className="block mt-2">EVARA</span>
           </h1>
@@ -267,7 +267,7 @@ const RoyalIndex = () => {
       </section>
 
       {/* ————— CHAPTER I : LEGACY ————— */}
-      <section id="chapters" data-royal-reveal className="relative py-32 sm:py-48 px-6 overflow-hidden bg-[hsl(40_35%_92%)]/90">
+      <section id="chapters" data-royal-reveal className="relative py-32 sm:py-48 px-6 overflow-hidden bg-secondary/90">
         <VerticalMarquee text="Legatum · Gratia · Traditio" />
         <div data-royal-content className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -275,7 +275,7 @@ const RoyalIndex = () => {
             viewport={{ once: true, margin: "-100px" }} transition={{ duration: 1 }}
           >
             <div className="text-gold-dark font-display text-xs tracking-[0.5em] uppercase mb-4">Chapitre I</div>
-            <h2 className="font-display text-4xl md:text-6xl text-[hsl(350_55%_18%)] leading-[1.05] mb-6">
+            <h2 className="font-display text-4xl md:text-6xl text-primary leading-[1.05] mb-6">
               An heirloom<br/><span className="italic">carved in velvet</span>
             </h2>
             <RoyalDivider className="!justify-start !mx-0 [&>div]:!w-16" />
@@ -304,7 +304,7 @@ const RoyalIndex = () => {
             className="relative aspect-[3/4] max-w-md mx-auto"
           >
             <OrnateFrame className="absolute inset-0 w-full h-full text-gold z-10 pointer-events-none" />
-            <div className="absolute inset-6 bg-gradient-to-br from-[hsl(350_55%_22%)] via-[hsl(350_60%_16%)] to-[hsl(350_65%_10%)] flex items-center justify-center">
+            <div className="absolute inset-6 bg-gradient-to-br from-promotion via-primary to-deep flex items-center justify-center">
               <div className="text-center text-gold">
                 <RoyalCrown className="w-24 h-12 mx-auto mb-4 opacity-90" />
                 <div className="font-display italic text-3xl">Maison</div>
@@ -322,7 +322,7 @@ const RoyalIndex = () => {
         <div data-royal-content>
         <div className="text-center mb-20">
           <div className="text-gold-dark font-display text-xs tracking-[0.5em] uppercase mb-4">Chapitre II</div>
-          <h2 className="font-display text-4xl md:text-6xl text-[hsl(350_55%_18%)] leading-[1.05]">
+          <h2 className="font-display text-4xl md:text-6xl text-primary leading-[1.05]">
             The <span className="italic">Palaces</span>
           </h2>
           <RoyalDivider className="mt-8" />
@@ -340,13 +340,13 @@ const RoyalIndex = () => {
       <StayMatcher />
 
       {/* ————— CHAPTER III : GRAND HALLS ————— */}
-      <section id="halls" data-royal-reveal className="relative py-32 sm:py-40 px-6 bg-[hsl(350_50%_14%)]/95 text-gold overflow-hidden">
+      <section id="halls" data-royal-reveal className="relative py-32 sm:py-40 px-6 bg-primary/95 text-gold overflow-hidden">
         {/* baroque wallpaper pattern */}
         <div
           className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 30px 30px, hsl(42 60% 60%) 1.5px, transparent 2px), radial-gradient(circle at 60px 60px, hsl(42 60% 60%) 1px, transparent 1.5px)",
+              "radial-gradient(circle at 30px 30px, hsl(var(--gold)) 1.5px, transparent 2px), radial-gradient(circle at 60px 60px, hsl(var(--gold)) 1px, transparent 1.5px)",
             backgroundSize: "80px 80px, 80px 80px",
           }}
         />
@@ -370,7 +370,7 @@ const RoyalIndex = () => {
                 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.9, delay: i * 0.15 }}
-                className="relative border border-gold/40 p-10 text-center bg-[hsl(350_55%_10%)]/60 backdrop-blur-sm hover:border-gold transition-colors"
+                className="relative border border-gold/40 p-10 text-center bg-deep/60 backdrop-blur-sm hover:border-gold transition-colors"
               >
                 <div className="mx-auto w-16 h-16 flex items-center justify-center text-gold mb-6">
                   {h.icon === "crown" && <RoyalCrown className="w-16 h-8" />}
@@ -387,19 +387,19 @@ const RoyalIndex = () => {
       </section>
 
       {/* ————— CHAPTER IV : CORRESPONDENCE ————— */}
-      <section id="correspondence" data-royal-reveal className="relative py-32 sm:py-40 px-6 bg-[hsl(40_40%_94%)]/90">
+      <section id="correspondence" data-royal-reveal className="relative py-32 sm:py-40 px-6 bg-background/90">
         <div data-royal-content className="max-w-4xl mx-auto text-center">
           <div className="text-gold-dark font-display text-xs tracking-[0.5em] uppercase mb-4">Chapitre IV</div>
-          <h2 className="font-display text-4xl md:text-6xl text-[hsl(350_55%_18%)] leading-[1.05]">
+          <h2 className="font-display text-4xl md:text-6xl text-primary leading-[1.05]">
             <span className="italic">By Royal</span> Correspondence
           </h2>
           <RoyalDivider className="mt-8" />
 
-          <div className="relative mt-16 bg-[hsl(40_45%_96%)] border border-gold/40 p-10 md:p-16 shadow-[0_30px_60px_-30px_hsl(350_60%_20%)]">
+          <div className="relative mt-16 bg-card border border-gold/40 p-10 md:p-16 shadow-[0_30px_60px_-30px_hsl(var(--primary))]">
             <div className="absolute -top-8 left-1/2 -translate-x-1/2">
               <WaxSeal className="w-16 h-16" />
             </div>
-            <div className="mt-4 font-display italic text-lg text-[hsl(350_55%_18%)] leading-relaxed">
+            <div className="mt-4 font-display italic text-lg text-primary leading-relaxed">
               "To reserve your chambers, dispatch a courier —<br/>or press the bell below."
             </div>
             <div className="mt-10 grid sm:grid-cols-3 gap-6 text-left">
@@ -412,7 +412,7 @@ const RoyalIndex = () => {
                   <div className="flex items-center gap-2 text-gold-dark text-[10px] tracking-[0.4em] uppercase font-display">
                     {c.i}{c.l}
                   </div>
-                  <div className="mt-2 font-display text-lg text-[hsl(350_55%_18%)]">{c.v}</div>
+                  <div className="mt-2 font-display text-lg text-primary">{c.v}</div>
                 </div>
               ))}
             </div>
@@ -424,7 +424,7 @@ const RoyalIndex = () => {
       </section>
 
       {/* Footer */}
-      <footer className="relative py-16 px-6 bg-[hsl(350_60%_10%)] text-gold text-center">
+      <footer className="relative py-16 px-6 bg-deep text-gold text-center">
         <BrandLogo light className="brand-logo--footer mx-auto mb-6" />
         <div className="font-display tracking-[0.5em] uppercase text-sm">Maison Evara</div>
         <div className="mt-2 italic text-xs opacity-70">Un héritage de grâce · MMXXIV</div>

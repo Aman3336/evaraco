@@ -92,14 +92,14 @@ export const WaxSeal = ({ className = "", label = "E" }: { className?: string; l
   <svg viewBox="0 0 100 100" className={className}>
     <defs>
       <radialGradient id="wax" cx="35%" cy="30%">
-        <stop offset="0%" stopColor="hsl(350 60% 50%)"/>
-        <stop offset="60%" stopColor="hsl(350 65% 30%)"/>
-        <stop offset="100%" stopColor="hsl(350 70% 18%)"/>
+        <stop offset="0%" stopColor="hsl(var(--promotion))"/>
+        <stop offset="60%" stopColor="hsl(var(--promotion))"/>
+        <stop offset="100%" stopColor="hsl(var(--primary))"/>
       </radialGradient>
     </defs>
     <circle cx="50" cy="50" r="42" fill="url(#wax)"/>
-    <circle cx="50" cy="50" r="36" fill="none" stroke="hsl(42 60% 65%)" strokeWidth="0.8" opacity="0.7"/>
-    <text x="50" y="62" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="34" fontWeight="600" fill="hsl(42 60% 70%)">{label}</text>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.7"/>
+    <text x="50" y="62" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="34" fontWeight="600" fill="hsl(var(--gold))">{label}</text>
   </svg>
 );
 

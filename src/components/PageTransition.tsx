@@ -94,7 +94,7 @@ const PageTransition = ({ isActive, onMidpoint, onComplete, targetImage }: PageT
       <div
         ref={overlayRef}
         className="absolute inset-0"
-        style={{ background: "hsl(30 10% 8% / 0.92)" }}
+        style={{ background: "hsl(var(--deep) / 0.92)" }}
       />
 
       {/* Door frame - the hotel entrance */}
@@ -104,23 +104,23 @@ const PageTransition = ({ isActive, onMidpoint, onComplete, targetImage }: PageT
         style={{
           width: "100vw",
           height: "100vh",
-          background: "linear-gradient(180deg, hsl(38 16% 22%) 0%, hsl(30 14% 16%) 50%, hsl(28 12% 10%) 100%)",
-          border: "3px solid hsl(34 30% 36% / 0.4)",
+          background: "linear-gradient(180deg, hsl(var(--promotion)) 0%, hsl(var(--promotion)) 50%, hsl(var(--deep)) 100%)",
+          border: "3px solid hsl(var(--gold-dark) / 0.4)",
           transformOrigin: "center center",
         }}
       >
         {/* Door arch decoration */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[15%]" style={{
-          borderBottom: "2px solid hsl(34 30% 40% / 0.2)",
+          borderBottom: "2px solid hsl(var(--gold) / 0.2)",
           borderRadius: "0 0 50% 50%",
         }} />
         
         {/* Side pillars */}
         <div className="absolute top-[10%] bottom-[5%] left-[3%] w-[2px]" style={{
-          background: "linear-gradient(180deg, transparent, hsl(34 30% 40% / 0.3), transparent)",
+          background: "linear-gradient(180deg, transparent, hsl(var(--gold) / 0.3), transparent)",
         }} />
         <div className="absolute top-[10%] bottom-[5%] right-[3%] w-[2px]" style={{
-          background: "linear-gradient(180deg, transparent, hsl(34 30% 40% / 0.3), transparent)",
+          background: "linear-gradient(180deg, transparent, hsl(var(--gold) / 0.3), transparent)",
         }} />
 
         {/* Hotel entrance text */}
@@ -128,14 +128,14 @@ const PageTransition = ({ isActive, onMidpoint, onComplete, targetImage }: PageT
           ref={textRef}
           className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-20"
         >
-          <div className="w-12 h-px" style={{ background: "linear-gradient(90deg, transparent, hsl(34 38% 56%), transparent)" }} />
+          <div className="w-12 h-px" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold)), transparent)" }} />
           <span
             style={{
               fontFamily: "'Cormorant Garamond', Georgia, serif",
               fontSize: "clamp(1.5rem, 4vw, 3rem)",
               fontWeight: 300,
               letterSpacing: "0.3em",
-              color: "hsl(34 30% 60%)",
+              color: "hsl(var(--gold))",
             }}
           >
             EVARA
@@ -145,13 +145,13 @@ const PageTransition = ({ isActive, onMidpoint, onComplete, targetImage }: PageT
               fontFamily: "'DM Sans', sans-serif",
               fontSize: "8px",
               letterSpacing: "0.5em",
-              color: "hsl(34 20% 45%)",
+              color: "hsl(var(--gold))",
               textTransform: "uppercase",
             }}
           >
             Welcome
           </span>
-          <div className="w-8 h-px" style={{ background: "linear-gradient(90deg, transparent, hsl(34 38% 56%), transparent)" }} />
+          <div className="w-8 h-px" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold)), transparent)" }} />
         </div>
 
         {/* Target hotel image filling the door */}
@@ -164,7 +164,7 @@ const PageTransition = ({ isActive, onMidpoint, onComplete, targetImage }: PageT
             <img src={targetImage} alt="" className="w-full h-full object-cover" />
           )}
           <div className="absolute inset-0" style={{
-            background: "radial-gradient(circle at center, transparent 30%, hsl(30 10% 8% / 0.3) 100%)",
+            background: "radial-gradient(circle at center, transparent 30%, hsl(var(--deep) / 0.3) 100%)",
           }} />
         </div>
       </div>
@@ -175,7 +175,7 @@ const PageTransition = ({ isActive, onMidpoint, onComplete, targetImage }: PageT
         className="absolute inset-0 z-20 pointer-events-none"
         style={{
           opacity: 0,
-          background: "radial-gradient(circle at center, hsl(34 50% 60% / 0.4) 0%, transparent 60%)",
+          background: "radial-gradient(circle at center, hsl(var(--gold) / 0.4) 0%, transparent 60%)",
         }}
       />
     </div>

@@ -29,10 +29,10 @@ const RoyalHero = ({ hotel }: { hotel: typeof hotels[0] }) => {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
   return (
-    <section ref={ref} className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-[hsl(350_55%_10%)]">
+    <section ref={ref} className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-deep">
       <motion.div style={{ y, scale }} className="absolute inset-0">
         <img src={heroImg} alt={hotel.name} className="w-full h-full object-cover opacity-50 sepia-[.15]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(350_60%_10%)]/70 via-transparent to-[hsl(350_60%_10%)]"/>
+        <div className="absolute inset-0 bg-gradient-to-b from-deep/70 via-transparent to-deep"/>
       </motion.div>
       {/* Gilded arch frame */}
       <svg viewBox="0 0 800 900" className="absolute inset-0 w-full h-full text-gold/40 pointer-events-none" preserveAspectRatio="xMidYMid slice">
@@ -78,7 +78,7 @@ const Chapter = ({ n, title, subtitle }: { n: number; title: string; subtitle?: 
     className="text-center mb-16"
   >
     <div className="text-gold-dark font-display text-xs tracking-[0.5em] uppercase mb-4">Chapitre {roman(n)}</div>
-    <h2 className="font-display text-3xl md:text-5xl text-[hsl(350_55%_18%)] leading-tight">
+    <h2 className="font-display text-3xl md:text-5xl text-primary leading-tight">
       <span className="italic font-light">{title.split(" ")[0]}</span> {title.split(" ").slice(1).join(" ")}
     </h2>
     <RoyalDivider className="mt-6" />
@@ -103,16 +103,16 @@ const RoomCard = ({ room, hotelId, index }: { room: typeof hotels[0]["rooms"][0]
     >
       <div className="relative aspect-[4/5] max-w-md w-full mx-auto [direction:ltr]">
         <OrnateFrame className="absolute inset-0 w-full h-full text-gold/70 z-10 pointer-events-none" />
-        <div className="absolute inset-6 bg-[hsl(350_55%_16%)]">
+        <div className="absolute inset-6 bg-primary">
           <img src={img} alt={room.name} className="absolute inset-0 w-full h-full object-cover sepia-[.1]" />
         </div>
-        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-20 bg-[hsl(40_45%_94%)] border border-gold/60 px-4 py-1 font-display text-[10px] tracking-[0.4em] uppercase text-gold-dark">
+        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-20 bg-background border border-gold/60 px-4 py-1 font-display text-[10px] tracking-[0.4em] uppercase text-gold-dark">
           {roman(index)} · Chambre
         </div>
       </div>
       <div className="[direction:ltr]">
         <div className="text-gold-dark font-display text-[10px] tracking-[0.5em] uppercase mb-3">Suite {roman(index)}</div>
-        <h3 className="font-display text-3xl md:text-4xl text-[hsl(350_55%_18%)] leading-tight">
+        <h3 className="font-display text-3xl md:text-4xl text-primary leading-tight">
           <span className="italic font-light">{room.name.split(" ")[0]}</span> {room.name.split(" ").slice(1).join(" ")}
         </h3>
         <RoyalDivider className="!justify-start !mx-0 mt-4 [&_div]:!w-16" />
@@ -127,7 +127,7 @@ const RoomCard = ({ room, hotelId, index }: { room: typeof hotels[0]["rooms"][0]
         <div className="mt-8 flex items-end gap-6 border-t border-gold/30 pt-6">
           <div>
             <div className="text-[9px] tracking-[0.4em] uppercase text-muted-foreground font-display">Par nuit</div>
-            <div className="font-display text-3xl text-[hsl(350_55%_18%)] mt-1">{room.price}</div>
+            <div className="font-display text-3xl text-primary mt-1">{room.price}</div>
           </div>
           <button className="btn-lux-forest ml-auto">Réserver</button>
         </div>
@@ -150,7 +150,7 @@ const HighlightRoyal = ({ h, hotelId, index, onOpen }: { h: typeof hotels[0]["hi
     >
       <div className="relative aspect-[4/5]">
         <img src={img} alt={h.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-105 sepia-[.1]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(350_60%_10%)]/95 via-[hsl(350_60%_10%)]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-deep/95 via-deep/30 to-transparent" />
         {/* Ornate corner brackets */}
         <div className="absolute inset-3 border border-gold/60 pointer-events-none" />
         <div className="absolute top-4 left-4 text-gold font-display text-[10px] tracking-[0.4em] uppercase">
@@ -204,11 +204,11 @@ const RoyalHotelPage = () => {
       <RoyalHero hotel={hotel} />
 
       {/* ————— CHAPTER I : PROLOGUE ————— */}
-      <section data-royal-reveal className="relative py-32 px-6 bg-[hsl(40_40%_94%)]/90">
+      <section data-royal-reveal className="relative py-32 px-6 bg-background/90">
         <div data-royal-content><Chapter n={0} title="The Prologue" subtitle="A letter from the master of the house." />
         <div className="max-w-3xl mx-auto text-center">
           <WaxSeal className="w-14 h-14 mx-auto mb-8" />
-          <p className="font-display italic text-xl md:text-2xl leading-[1.7] text-[hsl(350_55%_18%)]">
+          <p className="font-display italic text-xl md:text-2xl leading-[1.7] text-primary">
             « {hotel.description} »
           </p>
           <div className="mt-10 flex items-center justify-center gap-3 text-gold-dark text-[10px] tracking-[0.4em] uppercase font-display">
@@ -218,7 +218,7 @@ const RoyalHotelPage = () => {
       </section>
 
       {/* ————— CHAPTER II : CHAMBERS ————— */}
-      <section data-royal-reveal className="relative py-32 px-6 bg-[hsl(40_35%_90%)]/90 overflow-hidden">
+      <section data-royal-reveal className="relative py-32 px-6 bg-secondary/90 overflow-hidden">
         <div data-royal-content><Chapter n={1} title="The Chambers" subtitle="Suites shaped by centuries of grace." />
         <div className="max-w-6xl mx-auto space-y-32">
           {hotel.rooms.map((r, i) => (
@@ -229,14 +229,14 @@ const RoyalHotelPage = () => {
 
       {/* ————— CHAPTER III : COURTLY LIFE (highlights) ————— */}
       {hotel.highlights.length > 0 && (
-        <section data-royal-reveal className="relative py-32 px-6 bg-[hsl(350_50%_14%)]/95 text-gold overflow-hidden">
+        <section data-royal-reveal className="relative py-32 px-6 bg-primary/95 text-gold overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 opacity-30 hidden md:block">
             <Chandelier className="w-32 h-40" />
           </div>
           <div
             className="absolute inset-0 opacity-[0.06]"
             style={{
-              backgroundImage: "radial-gradient(circle at 30px 30px, hsl(42 60% 60%) 1.5px, transparent 2px)",
+              backgroundImage: "radial-gradient(circle at 30px 30px, hsl(var(--gold)) 1.5px, transparent 2px)",
               backgroundSize: "80px 80px",
             }}
           />
@@ -261,7 +261,7 @@ const RoyalHotelPage = () => {
       )}
 
       {/* ————— CHAPTER IV : COURT AMENITIES ————— */}
-      <section data-royal-reveal className="relative py-32 px-6 bg-[hsl(40_45%_94%)]/90">
+      <section data-royal-reveal className="relative py-32 px-6 bg-background/90">
         <div data-royal-content><Chapter n={3} title="The Amenities" subtitle="Services rendered as of old." />
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
           {hotel.amenities.slice(0, 12).map((a, i) => (
@@ -270,17 +270,17 @@ const RoyalHotelPage = () => {
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: i * 0.05 }}
-              className="text-center border border-gold/40 py-6 px-3 bg-[hsl(40_45%_96%)] hover:border-gold transition-colors"
+              className="text-center border border-gold/40 py-6 px-3 bg-card hover:border-gold transition-colors"
             >
               <FleurDeLis className="w-4 h-6 mx-auto mb-3 text-gold-dark" />
-              <div className="font-display text-xs tracking-[0.2em] uppercase text-[hsl(350_55%_18%)]">{a}</div>
+              <div className="font-display text-xs tracking-[0.2em] uppercase text-primary">{a}</div>
             </motion.div>
           ))}
         </div></div>
       </section>
 
       {/* ————— CHAPTER V : CORRESPONDENCE ————— */}
-      <section data-royal-reveal className="relative py-32 px-6 bg-[hsl(350_50%_14%)]/95 text-gold overflow-hidden">
+      <section data-royal-reveal className="relative py-32 px-6 bg-primary/95 text-gold overflow-hidden">
         <div data-royal-content className="max-w-3xl mx-auto text-center">
           <div className="font-display text-xs tracking-[0.5em] uppercase mb-4 opacity-80">Chapitre {roman(4)}</div>
           <h2 className="font-display text-3xl md:text-5xl">
@@ -292,12 +292,12 @@ const RoyalHotelPage = () => {
           </p>
 
           <div className="mt-12 grid sm:grid-cols-2 gap-6 text-left">
-            <div className="border border-gold/40 p-6 bg-[hsl(350_55%_10%)]/50">
+            <div className="border border-gold/40 p-6 bg-deep/50">
               <Phone className="w-4 h-4 mb-3" />
               <div className="text-[10px] tracking-[0.4em] uppercase font-display opacity-70 mb-1">Téléphone</div>
               <div className="font-display text-lg">+91 · Bihar</div>
             </div>
-            <div className="border border-gold/40 p-6 bg-[hsl(350_55%_10%)]/50">
+            <div className="border border-gold/40 p-6 bg-deep/50">
               <Mail className="w-4 h-4 mb-3" />
               <div className="text-[10px] tracking-[0.4em] uppercase font-display opacity-70 mb-1">Courrier</div>
               <div className="font-display text-lg">concierge@evara</div>
@@ -310,7 +310,7 @@ const RoyalHotelPage = () => {
         </div>
       </section>
 
-      <footer className="py-12 px-6 bg-[hsl(350_60%_10%)] text-gold text-center">
+      <footer className="py-12 px-6 bg-deep text-gold text-center">
         <BrandLogo light className="brand-logo--footer mx-auto" />
         <div className="mt-3 font-display tracking-[0.5em] uppercase text-xs">Maison Evara · {hotel.name}</div>
         <div className="mt-2 italic text-[10px] opacity-60">© MMXXIV · Tous droits réservés</div>

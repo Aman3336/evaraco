@@ -117,7 +117,7 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
           className="fixed inset-0 z-[9999] overflow-hidden"
           // Use the poster as immediate backdrop — zero black flash before first video frame
           style={{
-            backgroundColor: "hsl(38 45% 94%)",
+            backgroundColor: "hsl(var(--background))",
             backgroundImage: `url(${transition.posterUrl})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
@@ -145,7 +145,7 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
               poster={transition.posterUrl}
               {...({ "webkit-playsinline": "true" } as Record<string, string>)}
               disableRemotePlayback
-              style={{ backgroundColor: "hsl(38 45% 94%)" }}
+              style={{ backgroundColor: "hsl(var(--background))" }}
             >
               {transition.webmUrl && !transition.isCustom && (
                 <source src={transition.webmUrl} type="video/webm" />
@@ -159,7 +159,7 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)",
+                "radial-gradient(ellipse at center, transparent 55%, hsl(var(--deep) / 0.35) 100%)",
             }}
           />
 
@@ -173,7 +173,7 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
                 transition={{ duration: 1.05, times: [0, 0.18, 0.5, 0.75, 1], ease: "easeOut" }}
                 style={{
                   background:
-                    "radial-gradient(circle at center, rgba(255,255,255,1) 0%, rgba(255,253,248,0.95) 35%, rgba(255,250,240,0.7) 65%, rgba(255,255,255,0) 100%)",
+                    "radial-gradient(circle at center, hsl(var(--background) / 1) 0%, hsl(var(--background) / 0.95) 35%, hsl(var(--background) / 0.7) 65%, hsl(var(--background) / 0) 100%)",
                   backdropFilter: "blur(6px)",
                   WebkitBackdropFilter: "blur(6px)",
                 }}
@@ -200,11 +200,11 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
                   >
                     <div
                       className="h-px w-full"
-                      style={{ background: "linear-gradient(90deg, transparent, hsl(40 70% 45% / 0.75), transparent)" }}
+                      style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.75), transparent)" }}
                     />
                     <motion.div
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45"
-                      style={{ width: 7, height: 7, border: "1px solid hsl(40 70% 45% / 0.85)", background: "hsl(45 90% 88% / 0.5)" }}
+                      style={{ width: 7, height: 7, border: "1px solid hsl(var(--gold) / 0.85)", background: "hsl(var(--secondary) / 0.5)" }}
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.4, delay: 0.42, ease: [0.34, 1.56, 0.64, 1] }}
@@ -221,8 +221,8 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
                           fontSize: "clamp(1.8rem, 6vw, 3rem)",
                           fontWeight: 300,
                           letterSpacing: "0.42em",
-                          color: "hsl(40 65% 36%)",
-                          textShadow: "0 0 24px hsl(45 90% 80% / 0.95)",
+                          color: "hsl(var(--gold-dark))",
+                          textShadow: "0 0 24px hsl(var(--secondary) / 0.95)",
                         }}
                         initial={{ opacity: 0, y: 8, filter: "blur(5px)" }}
                         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -240,7 +240,7 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
                       transition={{ duration: 0.8, delay: 0.5, ease: "easeInOut" }}
                       style={{
                         background:
-                          "linear-gradient(100deg, transparent 30%, hsl(45 100% 95% / 0.95) 50%, transparent 70%)",
+                          "linear-gradient(100deg, transparent 30%, hsl(var(--card) / 0.95) 50%, transparent 70%)",
                         mixBlendMode: "screen",
                       }}
                     />
@@ -255,11 +255,11 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
                   >
                     <div
                       className="h-px w-full"
-                      style={{ background: "linear-gradient(90deg, transparent, hsl(40 70% 45% / 0.75), transparent)" }}
+                      style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.75), transparent)" }}
                     />
                     <motion.div
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45"
-                      style={{ width: 7, height: 7, border: "1px solid hsl(40 70% 45% / 0.85)", background: "hsl(45 90% 88% / 0.5)" }}
+                      style={{ width: 7, height: 7, border: "1px solid hsl(var(--gold) / 0.85)", background: "hsl(var(--secondary) / 0.5)" }}
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.4, delay: 0.42, ease: [0.34, 1.56, 0.64, 1] }}
@@ -283,9 +283,9 @@ const EvaraGifTransition = ({ isActive, onMidpoint, onComplete, scope }: EvaraGi
             aria-label={muted ? "Unmute transition sound" : "Mute transition sound"}
             className="absolute top-5 right-5 md:top-6 md:right-6 z-[10000] rounded-full p-2.5 backdrop-blur-md transition-all hover:scale-105 active:scale-95"
             style={{
-              backgroundColor: "hsl(0 0% 100% / 0.18)",
-              border: "1px solid hsl(0 0% 100% / 0.35)",
-              color: "hsl(45 90% 95%)",
+              backgroundColor: "hsl(var(--card) / 0.18)",
+              border: "1px solid hsl(var(--card) / 0.35)",
+              color: "hsl(var(--card))",
             }}
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
