@@ -255,7 +255,7 @@ const Index = () => {
           {/* Logo section */}
           <div className="text-center mb-12">
             <BrandLogo light className="brand-logo--footer mx-auto mb-2" />
-            <span className="text-[8px] tracking-[0.5em] uppercase font-body" style={{ fontWeight: 300, color: "hsl(var(--gold) / 0.5)" }}>{content("site.footer.tagline", "Luxury Hospitality")}</span>
+            <span className="text-[8px] tracking-[0.5em] uppercase font-body" style={{ fontWeight: 300, color: "hsl(var(--gold))" }}>{content("site.footer.tagline", "Luxury Hospitality")}</span>
             <LuxuryOrnament width={160} className="mx-auto mt-4" tone="light" />
           </div>
 
