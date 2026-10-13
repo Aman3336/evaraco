@@ -124,20 +124,20 @@ const ElevatorDoor = ({ side, phase }: { side: "left" | "right"; phase: string }
     <div
       className="w-full h-full relative overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, #faf9f7 0%, #f5f3ef 20%, #f0ede8 40%, #ece9e3 60%, #e8e5df 80%, #e4e1db 100%)",
+        background: "linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%)",
         willChange: "transform",
       }}
     >
       {/* Brushed metal texture */}
       <div className="absolute inset-0" style={{
-        background: `repeating-linear-gradient(180deg, transparent, transparent 1px, rgba(0,0,0,0.005) 1px, rgba(0,0,0,0.005) 2px)`,
+        background: `repeating-linear-gradient(180deg, transparent, transparent 1px, hsl(var(--primary) / 0.005) 1px, hsl(var(--primary) / 0.005) 2px)`,
       }} />
 
       {/* Panel frame */}
       <div className="absolute inset-0" style={{
         boxShadow: side === "left"
-          ? "inset -2px 0 8px rgba(0,0,0,0.06), inset 0 2px 4px rgba(0,0,0,0.02)"
-          : "inset 2px 0 8px rgba(0,0,0,0.06), inset 0 2px 4px rgba(0,0,0,0.02)",
+          ? "inset -2px 0 8px hsl(var(--primary) / 0.06), inset 0 2px 4px hsl(var(--primary) / 0.02)"
+          : "inset 2px 0 8px hsl(var(--primary) / 0.06), inset 0 2px 4px hsl(var(--primary) / 0.02)",
       }} />
 
       {/* Inner frame */}
@@ -145,7 +145,7 @@ const ElevatorDoor = ({ side, phase }: { side: "left" | "right"; phase: string }
         top: "4%", bottom: "4%",
         left: side === "left" ? "6%" : "8%",
         right: side === "left" ? "8%" : "6%",
-        border: "0.5px solid rgba(180,170,155,0.12)",
+        border: "0.5px solid hsl(var(--gold) / 0.12)",
         borderRadius: "2px",
       }} />
 
@@ -154,22 +154,22 @@ const ElevatorDoor = ({ side, phase }: { side: "left" | "right"; phase: string }
         top: "8%", bottom: "8%",
         left: side === "left" ? "10%" : "12%",
         right: side === "left" ? "12%" : "10%",
-        border: "0.5px solid rgba(180,170,155,0.08)",
+        border: "0.5px solid hsl(var(--gold) / 0.08)",
         borderRadius: "1px",
       }} />
 
       {/* Decorative trims */}
-      <div className="absolute left-[12%] right-[12%] h-px" style={{ top: "15%", background: "linear-gradient(90deg, transparent, rgba(190,175,150,0.15), transparent)" }} />
-      <div className="absolute left-[12%] right-[12%] h-px" style={{ bottom: "15%", background: "linear-gradient(90deg, transparent, rgba(190,175,150,0.15), transparent)" }} />
+      <div className="absolute left-[12%] right-[12%] h-px" style={{ top: "15%", background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.15), transparent)" }} />
+      <div className="absolute left-[12%] right-[12%] h-px" style={{ bottom: "15%", background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.15), transparent)" }} />
 
       {/* Diamond accents */}
-      <div className="absolute top-[12%] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rotate-45 opacity-15" style={{ background: "rgba(180,160,130,0.4)", border: "0.5px solid rgba(180,160,130,0.3)" }} />
-      <div className="absolute bottom-[12%] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rotate-45 opacity-15" style={{ background: "rgba(180,160,130,0.4)", border: "0.5px solid rgba(180,160,130,0.3)" }} />
+      <div className="absolute top-[12%] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rotate-45 opacity-15" style={{ background: "hsl(var(--gold) / 0.4)", border: "0.5px solid hsl(var(--gold) / 0.3)" }} />
+      <div className="absolute bottom-[12%] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rotate-45 opacity-15" style={{ background: "hsl(var(--gold) / 0.4)", border: "0.5px solid hsl(var(--gold) / 0.3)" }} />
 
       {/* Reflection */}
       <div className="absolute top-0 bottom-0 w-[40%]" style={{
         left: "30%",
-        background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent)",
+        background: "linear-gradient(90deg, transparent, hsl(var(--background) / 0.04), transparent)",
       }} />
 
       {/* Center text */}
@@ -181,15 +181,15 @@ const ElevatorDoor = ({ side, phase }: { side: "left" | "right"; phase: string }
             fontSize: "clamp(1.4rem, 4vw, 2.8rem)",
             fontWeight: 300,
             letterSpacing: "0.2em",
-            color: "#a89880",
-            textShadow: "0 1px 2px rgba(255,255,255,0.8)",
+            color: "hsl(var(--gold-dark))",
+            textShadow: "0 1px 2px hsl(var(--background) / 0.8)",
           }}
           animate={isClosed ? {
             opacity: [0.5, 0.9, 0.5],
             textShadow: [
-              "0 1px 2px rgba(255,255,255,0.8)",
-              "0 0 25px rgba(180,160,130,0.3), 0 1px 2px rgba(255,255,255,0.8)",
-              "0 1px 2px rgba(255,255,255,0.8)",
+              "0 1px 2px hsl(var(--background) / 0.8)",
+              "0 0 25px hsl(var(--gold) / 0.3), 0 1px 2px hsl(var(--background) / 0.8)",
+              "0 1px 2px hsl(var(--background) / 0.8)",
             ],
           } : { opacity: 0.7 }}
           transition={isClosed ? { duration: 2.5, repeat: Infinity, ease: "easeInOut" } : {}}
@@ -201,7 +201,7 @@ const ElevatorDoor = ({ side, phase }: { side: "left" | "right"; phase: string }
       {/* Edge highlight */}
       <div className="absolute top-0 bottom-0 w-px" style={{
         [side === "left" ? "right" : "left"]: 0,
-        background: "linear-gradient(180deg, transparent 5%, rgba(200,190,170,0.15) 30%, rgba(200,190,170,0.25) 50%, rgba(200,190,170,0.15) 70%, transparent 95%)",
+        background: "linear-gradient(180deg, transparent 5%, hsl(var(--gold) / 0.15) 30%, hsl(var(--gold) / 0.25) 50%, hsl(var(--gold) / 0.15) 70%, transparent 95%)",
       }} />
     </div>
   );
@@ -324,7 +324,7 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
           {/* Dark elevator shaft background — visible during travel */}
           <motion.div
             className="absolute inset-0"
-            style={{ background: "#0a0908" }}
+            style={{ background: "hsl(var(--primary))" }}
             animate={{
               opacity: doorsClosed || isOpening ? 1 : 0,
             }}
@@ -339,7 +339,7 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
                   key={i}
                   className="absolute w-full h-px"
                   style={{
-                    background: "linear-gradient(90deg, transparent 10%, rgba(180,160,120,0.08) 30%, rgba(200,180,140,0.15) 50%, rgba(180,160,120,0.08) 70%, transparent 90%)",
+                    background: "linear-gradient(90deg, transparent 10%, hsl(var(--gold) / 0.08) 30%, hsl(var(--gold) / 0.15) 50%, hsl(var(--gold) / 0.08) 70%, transparent 90%)",
                     top: `${10 + i * 12}%`,
                   }}
                   initial={{ y: 0, opacity: 0 }}
@@ -355,13 +355,13 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
               {/* Side shaft lights */}
               <motion.div
                 className="absolute left-0 top-0 bottom-0 w-[2px]"
-                style={{ background: "linear-gradient(180deg, transparent, rgba(180,160,120,0.06), transparent)" }}
+                style={{ background: "linear-gradient(180deg, transparent, hsl(var(--gold) / 0.06), transparent)" }}
                 animate={{ opacity: [0.3, 0.7, 0.3] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
               />
               <motion.div
                 className="absolute right-0 top-0 bottom-0 w-[2px]"
-                style={{ background: "linear-gradient(180deg, transparent, rgba(180,160,120,0.06), transparent)" }}
+                style={{ background: "linear-gradient(180deg, transparent, hsl(var(--gold) / 0.06), transparent)" }}
                 animate={{ opacity: [0.3, 0.7, 0.3] }}
                 transition={{ duration: 0.8, repeat: Infinity, delay: 0.4 }}
               />
@@ -408,7 +408,7 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
               <motion.div
                 className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full z-10"
                 style={{
-                  background: "linear-gradient(180deg, transparent 3%, rgba(180,165,140,0.3) 25%, rgba(180,165,140,0.5) 50%, rgba(180,165,140,0.3) 75%, transparent 97%)",
+                  background: "linear-gradient(180deg, transparent 3%, hsl(var(--gold) / 0.3) 25%, hsl(var(--gold) / 0.5) 50%, hsl(var(--gold) / 0.3) 75%, transparent 97%)",
                 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -429,11 +429,11 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
                     fontFamily: "'Cormorant Garamond', Georgia, serif",
                     fontSize: "clamp(0.5rem, 1.2vw, 0.75rem)",
                     letterSpacing: "0.3em",
-                    color: "#b4a58c",
+                    color: "hsl(var(--gold-dark))",
                   }}
                   animate={isTraveling ? {
                     opacity: [0.3, 1, 0.3],
-                    color: ["#b4a58c", "#d4c4a0", "#b4a58c"],
+                    color: ["hsl(var(--gold-dark))", "hsl(var(--gold))", "hsl(var(--gold-dark))"],
                   } : { opacity: [0.3, 0.8, 0.3] }}
                   transition={{ duration: isTraveling ? 0.6 : 1.5, repeat: Infinity, ease: "easeInOut" }}
                 >
@@ -452,8 +452,8 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
               >
                 {/* Horizontal light bar */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[3px]" style={{
-                  background: "linear-gradient(90deg, transparent 10%, rgba(220,200,150,0.7) 35%, rgba(255,240,200,1) 50%, rgba(220,200,150,0.7) 65%, transparent 90%)",
-                  boxShadow: "0 0 100px 40px rgba(220,200,150,0.15), 0 0 40px 15px rgba(255,240,200,0.2)",
+                  background: "linear-gradient(90deg, transparent 10%, hsl(var(--gold) / 0.7) 35%, hsl(var(--background) / 1) 50%, hsl(var(--gold) / 0.7) 65%, transparent 90%)",
+                  boxShadow: "0 0 100px 40px hsl(var(--gold) / 0.15), 0 0 40px 15px hsl(var(--background) / 0.2)",
                 }} />
                 {/* Radial pulse */}
                 <motion.div
@@ -462,7 +462,7 @@ const ElevatorTransition = ({ isActive, onComplete, onDoorsFullyClosed }: Elevat
                     width: "200px",
                     height: "200px",
                     borderRadius: "50%",
-                    background: "radial-gradient(circle, rgba(220,200,150,0.25) 0%, transparent 70%)",
+                    background: "radial-gradient(circle, hsl(var(--gold) / 0.25) 0%, transparent 70%)",
                   }}
                   animate={{ scale: [0.5, 2.5], opacity: [1, 0] }}
                   transition={{ duration: 1, ease: "easeOut" }}
