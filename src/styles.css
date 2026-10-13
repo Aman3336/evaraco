@@ -2048,3 +2048,5 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-arrival--home .evara-arrival__image { mask-image: linear-gradient(to right,transparent,hsl(var(--card)) 25%); }
 .evara-arrival--home::after { border-radius: 50% 50% 0 0 / 22% 22% 0 0; background: hsl(var(--background)); height: 15%; }
 @media (max-width:700px) { .evara-arrival--home .evara-arrival__image { mask-image: none; } }
+.reserve-flow button[style*="background:"][style*="var(--foreground)"],.reserve-flow button[style*="background:"][style*="var(--gold)"] { background: hsl(var(--primary)) !important; color: hsl(var(--background)) !important; }
+.reserve-flow button:disabled { background: hsl(var(--muted)) !important; color: hsl(var(--muted-foreground)) !important; }
