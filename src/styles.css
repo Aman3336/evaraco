@@ -1919,55 +1919,56 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
 
 /* EVARA colour roles: exact owner palette; legacy names remain compatible. */
 :root, html[data-theme="royal"] {
-  --background: 40 60% 98.03921569%;
-  --foreground: 156.92307692 14.60674157% 17.45098039%;
-  --primary: 165.78947368 51.35135135% 14.50980392%;
+  --background: 37.5000000000 47.0588235294% 93.3333333333%;
+  --foreground: 20.0000000000 7.8260869565% 22.5490196078%;
+  --primary: 338.5714285714 20.5882352941% 13.3333333333%;
+  --card: 40.0000000000 52.9411764706% 96.6666666667%;
+  --gold: 36.7346938776 46.2264150943% 58.4313725490%;
+  --deep: 330.0000000000 9.5238095238% 8.2352941176%;
+  --secondary: 37.5000000000 41.0256410256% 84.7058823529%;
+  --promotion: 345.8823529412 12.7819548872% 26.0784313725%;
+  --border: 37.6744186047 35.5371900826% 76.2745098039%;
   --primary-foreground: var(--background);
-  --card: 0 0% 100%;
   --card-foreground: var(--foreground);
-  --popover: var(--background);
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --gold: 37.5 43.1372549% 60%;
   --gold-light: var(--gold);
-  --gold-dark: 37.5 43.1372549% 32%;
-  --sage: 112.94117647 10.6918239% 68.82352941%;
-  --secondary: var(--sage);
+  --gold-dark: var(--promotion);
+  --sage: var(--secondary);
   --secondary-foreground: var(--primary);
-  --secondary-text: 54.54545455 4.52674897% 52.35294118%;
-  --muted: 40 24% 93%;
-  --muted-foreground: 54.54545455 4.52674897% 38%;
+  --secondary-text: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: var(--foreground);
   --accent: var(--gold);
   --accent-foreground: var(--primary);
-  --promotion: 312.85714286 14.28571429% 19.21568627%;
   --promotion-foreground: var(--background);
-  --border: 40 16% 86%;
-  --control-border: 54.54545455 4.52674897% 48%;
-  --input: var(--control-border);
-  --ring: var(--primary);
+  --control-border: var(--promotion);
+  --input: var(--border);
+  --ring: var(--gold);
   --destructive: var(--promotion);
   --destructive-foreground: var(--background);
   --forest: var(--primary);
-  --forest-deep: var(--primary);
-  --forest-mid: var(--primary);
-  --moss: var(--sage);
-  --moss-light: var(--sage);
+  --forest-deep: var(--deep);
+  --forest-mid: var(--promotion);
+  --moss: var(--secondary);
+  --moss-light: var(--secondary);
   --olive: var(--primary);
-  --olive-light: var(--sage);
+  --olive-light: var(--secondary);
   --cream: var(--background);
   --cream-dark: var(--muted);
-  --charcoal: var(--primary);
+  --charcoal: var(--deep);
   --charcoal-light: var(--foreground);
-  --arrival-background: var(--primary);
+  --arrival-background: var(--deep);
   --arrival-ink: var(--background);
   --arrival-gold: var(--gold);
   --sidebar-background: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--background);
-  --sidebar-accent: var(--sage);
+  --sidebar-accent: var(--secondary);
   --sidebar-accent-foreground: var(--primary);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--primary);
+  --sidebar-ring: var(--gold);
 }
 h1,h2,h3,h4,h5,h6 { color: hsl(var(--primary)); }
 body { color: hsl(var(--foreground)); }
@@ -1993,7 +1994,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled { opacity: 1; c
 .site-header .site-header__menu a:hover { color: hsl(var(--gold)); }
 .evara-welcome__amenities svg,.evara-hero__feature svg,.room-page__amenity-grid svg { color: hsl(var(--primary)); }
 .collection-hero__amenities i { background: hsl(var(--sage)); color: hsl(var(--primary)); }
-#booking,.room-page__booking { background: hsl(var(--promotion)); color: hsl(var(--background)); }
+#booking,.room-page__booking { background: hsl(var(--primary)); color: hsl(var(--background)); }
 #booking > div > h2,#booking > div > p,.room-page__booking > h2,.room-page__booking > p { color: hsl(var(--background)); }
 #booking .reserve-flow { color: hsl(var(--foreground)); }
 .reserve-flow button { border-color: hsl(var(--control-border)) !important; }
@@ -2050,3 +2051,46 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 @media (max-width:700px) { .evara-arrival--home .evara-arrival__image { mask-image: none; } }
 .reserve-flow button[style*="background:"][style*="var(--foreground)"],.reserve-flow button[style*="background:"][style*="var(--gold)"] { background: hsl(var(--primary)) !important; color: hsl(var(--background)) !important; }
 .reserve-flow button:disabled { background: hsl(var(--muted)) !important; color: hsl(var(--muted-foreground)) !important; }
+
+/* Smaller homepage composition keeps copy in the sky, clear of the facade. */
+.evara-arrival--home { height: 94svh; min-height: 48rem; max-height: 64rem; }
+.evara-arrival--home .evara-arrival__image { width: 65%; height: 100%; object-fit: contain; object-position: right bottom; mask-image: linear-gradient(90deg,transparent,hsl(var(--card)) 20%); }
+.evara-arrival--home .evara-arrival__shade { background: linear-gradient(90deg,hsl(var(--background)),hsl(var(--background) / .7) 30%,transparent 55%); }
+.evara-arrival--home .evara-arrival__identity { padding-top: 9rem; width: 34%; max-width: 27rem; }
+.evara-arrival--home h1 { font-size: 3.8rem; line-height: 1.04; margin: 1.3rem 0 .8rem; }
+.evara-arrival--home .evara-arrival__eyebrow { font-size: .58rem; gap: .8rem; }
+.evara-arrival--home .evara-arrival__eyebrow i { width: 2rem; }
+.evara-arrival--home .evara-arrival__copy-rule { margin: .8rem 0; width: 2rem; }
+.evara-arrival--home .evara-arrival__description { font-size: .8rem; line-height: 1.7; max-width: 18rem; }
+.evara-arrival--home .evara-arrival__explore { height: 2.6rem; min-width: 0; padding: 0 1.2rem; margin-top: 1rem; font-size: .6rem; gap: .8rem; }
+.evara-arrival--home .evara-arrival__explore svg { width: 1rem; height: 1rem; }
+.evara-arrival--home .evara-arrival__rail { top: 8rem; right: 5%; }
+.evara-arrival--home .evara-arrival__rail b { height: 3rem; }
+.evara-arrival--home .evara-arrival__arc { display: none; }
+.evara-arrival--home::after { height: 12%; border-radius: 0; background: linear-gradient(180deg,transparent,hsl(var(--background)) 65%); }
+.evara-arrival--home .evara-arrival__amenities { bottom: 1.4rem; background: transparent; }
+.evara-arrival--home .evara-arrival__amenities svg { width: 1.35rem; height: 1.35rem; }
+.evara-arrival--home .evara-arrival__amenities span { font-size: .55rem; }
+.evara-arrival--home .evara-arrival__amenities li { gap: .5rem; }
+@media (min-width:701px) and (max-width:1000px) {
+ .evara-arrival--home .evara-arrival__identity { width: 42%; }
+ .evara-arrival--home h1 { font-size: 3.2rem; }
+}
+@media (max-width:700px) {
+ .evara-arrival--home { height: 52rem; min-height: 0; max-height: none; }
+ .evara-arrival--home .evara-arrival__image { width: 100%; object-fit: cover; object-position: center bottom; mask-image: none; }
+ .evara-arrival--home .evara-arrival__shade { background: linear-gradient(180deg,hsl(var(--background) / .6),hsl(var(--background) / .25) 34%,transparent 48%); }
+ .evara-arrival--home .evara-arrival__identity { padding-top: 7.2rem; width: 65%; max-width: 19rem; }
+ .evara-arrival--home h1 { font-size: 2.5rem; line-height: 1.02; margin: .85rem 0 .6rem; }
+ .evara-arrival--home .evara-arrival__eyebrow { font-size: .5rem; }
+ .evara-arrival--home .evara-arrival__description { font-size: .72rem; max-width: 15rem; }
+ .evara-arrival--home .evara-arrival__explore { height: 2.35rem; font-size: .55rem; padding: 0 .9rem; margin-top: .85rem; }
+ .evara-arrival--home .evara-arrival__rail { top: 7.3rem; right: 5%; }
+ .evara-arrival--home .evara-arrival__amenities { bottom: 1.2rem; }
+ .evara-arrival--home .evara-arrival__amenities span { font-size: .5rem; }
+}
+@media (max-width:380px) {
+ .evara-arrival--home { height: 46rem; }
+ .evara-arrival--home .evara-arrival__identity { padding-top: 6.6rem; width: 70%; }
+ .evara-arrival--home h1 { font-size: 2.15rem; }
+}
