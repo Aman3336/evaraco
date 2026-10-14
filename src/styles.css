@@ -2049,7 +2049,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-arrival--home .evara-arrival__image { mask-image: linear-gradient(to right,transparent,hsl(var(--card)) 25%); }
 .evara-arrival--home::after { border-radius: 50% 50% 0 0 / 22% 22% 0 0; background: hsl(var(--background)); height: 15%; }
 @media (max-width:700px) { .evara-arrival--home .evara-arrival__image { mask-image: none; } }
-.reserve-flow button[style*="background:"][style*="var(--foreground)"],.reserve-flow button[style*="background:"][style*="var(--gold)"] { background: hsl(var(--primary)) !important; color: hsl(var(--background)) !important; }
+.reserve-flow button[style*="background:"][style*="var(--foreground)"] { background: hsl(var(--primary)) !important; color: hsl(var(--background)) !important; }
 .reserve-flow button:disabled { background: hsl(var(--muted)) !important; color: hsl(var(--muted-foreground)) !important; }
 
 /* Smaller homepage composition keeps copy in the sky, clear of the facade. */
@@ -2064,7 +2064,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-arrival--home .evara-arrival__description { font-size: .8rem; line-height: 1.7; max-width: 18rem; }
 .evara-arrival--home .evara-arrival__explore { height: 2.6rem; min-width: 0; padding: 0 1.2rem; margin-top: 1rem; font-size: .6rem; gap: .8rem; }
 .evara-arrival--home .evara-arrival__explore svg { width: 1rem; height: 1rem; }
-.evara-arrival--home .evara-arrival__rail { top: 8rem; right: 5%; }
+.evara-arrival--home .evara-arrival__rail { top: 8rem; right: 48%; }
 .evara-arrival--home .evara-arrival__rail b { height: 3rem; }
 .evara-arrival--home .evara-arrival__arc { display: none; }
 .evara-arrival--home::after { height: 12%; border-radius: 0; background: linear-gradient(180deg,transparent,hsl(var(--background)) 65%); }
