@@ -235,7 +235,7 @@ const Index = () => {
       </AnimatePresence>
 
       {/* ===== NAVIGATION — White theme, matching reference ===== */}
-      <SiteHeader cinematic links={[{ label: "Destinations", href: "#properties" }]} />
+      <SiteHeader home cinematic links={[{ label: "Destinations", href: "#properties" }]} />
 
       {/* ===== COLLECTION HERO ===== */}
       <CollectionOpening ready={introComplete} />

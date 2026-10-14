@@ -47,9 +47,8 @@ export default function CollectionOpening({ ready, hotel }: { ready: boolean; ho
         <Button asChild variant="outline" className="evara-arrival__explore">
           <a href={target}>{hotel ? "Explore property" : content("home.legacy.action", "Explore our hotels")}<ArrowRight aria-hidden="true" /></a>
         </Button>
-        {hotel && <Button asChild variant="link" className="evara-arrival__discover"><a href={target}>Property information<ArrowRight aria-hidden="true" /></a></Button>}
       </motion.div>
-      <a className="evara-arrival__rail" href={target}><i aria-hidden="true" /><span>{hotel ? "The next chapter" : "Our destinations"}</span><b aria-hidden="true" /></a>
+      {!hotel && <a className="evara-arrival__rail" href={target}><i aria-hidden="true" /><span>Our destinations</span><b aria-hidden="true" /></a>}
       {hotel ? <a className="evara-arrival__scroll" href={target}><ArrowDown aria-hidden="true" /><span>Scroll to discover</span><i aria-hidden="true" /></a> : <>
         <div className="evara-arrival__arc" aria-hidden="true" />
         <ul className="evara-arrival__amenities" aria-label="The Evara experience">
