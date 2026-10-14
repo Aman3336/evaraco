@@ -90,7 +90,10 @@ function HotelEditorialRow({
         className="hotel-editorial-media"
         onClick={() => onClickHotel(hotel)}
         onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") onClickHotel(hotel);
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onClickHotel(hotel);
+            }
         }}
         aria-label={`Open ${name}`}
         initial={{ opacity: 0 }}
@@ -105,7 +108,7 @@ function HotelEditorialRow({
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
             fetchPriority={index === 0 ? "high" : "auto"}
-            sizes="(max-width: 700px) 56vw, (max-width: 1024px) 52vw, 60vw"
+            sizes="(max-width: 700px) 100vw, 55vw"
             style={{ y: imageY }}
           />
         ) : (
@@ -116,7 +119,6 @@ function HotelEditorialRow({
         )}
         <span className="hotel-editorial-sheen" aria-hidden />
       </motion.div>
-      <span className="hotel-editorial-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     </motion.article>
   );
 }
