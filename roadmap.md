@@ -1,3 +1,4 @@
+- [ ] Refine the homepage header, redesign destinations without numbering, and simplify all hotel openings; verify navigation and layouts.
 - [x] Apply the latest plum/champagne semantic palette without changing other page compositions.
 - [x] Use the owner's homepage photo and smaller sky-positioned copy/actions, checking building visibility and navigation across screen sizes.
 - [x] Match the latest ivory homepage opening reference, preserve header structure, and verify hotel navigation.
