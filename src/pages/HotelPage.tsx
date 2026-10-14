@@ -467,7 +467,7 @@ const HotelPage = () => {
                     whileInView={{ opacity: 1, scale: 1, rotate: pos.rotate }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.08, duration: 0.6, ease: "easeOut" }}
-                    whileHover={{ scale: 1.05, rotate: 0, zIndex: 20, boxShadow: "0 20px 60px rgba(0,0,0,0.15)" }}
+                    whileHover={{ scale: 1.05, rotate: 0, zIndex: 20, boxShadow: "0 20px 60px hsl(var(--deep) / 0.15)" }}
                     onClick={() => setLightboxImage(img)}
                   >
                     <img

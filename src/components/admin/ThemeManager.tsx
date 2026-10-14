@@ -13,14 +13,14 @@ const themes: {
     id: "forest",
     name: "Emerald Luxury",
     tagline: "Warm ivory · matte emerald · bronze accents",
-    swatch: ["#f7f4ec", "#30604c", "#a97a3a", "#1f3d30"],
+    swatch: ["background", "primary", "gold", "deep"],
     icon: Trees,
   },
   {
     id: "royal",
     name: "Royal Palace",
     tagline: "Aged parchment · burgundy · antique gold",
-    swatch: ["#f4ecd8", "#5a1120", "#c9a355", "#2a0a12"],
+    swatch: ["secondary", "promotion", "gold", "primary"],
     icon: Crown,
   },
 ];
@@ -86,7 +86,7 @@ const ThemeManager = () => {
                   <div
                     key={c}
                     className="flex-1 h-8 rounded"
-                    style={{ background: c, border: "1px solid hsl(var(--border))" }}
+                    style={{ background: `hsl(var(--${c}))`, border: "1px solid hsl(var(--border))" }}
                   />
                 ))}
               </div>
