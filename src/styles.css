@@ -2120,10 +2120,10 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .hotel-editorial-list { gap: 3.5rem; max-width: 76rem; }
 .hotel-editorial-row,
 .hotel-editorial-row--reverse { min-height: 0; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem; padding-bottom: 3.5rem; border-bottom: 1px solid hsl(var(--border)); }
-.hotel-editorial-row .hotel-editorial-media { grid-column: 1; grid-row: 1; min-height: 0; height: auto; aspect-ratio: 4 / 3; border: 0; border-radius: 2px; background: hsl(var(--secondary)); }
+.hotel-editorial-section .hotel-editorial-row .hotel-editorial-media { grid-column: 1; grid-row: 1; min-height: 0; height: auto; aspect-ratio: 4 / 3; border: 0; border-radius: 2px; background: hsl(var(--secondary)); }
 .hotel-editorial-row .hotel-editorial-copy { grid-column: 2; grid-row: 1; max-width: 25rem; padding: 0; }
 .hotel-editorial-row--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-.hotel-editorial-row--reverse .hotel-editorial-media { grid-column: 2; }
+.hotel-editorial-section .hotel-editorial-row--reverse .hotel-editorial-media { grid-column: 2; }
 .hotel-editorial-row--reverse .hotel-editorial-copy { grid-column: 1; }
 .hotel-editorial-media img { inset: 0; height: 100%; object-fit: cover; }
 .hotel-editorial-number { gap: .7rem; font: 500 .62rem/1.4 var(--font-body); letter-spacing: 0; color: hsl(var(--promotion)); }
@@ -2142,7 +2142,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 
 /* Hotel openings: smaller editorial copy with a dedicated subject-safe sky zone. */
 .evara-hero__visual { height: 44rem; min-height: 0; aspect-ratio: auto; }
-.evara-hero__image { inset: 0 0 0 auto; width: 68%; height: 100%; object-fit: cover; object-position: center 60%; -webkit-mask: none; mask: none; }
+.evara-hero__image { inset: 0 0 0 auto; width: 68%; height: 100%; object-fit: cover; object-position: center 60%; -webkit-mask: linear-gradient(90deg,transparent, hsl(var(--card)) 22%); mask: linear-gradient(90deg,transparent, hsl(var(--card)) 22%); }
 .evara-hero__visual::after { background: linear-gradient(90deg,hsl(var(--background)) 20%,hsl(var(--background) / .94) 30%,transparent 59%),linear-gradient(0deg,hsl(var(--background)),transparent 17%); }
 .evara-hero__copy { top: 10rem; left: 6%; width: 29%; max-width: 23rem; }
 .evara-hero__copy h1 { font-size: 3.5rem; line-height: 1.06; white-space: normal; text-wrap: balance; }
@@ -2155,7 +2155,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-hero__feature svg { width: 1.4rem; height: 1.4rem; }
 .evara-hero__feature span { font: 500 .62rem/1.4 var(--font-body); }
 .evara-arrival--property { height: 44rem; min-height: 0; max-height: none; background: hsl(var(--background)); }
-.evara-arrival--property .evara-arrival__image { inset: 0 0 0 auto; width: 68%; object-position: center; }
+.evara-arrival--property .evara-arrival__image { inset: 0 0 0 auto; width: 68%; object-position: center; mask-image: linear-gradient(90deg,transparent,hsl(var(--card)) 22%); }
 .evara-arrival--property .evara-arrival__shade { background: linear-gradient(90deg,hsl(var(--background)) 20%,hsl(var(--background) / .94) 32%,transparent 65%),linear-gradient(0deg,hsl(var(--background)),transparent 20%); }
 .evara-arrival--property .evara-arrival__identity { padding-top: 10rem; margin-left: 6%; width: 30%; max-width: 25rem; }
 .evara-arrival--property .evara-arrival__eyebrow { color: hsl(var(--promotion)); font-size: .6rem; gap: .8rem; }
@@ -2182,7 +2182,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
  .hotel-editorial-intro p { margin: .9rem 0 0; font-size: .8rem; }
  .hotel-editorial-list { gap: 2.25rem; }
  .hotel-editorial-row, .hotel-editorial-row--reverse { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-bottom: 2.25rem; }
- .hotel-editorial-row .hotel-editorial-media { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3; }
+ .hotel-editorial-section .hotel-editorial-row .hotel-editorial-media { grid-column: 1; grid-row: 1; aspect-ratio: 1; }
  .hotel-editorial-row .hotel-editorial-copy { grid-column: 1; grid-row: 2; max-width: none; }
  .hotel-editorial-copy h3 { margin-top: .65rem; font-size: 2rem; }
  .hotel-editorial-tagline { margin-top: .45rem; font-size: 1.05rem; }
@@ -2192,7 +2192,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
  .hotel-editorial-signature > i { display: none; }
  .hotel-editorial-signature > small { grid-column: 2; text-align: left; }
  .evara-hero__visual { height: 46rem; min-height: 0; }
- .evara-hero__image { inset: auto 0 0; width: 100%; height: 33rem; object-position: center bottom; }
+ .evara-hero__image { inset: auto 0 0; width: 100%; height: 33rem; object-position: center bottom; -webkit-mask: linear-gradient(180deg,transparent,hsl(var(--card)) 24%); mask: linear-gradient(180deg,transparent,hsl(var(--card)) 24%); }
  .evara-hero__visual::after { background: linear-gradient(180deg,hsl(var(--background)) 19%,hsl(var(--background) / .4) 31%,transparent 48%),linear-gradient(0deg,hsl(var(--background)),transparent 13%); }
  .evara-hero__copy { top: 6rem; left: 7%; width: 86%; max-width: 25rem; }
  .evara-hero__copy h1 { font-size: 2.65rem; }
@@ -2203,7 +2203,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
  .evara-hero__feature span { font-size: .52rem; }
  .evara-hero__feature svg { width: 1.2rem; height: 1.2rem; }
  .evara-arrival--property { height: 48rem; }
- .evara-arrival--property .evara-arrival__image { inset: auto 0 0; width: 100%; height: 30rem; object-position: center; object-fit: cover; }
+ .evara-arrival--property .evara-arrival__image { inset: auto 0 0; width: 100%; height: 30rem; object-position: center; object-fit: cover; mask-image: linear-gradient(180deg,transparent,hsl(var(--card)) 25%); }
  .evara-arrival--property .evara-arrival__shade { background: linear-gradient(180deg,hsl(var(--background)) 24%,hsl(var(--background) / .82) 34%,transparent 52%),linear-gradient(0deg,hsl(var(--background)),transparent 17%); }
  .evara-arrival--property .evara-arrival__identity { padding-top: 7rem; margin-left: 7%; width: 86%; max-width: 25rem; }
  .evara-arrival--property h1 { font-size: 2.65rem; margin: 1rem 0 .6rem; }
