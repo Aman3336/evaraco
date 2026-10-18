@@ -43,82 +43,46 @@ function HotelEditorialRow({
   const name = content(`home.hotel.${hotel.id}.title`, copy.name);
   const tagline = content(`home.hotel.${hotel.id}.tagline`, copy.tagline);
   const description = content(`home.hotel.${hotel.id}.description`, hotel.description === "Opening Soon" ? "A new chapter of hospitality is on its way." : "A considered place for stays, dining and celebrations.");
-  const reverse = index % 2 === 1;
+  void imageY;
+  const open = () => onClickHotel(hotel);
 
   return (
     <motion.article
       ref={rowRef}
-      className={`hotel-editorial-row ${reverse ? "hotel-editorial-row--reverse" : ""}`}
-      initial={{ opacity: 0, y: reducedMotion ? 0 : 54 }}
+      className={`dest-card ${index === 1 ? "dest-card--lifted" : ""}`}
+      initial={{ opacity: 0, y: reducedMotion ? 0 : 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.div
-        className="hotel-editorial-copy"
-        initial={{ opacity: 0, x: reducedMotion ? 0 : reverse ? 26 : -26 }}
-        animate={inView ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.8, delay: 0.12 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="hotel-editorial-number">
-          <span>Experience</span>
-          <i aria-hidden />
-        </div>
-        <h3>{minimalTitle(name)}</h3>
-        <p className="hotel-editorial-tagline">{tagline}</p>
-        <p className="hotel-editorial-description">{description}</p>
-        <div className="hotel-editorial-action">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="hotel-editorial-arrow"
-            onClick={() => onClickHotel(hotel)}
-            aria-label={`Explore ${name}`}
-          >
-            <ArrowRight aria-hidden />
-          </Button>
-          <Button className="hotel-editorial-link" type="button" variant="link" onClick={() => onClickHotel(hotel)}>
-            {hotel.id === "evara-exotica" ? "Coming soon" : "Explore hotel"}
-          </Button>
-          <i aria-hidden />
-        </div>
-      </motion.div>
-
-      <motion.div
+      <div
         role="button"
         tabIndex={0}
-        className="hotel-editorial-media"
-        onClick={() => onClickHotel(hotel)}
-        onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              onClickHotel(hotel);
-            }
-        }}
+        className="dest-card__frame"
+        onClick={open}
+        onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } }}
         aria-label={`Open ${name}`}
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : {}}
-        transition={{ duration: 1.05, delay: 0.08 + index * 0.08, ease: [0.76, 0, 0.24, 1] }}
       >
         {!fallbackFailed ? (
-          <motion.img
+          <img
             src={imageSrc}
             alt={name}
             onError={() => imageSrc === localFallback ? setFallbackFailed(true) : setImageFailed(true)}
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
-            fetchPriority={index === 0 ? "high" : "auto"}
-            sizes="(max-width: 700px) 100vw, 55vw"
-            style={{ y: imageY }}
           />
         ) : (
-          <div className="hotel-editorial-placeholder" aria-label={`${copy.name} image unavailable`}>
-            <span aria-hidden>E</span>
-            <small>{copy.name}</small>
-          </div>
+          <div className="hotel-editorial-placeholder" aria-label={`${copy.name} image unavailable`}><span aria-hidden>E</span><small>{copy.name}</small></div>
         )}
-        <span className="hotel-editorial-sheen" aria-hidden />
-      </motion.div>
+      </div>
+      <div className="dest-card__copy">
+        <span className="dest-card__eyebrow">{tagline}</span>
+        <h3>{minimalTitle(name)}</h3>
+        <p>{description}</p>
+        <Button type="button" variant="outline" className="dest-card__explore" onClick={open} onMouseEnter={() => onPreload?.(hotel)} onFocus={() => onPreload?.(hotel)}>
+          <span>{hotel.id === "evara-exotica" ? "Coming soon" : "Explore hotel"}</span>
+          <i aria-hidden><ArrowRight /></i>
+        </Button>
+      </div>
     </motion.article>
   );
 }
