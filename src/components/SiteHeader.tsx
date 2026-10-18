@@ -20,10 +20,12 @@ export default function SiteHeader({ property = false, cinematic = false, home =
     return () => window.removeEventListener("scroll", update);
   }, []);
 
+  // The homepage header presentation is shared by every page so navigation looks identical site-wide.
+  void home; void cinematic;
   return (
-    <header className={`site-header ${home ? "site-header--home" : ""} ${cinematic ? "site-header--cinematic" : ""} ${scrolled ? "site-header--scrolled" : ""}`}>
+    <header className={`site-header site-header--home site-header--cinematic ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="site-header__inner">
-        <Link to="/" className="site-header__name" aria-label="Evara home">{cinematic ? <>{brand.toUpperCase()} <em>Co.</em></> : property ? content("hotel.evara.name", "Hotel Evara") : brand}</Link>
+        <Link to="/" className="site-header__name" aria-label="Evara home">{brand.toUpperCase()} <em>Co.</em></Link>
         <nav className="site-header__links" aria-label="Page navigation">
           {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>
