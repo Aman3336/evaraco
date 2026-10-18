@@ -23,10 +23,12 @@ function HotelEditorialRow({
   hotel,
   index,
   onClickHotel,
+  onPreload,
 }: {
   hotel: Hotel;
   index: number;
   onClickHotel: (hotel: Hotel) => void;
+  onPreload?: (hotel: Hotel) => void;
 }) {
   const content = useSiteContent();
   const rowRef = useRef<HTMLElement>(null);
@@ -87,18 +89,18 @@ function HotelEditorialRow({
   );
 }
 
-export default function HotelShowcase({ onClickHotel }: { onClickHotel: (hotel: Hotel) => void }) {
+export default function HotelShowcase({ onClickHotel, onPreload }: { onClickHotel: (hotel: Hotel) => void; onPreload?: (hotel: Hotel) => void }) {
   const content = useSiteContent();
   return (
     <section id="properties" className="hotel-editorial-section">
       <div className="hotel-editorial-intro">
-        <span>{content("home.destinations.eyebrow", "Our destinations")}</span>
+        <span><i aria-hidden />{content("home.destinations.eyebrow", "Our destinations")}<i aria-hidden /></span>
         <h2>{content("home.destinations.title", "Three expressions of")} <em>{content("home.destinations.accent", "Evara")}</em></h2>
         <p>{content("home.destinations.description", "City refinement, restorative nature, and a new chapter of modern hospitality.")}</p>
       </div>
-      <div className="hotel-editorial-list">
+      <div className="dest-list">
         {hotels.map((hotel, index) => (
-          <HotelEditorialRow key={hotel.id} hotel={hotel} index={index} onClickHotel={onClickHotel} />
+          <HotelEditorialRow key={hotel.id} hotel={hotel} index={index} onClickHotel={onClickHotel} onPreload={onPreload} />
         ))}
       </div>
       <div className="hotel-editorial-signature" aria-label="The Evara Group">
