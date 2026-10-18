@@ -275,32 +275,8 @@ const HotelPage = () => {
       {/* Navigation */}
       <SiteHeader property links={[{ label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Rooms", href: "#rooms" }, { label: "Gallery", href: "#gallery" }, { label: "Reserve", href: "#booking" }]} />
 
-      {/* Hotel Evara editorial hero */}
-      <section ref={heroRef} className="evara-hero" aria-label={`${hotel.name} introduction`}>
-        <div className="evara-hero__visual">
-          <img className="evara-hero__image" src={heroImageOverride || goldenHourHotel} alt={`${hotel.name} exterior at golden hour`} loading="eager" decoding="async" />
-
-          <motion.div className="evara-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
-            <span className="evara-hero__top-line" aria-hidden="true" />
-            <h1>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span> <em>Evara</em></> : edit("name", hotel.name)}</h1>
-            <p>{edit("tagline", "WHERE COMFORT MEETS ELEGANCE")}</p>
-            <p className="evara-hero__description">{edit("hero.description", "Thoughtfully designed rooms, inviting dining and warm hospitality for a memorable stay in Darbhanga.")}</p>
-            <Button asChild variant="outline" className="evara-hero__reserve"><a href="#booking">Reserve <ArrowRight aria-hidden="true" /></a></Button>
-          </motion.div>
-        </div>
-        <div className="evara-hero__details">
-          <div className="evara-hero__features">
-            {[
-              { icon: Star, label: edit("hero.feature.0", "Luxury Hotel") },
-              { icon: BedDouble, label: edit("hero.feature.1", "Premium Rooms") },
-              { icon: UtensilsCrossed, label: edit("hero.feature.2", "Fine Dining") },
-              { icon: Flower2, label: edit("hero.feature.3", "Modern Amenities") },
-            ].map(({ icon: Icon, label }) => (
-              <div className="evara-hero__feature" key={label}><Icon aria-hidden="true" strokeWidth={1.3} /><span>{label}</span></div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Hotel Evara opening — same composition as the homepage hero */}
+      <div ref={heroRef}><CollectionOpening ready hotel={hotel} target="#booking" action={edit("hero.action", "Reserve your stay")} /></div>
 
       {/* Welcome */}
       <FadeSection>
@@ -331,10 +307,23 @@ const HotelPage = () => {
                 <span className="evara-step__kicker">A glimpse inside</span>
                 {(() => { const t = edit("video.title", "Step Into Evara").trim(); const i = t.lastIndexOf(" "); return <h2>{i > 0 ? <>{t.slice(0, i)} <em>{t.slice(i + 1)}</em></> : t}</h2>; })()}
               </div>
-              <div className="relative evara-step__media">
-                <span className="evara-step__corner evara-step__corner--tl" aria-hidden="true" />
-                <span className="evara-step__corner evara-step__corner--br" aria-hidden="true" />
-                <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="4 / 5" />
+              <div className="evara-step__stage">
+                <div className="relative evara-step__media">
+                  <span className="evara-step__corner evara-step__corner--tl" aria-hidden="true" />
+                  <span className="evara-step__corner evara-step__corner--br" aria-hidden="true" />
+                  <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="4 / 5" />
+                </div>
+                <ul className="evara-step__amenities" aria-label="Hotel amenities">
+                  {[
+                    { icon: BedDouble, label: "Premium rooms", value: "Restful, refined comfort" },
+                    { icon: UtensilsCrossed, label: "Fine dining", value: "Signature restaurant" },
+                    { icon: Star, label: "Banquets", value: "Celebrations & events" },
+                    { icon: Wifi, label: "High-speed WiFi", value: "Complimentary" },
+                    { icon: Car, label: "Valet parking", value: "Available" },
+                  ].map(({ icon: Icon, label, value }, i) => (
+                    <li key={i}><i><Icon aria-hidden="true" strokeWidth={1.3} /></i><span><strong>{edit(`step.amenity.${i}.label`, label)}</strong><small>{edit(`step.amenity.${i}.value`, value)}</small></span></li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>

@@ -1,3 +1,4 @@
+import { useRouter } from "@tanstack/react-router";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useNavigate } from "@/lib/router-compat";
@@ -107,9 +108,17 @@ const Index = () => {
     return () => timers.forEach(clearTimeout);
   }, []);
 
+  const router = useRouter();
+  // Preload every hotel page so opening one swaps straight to it without flashing the home opening.
+  useEffect(() => {
+    hotels.forEach((h) => { router.preloadRoute({ to: "/hotel/$id", params: { id: h.id } }).catch(() => {}); });
+  }, [router]);
+  const handlePreloadHotel = useCallback((hotel: typeof hotels[0]) => {
+    router.preloadRoute({ to: "/hotel/$id", params: { id: hotel.id } }).catch(() => {});
+  }, [router]);
   const handleClickHotel = useCallback((hotel: typeof hotels[0]) => {
-    navigate(`/hotel/${hotel.id}`);
-  }, [navigate]);
+    router.navigate({ to: "/hotel/$id", params: { id: hotel.id }, resetScroll: true });
+  }, [router]);
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body overflow-x-hidden">
@@ -242,7 +251,7 @@ const Index = () => {
 
       {/* ===== PROPERTIES SECTION — futuristic luxury showcase ===== */}
       <main>
-        <HotelShowcase onClickHotel={handleClickHotel} />
+        <HotelShowcase onClickHotel={handleClickHotel} onPreload={handlePreloadHotel} />
         <CustomSections scope="home" />
       </main>
 
