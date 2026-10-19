@@ -122,123 +122,20 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body overflow-x-hidden">
-      {/* ===== INTRO LOADER ===== */}
-      <AnimatePresence mode="wait">
+      {/* ===== INTRO LOADER — split-curtain monogram reveal ===== */}
+      <AnimatePresence>
         {!introComplete && (
-          <motion.div
-            className="fixed inset-0 z-[9998] flex items-center justify-center"
-            style={{ background: "hsl(var(--foreground))" }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            {[...Array(6)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute rounded-full"
-                style={{
-                  width: 2 + i * 0.5,
-                  height: 2 + i * 0.5,
-                  background: `hsl(var(--gold) / ${0.15 + i * 0.05})`,
-                  left: `${20 + i * 12}%`,
-                  top: `${30 + (i % 3) * 15}%`,
-                }}
-                animate={{
-                  y: [-20, 20, -20],
-                  opacity: [0, 0.6, 0],
-                  scale: [0.5, 1.2, 0.5],
-                }}
-                transition={{
-                  duration: 3 + i * 0.4,
-                  delay: i * 0.3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-            ))}
-
-            <div className="flex flex-col items-center gap-6 z-10">
-              <motion.div
-                className="flex items-center gap-3"
-                initial={{ opacity: 0, scaleX: 0 }}
-                animate={introPhase >= 1 ? { opacity: 1, scaleX: 1 } : {}}
-                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                <div className="w-8 h-px" style={{ background: "hsl(var(--gold) / 0.3)" }} />
-                <motion.div
-                  className="w-1.5 h-1.5 rotate-45"
-                  style={{ border: "1px solid hsl(var(--gold) / 0.4)" }}
-                  animate={{ rotate: [45, 225, 405] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                />
-                <div className="w-8 h-px" style={{ background: "hsl(var(--gold) / 0.3)" }} />
-              </motion.div>
-
-              <div className="flex items-center gap-[0.15em]">
-                {"EVARA".split("").map((letter, i) => (
-                  <motion.span
-                    key={i}
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "clamp(2.8rem, 10vw, 5rem)",
-                      fontWeight: 300,
-                      letterSpacing: "0.35em",
-                      color: "hsl(var(--gold-light))",
-                    }}
-                    initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-                    animate={introPhase >= 2 ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-                    transition={{
-                      duration: 0.6,
-                      delay: i * 0.08,
-                      ease: [0.25, 0.1, 0.25, 1],
-                    }}
-                  >
-                    {letter}
-                  </motion.span>
-                ))}
+          <motion.div className="evara-loader" aria-hidden="true" exit={{ opacity: 1 }} transition={{ duration: 1.1 }}>
+            <motion.div className="evara-loader__panel evara-loader__panel--left" initial={{ x: 0 }} exit={{ x: "-100%" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} />
+            <motion.div className="evara-loader__panel evara-loader__panel--right" initial={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} />
+            <motion.div className="evara-loader__center" exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+              <motion.span className="evara-loader__line" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+              <div className="evara-loader__word">
+                <motion.span initial={{ y: "110%" }} animate={introPhase >= 1 ? { y: 0 } : {}} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>EVARA</motion.span>
               </div>
-
-              <motion.div
-                className="flex flex-col items-center gap-3"
-                initial={{ opacity: 0, y: 10 }}
-                animate={introPhase >= 3 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "10px",
-                    letterSpacing: "0.6em",
-                    color: "hsl(var(--gold) / 0.5)",
-                    fontWeight: 400,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Luxury Hospitality
-                </span>
-                <motion.div
-                  className="h-px"
-                  style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent)" }}
-                  initial={{ width: 0 }}
-                  animate={introPhase >= 3 ? { width: 80 } : {}}
-                  transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                />
-              </motion.div>
-
-              <motion.div
-                className="relative overflow-hidden rounded-full mt-4"
-                style={{ width: 120, height: 2, background: "hsl(var(--gold) / 0.1)" }}
-                initial={{ opacity: 0 }}
-                animate={introPhase >= 3 ? { opacity: 1 } : {}}
-              >
-                <motion.div
-                  className="absolute left-0 top-0 h-full rounded-full"
-                  style={{ background: "hsl(var(--gold) / 0.6)" }}
-                  initial={{ width: "0%" }}
-                  animate={introPhase >= 3 ? { width: "100%" } : {}}
-                  transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
-                />
-              </motion.div>
-            </div>
+              <motion.span className="evara-loader__sub" initial={{ opacity: 0, letterSpacing: "0.2em" }} animate={introPhase >= 2 ? { opacity: 1, letterSpacing: "0.55em" } : {}} transition={{ duration: 1 }}>Hotels · Resorts · Experiences</motion.span>
+              <span className="evara-loader__bar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1] }} /></span>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

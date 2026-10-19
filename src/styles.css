@@ -2269,3 +2269,27 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 }
 @media (min-width: 701px) { .evara-step__stage .evara-step__media { width: clamp(16rem, 30vw, 23rem); } .evara-step__stage { grid-template-columns: clamp(16rem, 30vw, 23rem) minmax(0, 1fr); } }
 .evara-step__grid { max-width: 64rem !important; } .evara-step__stage { width: 100%; }
+
+/* Hotel opening info card */
+.evara-arrival__card { display: flex; align-items: center; gap: .9rem; width: fit-content; max-width: 100%; margin-top: 1.4rem; padding: .85rem 1.1rem; border: 1px solid hsl(var(--gold) / .45); border-left: 2px solid hsl(var(--gold)); background: hsl(var(--background) / .62); backdrop-filter: blur(10px); color: hsl(var(--foreground)); transition: background .3s ease; }
+.evara-arrival__card:hover { background: hsl(var(--background) / .9); }
+.evara-arrival__card svg { width: 1rem; height: 1rem; color: hsl(var(--gold-dark)); flex: none; }
+.evara-arrival__card strong { display: block; font: 400 1rem/1.2 var(--font-editorial); }
+.evara-arrival__card small { display: block; margin-top: .15rem; color: hsl(var(--muted-foreground)); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Bigger, taller Step Into Evara video */
+@media (min-width: 701px) { .evara-step__stage .evara-step__media { width: clamp(18rem, 34vw, 27rem); } .evara-step__stage { grid-template-columns: clamp(18rem, 34vw, 27rem) minmax(0, 1fr); } }
+@media (max-width: 700px) { .evara-step__stage .evara-step__media { width: min(58vw, 15.5rem); } }
+
+/* Opening loader: split curtain */
+.evara-loader { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; overflow: hidden; }
+.evara-loader__panel { position: absolute; top: 0; bottom: 0; width: 50.5%; background: hsl(var(--primary)); }
+.evara-loader__panel--left { left: 0; }
+.evara-loader__panel--right { right: 0; }
+.evara-loader__center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; color: hsl(var(--primary-foreground)); }
+.evara-loader__line { width: 1px; height: 4.5rem; background: hsl(var(--gold)); transform-origin: top; }
+.evara-loader__word { overflow: hidden; }
+.evara-loader__word span { display: block; font: 400 clamp(3rem, 9vw, 5.5rem)/1 var(--font-editorial); letter-spacing: .32em; margin-right: -.32em; color: hsl(var(--primary-foreground)); }
+.evara-loader__sub { font: 500 .6rem/1 var(--font-body); text-transform: uppercase; color: hsl(var(--gold)); }
+.evara-loader__bar { width: 8rem; height: 1px; background: hsl(var(--primary-foreground) / .15); overflow: hidden; }
+.evara-loader__bar i { display: block; height: 100%; background: hsl(var(--gold)); transform-origin: left; }

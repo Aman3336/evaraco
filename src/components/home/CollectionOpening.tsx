@@ -49,6 +49,13 @@ export default function CollectionOpening({ ready, hotel, target: targetOverride
         <Button asChild variant="outline" className="evara-arrival__explore">
           <a href={target}>{hotel ? (action || "Explore property") : content("home.legacy.action", "Explore our hotels")}<ArrowRight aria-hidden="true" /></a>
         </Button>
+        {hotel && (
+          <a className="evara-arrival__card" href="#rooms">
+            <MapPin aria-hidden="true" />
+            <span><strong>{content(`hotel.${hotel.id}.hero.card.title`, "Darbhanga, Bihar")}</strong><small>{content(`hotel.${hotel.id}.hero.card.text`, "Rooms · Dining · Banquets")}</small></span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+        )}
       </motion.div>
       <a className="evara-arrival__rail" href={hotel ? "#about" : target}><i aria-hidden="true" /><span>{hotel ? "Discover" : "Our destinations"}</span><b aria-hidden="true" /></a>
       <div className="evara-arrival__arc" aria-hidden="true" />
