@@ -311,7 +311,7 @@ const HotelPage = () => {
                 <div className="relative evara-step__media">
                   <span className="evara-step__corner evara-step__corner--tl" aria-hidden="true" />
                   <span className="evara-step__corner evara-step__corner--br" aria-hidden="true" />
-                  <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="4 / 5" />
+                  <LoopVideo src={stepIntoVideoUrl} poster={evaraVideoPoster.url} className="evara-step__video" aspectRatio="3 / 5" />
                 </div>
                 <ul className="evara-step__amenities" aria-label="Hotel amenities">
                   {[
