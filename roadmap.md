@@ -42,3 +42,4 @@
 
 - [ ] Verify custom section add/reorder/publish persistence and public hotel rendering.
 - [x] Apply matte emerald palette and refine small header, amenities labels and Step Into Evara.
+- [x] Arched destinations gallery, site-wide homepage header, instant hotel opening, hotel hero matching home, Step Into Evara amenity column.
