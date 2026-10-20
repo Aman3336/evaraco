@@ -214,3 +214,15 @@ export const hotels: HotelData[] = [
     highlights: [],
   },
 ];
+
+// Upcoming properties mirror Hotel Evara's structure as editable placeholders until the owner replaces them in admin.
+const evaraTemplate = hotels.find((h) => h.id === "evara")!;
+hotels.forEach((h) => {
+  if (h.id === "evara") return;
+  if (!h.rooms.length) h.rooms = evaraTemplate.rooms.map((r) => ({ ...r }));
+  if (!h.highlights.length) h.highlights = evaraTemplate.highlights.map((x) => ({ ...x }));
+  if (!h.amenities.length) h.amenities = [...evaraTemplate.amenities];
+  if (!h.gallery.length) h.gallery = [...evaraTemplate.gallery];
+  if (h.description === "Opening Soon") h.description = evaraTemplate.description.replace(/Hotel Evara/g, h.name).replace(/ Established in October 2024,/, "");
+});
+

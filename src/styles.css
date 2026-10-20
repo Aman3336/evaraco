@@ -2293,3 +2293,59 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-loader__sub { font: 500 .6rem/1 var(--font-body); text-transform: uppercase; color: hsl(var(--gold)); }
 .evara-loader__bar { width: 8rem; height: 1px; background: hsl(var(--primary-foreground) / .15); overflow: hidden; }
 .evara-loader__bar i { display: block; height: 100%; background: hsl(var(--gold)); transform-origin: left; }
+
+/* ===== Oct 2026: hero address chip, lede, venue + room redesign, destinations refresh ===== */
+.evara-arrival__lede { white-space: pre-line; max-width: 22rem; margin-top: .55rem; font: 300 .78rem/1.7 var(--font-body); color: hsl(var(--background) / .82); }
+.evara-arrival__card { display: inline-flex !important; width: auto !important; align-items: center; gap: .5rem !important; padding: .42rem .85rem !important; min-height: 0 !important; margin-top: .9rem; border-radius: 999px !important; background: transparent !important; border: 1px solid hsl(var(--gold) / .55) !important; box-shadow: none !important; backdrop-filter: none !important; color: hsl(var(--background)) !important; }
+.evara-arrival__card svg { width: .8rem !important; height: .8rem !important; color: hsl(var(--gold)); }
+.evara-arrival__card strong { font: 500 .6rem/1 var(--font-body) !important; letter-spacing: .18em; text-transform: uppercase; }
+.evara-arrival__card:hover { background: hsl(var(--background) / .08) !important; }
+
+/* Venue (restaurant / banquet / rooms) pages */
+.evara-venue { background: hsl(var(--background)); }
+.evara-venue__hero { height: clamp(26rem, 78vh, 46rem); }
+.evara-venue__hero img { filter: saturate(.95); }
+.evara-venue__shade { background: linear-gradient(180deg, hsl(var(--espresso, 330 9% 8%) / .55) 0%, transparent 35%, hsl(var(--espresso, 330 9% 8%) / .82) 100%); }
+.evara-venue__title { padding: 0 6% clamp(2.5rem, 7vh, 4.5rem); max-width: 80rem; margin: auto; }
+.evara-venue__title h1 { font-family: var(--font-editorial) !important; font-size: clamp(2.3rem, 5.5vw, 4.6rem) !important; line-height: 1 !important; color: hsl(var(--background)) !important; }
+.evara-venue__title > span { color: hsl(var(--gold)) !important; letter-spacing: .4em !important; }
+.evara-venue__title::after { content: ""; display: block; width: 4rem; height: 1px; margin-top: 1.2rem; background: hsl(var(--gold)); }
+.evara-venue__facts { background: hsl(var(--primary)); border-block: 1px solid hsl(var(--gold) / .4); }
+.evara-venue__facts span, .evara-venue__facts div { color: hsl(var(--background)) !important; }
+.evara-venue__facts span { font-size: .68rem !important; letter-spacing: .14em; text-transform: uppercase; }
+.evara-venue__facts svg { color: hsl(var(--gold)) !important; }
+.evara-venue__body { position: relative; }
+.evara-venue__chapter { position: relative; padding: 2rem 0 2rem 2rem; border-left: 1px solid hsl(var(--gold) / .45); }
+.evara-venue__chapter::before { content: ""; position: absolute; left: -4px; top: 2.4rem; width: 7px; height: 7px; transform: rotate(45deg); background: hsl(var(--gold)); }
+.evara-venue__chapter > span:first-child { display: none; }
+.evara-venue__chapter h2 { font-family: var(--font-editorial) !important; font-size: clamp(1.6rem, 3vw, 2.3rem) !important; color: hsl(var(--primary)) !important; }
+.evara-venue__chapter p { color: hsl(var(--foreground) / .85) !important; }
+.evara-venue h3 { font-family: var(--font-editorial) !important; color: hsl(var(--primary)) !important; font-size: 1.6rem !important; }
+.evara-venue__feature { padding: .95rem 1.1rem; background: hsl(var(--card)); border: 1px solid hsl(var(--gold) / .35); border-radius: 2px; transition: border-color .3s, background .3s; }
+.evara-venue__feature:hover { border-color: hsl(var(--gold)); background: hsl(var(--secondary)); }
+.evara-venue__feature > div { background: hsl(var(--gold)) !important; transform: rotate(45deg); border-radius: 0 !important; width: 5px !important; height: 5px !important; }
+.evara-venue__cta { background: linear-gradient(160deg, hsl(var(--primary)), hsl(var(--promotion, var(--primary)))); border-top: 1px solid hsl(var(--gold) / .5); }
+.evara-venue__cta h2 { font-family: var(--font-editorial) !important; font-size: clamp(1.8rem, 3.5vw, 2.8rem) !important; }
+.evara-venue__cta p { color: hsl(var(--background) / .8) !important; }
+
+/* Room page refresh */
+.room-page__opening { background: linear-gradient(90deg, hsl(var(--background)) 0 38%, hsl(var(--secondary)) 38%); }
+.room-page__image { border-left: 1px solid hsl(var(--gold) / .5); }
+.room-page h1 { color: hsl(var(--primary)); }
+.room-page__details { background: hsl(var(--card)); border: 1px solid hsl(var(--gold) / .35); margin-top: -3rem; position: relative; max-width: 72rem; box-shadow: 0 30px 60px -40px hsl(var(--primary) / .45); }
+.room-page__amenity-grid > div { background: hsl(var(--card)); border: 1px solid hsl(var(--gold) / .3); border-top: 2px solid hsl(var(--gold)); padding: 1.2rem; transition: transform .3s, border-color .3s; }
+.room-page__amenity-grid > div:hover { border-color: hsl(var(--gold)); }
+@media (max-width: 700px) { .room-page__opening { background: hsl(var(--background)); } .room-page__details { margin: 0 4%; } .room-page__image { border-left: 0; } }
+
+/* Destinations — refined aesthetic */
+.hotel-editorial-section { background: radial-gradient(ellipse at top, hsl(var(--secondary)) 0%, hsl(var(--background)) 60%); }
+.dest-card__frame { border-radius: 999px 999px 4px 4px; padding: .5rem; border: 1px solid hsl(var(--gold) / .55); background: transparent; transition: border-color .5s, transform .6s cubic-bezier(.22,1,.36,1); }
+.dest-card__frame img { border-radius: 999px 999px 2px 2px; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.dest-card:hover .dest-card__frame { border-color: hsl(var(--gold)); transform: translateY(-6px); }
+.dest-card:hover .dest-card__frame img { transform: scale(1.04); }
+.dest-card__copy { text-align: center; }
+.dest-card__copy h3 { font-family: var(--font-editorial); color: hsl(var(--primary)); }
+.dest-card__copy h3::after { content: ""; display: block; width: 2.2rem; height: 1px; margin: .7rem auto 0; background: hsl(var(--gold)); }
+.dest-card__eyebrow { color: hsl(var(--gold-dark, var(--primary))); letter-spacing: .3em; }
+.evara-arrival__lede { color: hsl(var(--foreground) / .85); max-width: 19rem; font-size: .74rem; text-shadow: 0 1px 8px hsl(var(--background) / .7); }
+.evara-arrival__card { color: hsl(var(--primary)) !important; background: hsl(var(--background) / .18) !important; }
