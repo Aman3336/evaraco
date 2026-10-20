@@ -2347,3 +2347,5 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .dest-card__copy h3 { font-family: var(--font-editorial); color: hsl(var(--primary)); }
 .dest-card__copy h3::after { content: ""; display: block; width: 2.2rem; height: 1px; margin: .7rem auto 0; background: hsl(var(--gold)); }
 .dest-card__eyebrow { color: hsl(var(--gold-dark, var(--primary))); letter-spacing: .3em; }
+.evara-arrival__lede { color: hsl(var(--foreground) / .85); max-width: 19rem; font-size: .74rem; text-shadow: 0 1px 8px hsl(var(--background) / .7); }
+.evara-arrival__card { color: hsl(var(--primary)) !important; background: hsl(var(--background) / .18) !important; }
