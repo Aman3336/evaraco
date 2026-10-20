@@ -233,7 +233,7 @@ const HotelPage = () => {
     );
   }
 
-  const isComingSoon = hotel.id === "evara-exotica" || hotel.id === "dallan-resort";
+  const isComingSoon = false;
 
   if (isComingSoon) {
     return (
@@ -283,7 +283,7 @@ const HotelPage = () => {
         <section id="about" className="evara-welcome" style={welcomeBackground ? { backgroundImage: `url(${welcomeBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
           <div className="evara-welcome__content">
             <span className="evara-welcome__eyebrow">{edit("welcome.eyebrow", "Welcome to")}</span>
-            <h2>{edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span><em>Evara</em></> : <span>{edit("name", hotel.name)}</span>}</h2>
+            <h2>{edit("name", hotel.name).split(" ").length === 2 ? <><span>{edit("name", hotel.name).split(" ")[0]}</span><em>{edit("name", hotel.name).split(" ")[1]}</em></> : edit("name", hotel.name) === "Hotel Evara" ? <><span>Hotel</span><em>Evara</em></> : <span>{edit("name", hotel.name)}</span>}</h2>
             <p className="evara-welcome__motto">{edit("welcome.motto", "Stay · Dine · Celebrate")}</p>
             <p className="evara-welcome__description">{edit("description", hotel.description)}</p>
             <div className="evara-welcome__amenities">
@@ -299,7 +299,7 @@ const HotelPage = () => {
 
 
       {/* ===== Looping Cinematic Video (replaces old static picture after Explore Experiences) ===== */}
-      {hotel.id === "evara" && (
+      {(
         <FadeSection>
           <section className="section-padding relative overflow-hidden evara-step">
             <div className="evara-step__grid">
@@ -334,9 +334,9 @@ const HotelPage = () => {
 
 
       {/* Highlights */}
-      <section id="experience" className={hotel.id === "evara" ? "evara-experiences" : "bg-secondary"}>
+      <section id="experience" className={true ? "evara-experiences" : "bg-secondary"}>
         {hotel.highlights.map((highlight, i) => (
-          hotel.id === "evara" ? (
+          true ? (
             <EvaraExperience
               key={highlight.key || i}
               hotelId={hotel.id}

@@ -95,15 +95,15 @@ const HighlightPage = () => {
 
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-body">
+    <div className="min-h-screen bg-background text-foreground font-body evara-venue">
       {/* Nav */}
       <SiteHeader property links={[{ label: 'Hotel Evara', href: `/hotel/${id}` }]} />
 
       {/* Hero */}
-      <section className="relative h-[45vh] sm:h-[50vh] md:h-[65vh] overflow-hidden">
+      <section className="evara-venue__hero relative overflow-hidden">
         <img src={mainImage} alt={title} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 via-foreground/15 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-14">
+        <div className="evara-venue__shade absolute inset-0" />
+        <div className="evara-venue__title absolute bottom-0 left-0 right-0">
           <div className="flex gap-1 mb-2">
             {Array.from({ length: hotel.rating }).map((_, i) => (
               <Star key={i} className="w-2.5 h-2.5 text-primary fill-primary" />
@@ -118,7 +118,7 @@ const HighlightPage = () => {
 
       {/* Quick Info Bar */}
       {details && (
-        <section className="bg-secondary border-b border-border">
+        <section className="evara-venue__facts">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-10 py-4 flex flex-wrap gap-4 md:gap-6 justify-center text-center">
             {details.hours && (
               <div className="flex items-center gap-2 text-muted-foreground">
@@ -137,11 +137,11 @@ const HighlightPage = () => {
       )}
 
       {/* Content Sections */}
-      <section className="section-padding max-w-4xl mx-auto">
+      <section className="section-padding max-w-4xl mx-auto evara-venue__body">
         {details?.sections?.map((section, i) => (
           <motion.div
             key={i}
-            className="mb-10"
+            className="mb-10 evara-venue__chapter"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -165,7 +165,7 @@ const HighlightPage = () => {
             <h3 className="text-lg font-display text-foreground tracking-wide mb-4" style={{ fontWeight: 300 }}>Features & Amenities</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                {detail("features", details.features.join("\n")).split("\n").map(item => item.trim()).filter(Boolean).map((feature, i) => (
-                <div key={i} className="flex items-start gap-2.5 p-3 rounded-lg bg-secondary/50 border border-border/20">
+                <div key={i} className="flex items-start gap-2.5 p-3 evara-venue__feature">
                   <div className="w-1 h-1 rounded-full bg-primary/40 mt-1.5 shrink-0" />
                   <span className="text-sm text-muted-foreground font-body" style={{ fontWeight: 300 }}>{feature}</span>
                 </div>
@@ -203,7 +203,7 @@ const HighlightPage = () => {
 
 
       {/* CTA */}
-      <section className="section-padding text-center" style={{ background: "hsl(var(--foreground))" }}>
+      <section className="section-padding text-center evara-venue__cta">
         <span className="text-[9px] tracking-[0.3em] uppercase text-primary/75 font-body" style={{ fontWeight: 300 }}>{detail("closing.eyebrow", "Interested?")}</span>
         <h2 className="text-lg sm:text-xl md:text-2xl font-display mt-2 text-background tracking-wide" style={{ fontWeight: 300 }}>{detail("closing.title", "Make a Reservation")}</h2>
         <div className="gold-divider mt-3 mb-5" />

@@ -45,6 +45,7 @@ export default function CollectionOpening({ ready, hotel, target: targetOverride
         <h1>{hotel ? <><span>{words.join(" ")}</span>{accent && <em>{accent}</em>}</> : <><span>{content("home.legacy.title", "Where")}</span><em>{content("home.legacy.accent", "Luxury")}</em><span>{content("home.legacy.ending", "Meets Legacy")}</span></>}</h1>
         <i className="evara-arrival__copy-rule" aria-hidden="true" />
         <p className="evara-arrival__description">{hotel ? content(`hotel.${hotel.id}.tagline`, hotel.tagline) : content("home.legacy.description", "Three extraordinary hotels.\nOne timeless philosophy.")}</p>
+        {hotel && <p className="evara-arrival__lede">{content(`hotel.${hotel.id}.hero.lede`, "Refined rooms, signature dining and graceful celebrations,\ncrafted with warm Evara hospitality.")}</p>}
         {hotel && hotel.id !== "evara" && <span className="evara-arrival__status">{content(`hotel.${hotel.id}.status`, "Coming Soon")}</span>}
         <Button asChild variant="outline" className="evara-arrival__explore">
           <a href={target}>{hotel ? (action || "Explore property") : content("home.legacy.action", "Explore our hotels")}<ArrowRight aria-hidden="true" /></a>
@@ -52,7 +53,7 @@ export default function CollectionOpening({ ready, hotel, target: targetOverride
         {hotel && (
           <a className="evara-arrival__card" href="#rooms">
             <MapPin aria-hidden="true" />
-            <span><strong>{content(`hotel.${hotel.id}.hero.card.title`, "Darbhanga, Bihar")}</strong><small>{content(`hotel.${hotel.id}.hero.card.text`, "Rooms · Dining · Banquets")}</small></span>
+            <span><strong>{content(`hotel.${hotel.id}.hero.card.title`, "Darbhanga, Bihar")}</strong></span>
             <ArrowRight aria-hidden="true" />
           </a>
         )}
