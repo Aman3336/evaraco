@@ -1896,13 +1896,17 @@ html { transition: background-color 0.35s ease, color 0.35s ease; }
  .evara-step__media { width: min(78%, 16rem); }
 }
 
-/* White fog page transition (2s) */
-.fog-transition { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; background: hsl(var(--background)); animation: fog-veil 2s ease-in-out forwards; }
-.fog-transition i { position: absolute; inset: -30%; background: radial-gradient(closest-side, hsl(var(--background) / .95), hsl(var(--background) / 0)); filter: blur(30px); animation: fog-drift 2s ease-in-out forwards; }
-.fog-transition i:nth-child(2) { inset: -20% -40% -40% -10%; animation-delay: -.4s; }
-.fog-transition i:nth-child(3) { inset: -40% -10% -20% -40%; animation-direction: reverse; }
-@keyframes fog-veil { 0% { opacity: 0; backdrop-filter: blur(0); } 22%, 55% { opacity: 1; backdrop-filter: blur(14px); } 100% { opacity: 0; backdrop-filter: blur(0); } }
-@keyframes fog-drift { from { transform: translate3d(-6%, 3%, 0) scale(1); } to { transform: translate3d(6%, -3%, 0) scale(1.15); } }
+/* Luxury page transition: plum veil, gold line, EVARA mark (1.7s) */
+.fog-transition { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; display: grid; place-items: center; }
+.fog-transition .pt-panel { position: absolute; inset: 0; background: linear-gradient(160deg, hsl(var(--deep)), hsl(var(--promotion, var(--deep)))); animation: pt-panel 1.7s cubic-bezier(.77,0,.18,1) forwards; }
+.fog-transition .pt-panel.b { background: hsl(var(--gold) / .9); animation-delay: 0s; animation-name: pt-panel-gold; }
+.fog-transition .pt-mark { position: relative; display: flex; flex-direction: column; align-items: center; gap: .9rem; color: hsl(var(--gold)); animation: pt-mark 1.7s ease forwards; }
+.fog-transition .pt-mark span { font-family: var(--font-display); font-weight: 300; letter-spacing: .5em; padding-left: .5em; font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.fog-transition .pt-mark i { display: block; height: 1px; width: 160px; background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent); transform-origin: center; animation: pt-line 1.7s ease forwards; }
+@keyframes pt-panel { 0% { clip-path: inset(100% 0 0 0); } 32%, 62% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); } }
+@keyframes pt-panel-gold { 0% { clip-path: inset(100% 0 0 0); } 26%, 58% { clip-path: inset(0 0 100% 0); } 100% { clip-path: inset(0 0 100% 0); } }
+@keyframes pt-mark { 0%, 28% { opacity: 0; transform: translateY(10px); filter: blur(4px); } 42%, 60% { opacity: 1; transform: none; filter: blur(0); } 74%, 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes pt-line { 0%, 30% { transform: scaleX(0); } 50% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
 
 /* Step into Evara — refined title & framed video */
 .evara-step__copy { display: flex; flex-direction: column; align-items: center; gap: .7rem; }
