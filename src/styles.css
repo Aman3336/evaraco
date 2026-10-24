@@ -2390,3 +2390,5 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-arrival--evara-exotica .evara-arrival__identity h1, .evara-arrival--evara-exotica .evara-arrival__description, .evara-arrival--evara-exotica .evara-arrival__lede, .evara-arrival--evara-exotica .evara-arrival__eyebrow { color: hsl(var(--primary-foreground)); }
 .evara-arrival--evara-exotica .evara-arrival__identity h1 em { color: hsl(var(--gold)); letter-spacing: .04em; }
 .evara-arrival--evara-exotica .evara-arrival__copy-rule { margin-inline: auto; }
+body:has(.evara-arrival--evara-exotica) .site-header:not(.site-header--scrolled) .site-header__name,
+body:has(.evara-arrival--evara-exotica) .site-header:not(.site-header--scrolled) .site-header__toggle { color: hsl(var(--primary-foreground)); }
