@@ -2386,7 +2386,7 @@ footer [style*="var(--gold) /"] { color: hsl(var(--gold)) !important; }
 .evara-arrival--dallan-resort .evara-arrival__status { border-radius: 999px; }
 /* ===== Evara Exotica (centered, cinematic noir) ===== */
 .evara-arrival--evara-exotica .evara-arrival__shade { background: radial-gradient(ellipse at center, hsl(var(--primary) / .35), hsl(var(--primary) / .85) 75%), linear-gradient(to top, hsl(var(--background)) 0%, transparent 20%); }
-.evara-arrival--evara-exotica .evara-arrival__identity { left: 50% !important; right: auto !important; transform: translateX(-50%); text-align: center; align-items: center; }
+.evara-arrival--evara-exotica .evara-arrival__identity { left: 0 !important; right: 0 !important; margin-inline: auto; max-width: 34rem; text-align: center; align-items: center; }
 .evara-arrival--evara-exotica .evara-arrival__identity h1, .evara-arrival--evara-exotica .evara-arrival__description, .evara-arrival--evara-exotica .evara-arrival__lede, .evara-arrival--evara-exotica .evara-arrival__eyebrow { color: hsl(var(--primary-foreground)); }
 .evara-arrival--evara-exotica .evara-arrival__identity h1 em { color: hsl(var(--gold)); letter-spacing: .04em; }
 .evara-arrival--evara-exotica .evara-arrival__copy-rule { margin-inline: auto; }
