@@ -348,7 +348,7 @@ const HotelPage = () => {
           ) : (
             <HighlightCard
               key={highlight.key || i}
-              hotelId={hotel.id}
+              hotelId={hotel?.id ?? id ?? ""}
               highlight={{...highlight, title: edit(`highlight.${highlight.key}.title`, highlight.title), description: edit(`highlight.${highlight.key}.description`, highlight.description)}}
               index={i}
               onNavigate={() => navigateTo(`/hotel/${id}/${toSlug(highlight.title)}`)}
