@@ -21,7 +21,7 @@ export default function CollectionOpening({ ready, hotel, target: targetOverride
   const k = (key: string, fb: string) => hotel ? content(`hotel.${hotel.id}.${key}`, fb) : fb;
 
   return (
-    <section className="evara-arrival evara-arrival--home" aria-label={hotel ? `${hotel.name} introduction` : "The Evara collection"}>
+    <section className={`evara-arrival evara-arrival--home ${hotel && hotel.id !== "evara" ? `evara-arrival--${hotel.id}` : ""}`} aria-label={hotel ? `${hotel.name} introduction` : "The Evara collection"}>
       <motion.img
         className="evara-arrival__image"
         src={failedImage === image ? homeExterior.url : image}
