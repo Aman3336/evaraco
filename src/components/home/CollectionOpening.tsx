@@ -4,7 +4,7 @@ import { ArrowRight, Diamond, Crown, MapPin, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/hooks/useHotelMedia";
 import { useSiteContent } from "@/hooks/useSiteContent";
-import homeExterior from "@/assets/evara-home-golden-hour.png.asset.json";
+import homeExterior from "@/assets/evara-home-city.png.asset.json";
 import type { HotelData } from "@/data/hotels";
 
 /** One shared opening composition for the homepage and every hotel page. */
