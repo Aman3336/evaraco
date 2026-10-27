@@ -2469,3 +2469,12 @@ body .room-page__rates { background: hsl(var(--deep)); color: hsl(var(--backgrou
 body .room-page__rates * { color: inherit; }
 body .room-page__amenity-grid > * { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; }
 body .room-page__booking { background: hsl(var(--secondary)); border-top: 2px solid hsl(var(--gold)); }
+body .dest-list { display: grid !important; overflow: visible; scroll-snap-type: none; }
+body .dest-card { width: auto; max-width: 400px; margin-inline: auto; flex: none; }
+body .dest-card__frame::before, body .dest-card__copy::before, body .dest-card__copy::after { display: none !important; }
+body .dest-card__copy h3 { display: block; }
+body .evara-welcome__description { border: 0; padding: 0; }
+body .evara-welcome__amenities i, body .evara-welcome__amenities svg { opacity: 1; color: hsl(var(--gold)); }
+body .evara-welcome__amenities small { font-style: normal; font-family: var(--font-body, inherit); }
+body .evara-step__media video, body .evara-step__media img { width: 100%; height: 100%; object-fit: cover; }
+body .evara-step__media > * { height: 100%; }
