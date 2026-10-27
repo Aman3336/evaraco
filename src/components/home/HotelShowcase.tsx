@@ -81,7 +81,7 @@ function HotelEditorialRow({
         <h3>{minimalTitle(name)}</h3>
         <p>{description}</p>
         <Button type="button" variant="outline" className="dest-card__explore" onClick={open} onMouseEnter={() => onPreload?.(hotel)} onFocus={() => onPreload?.(hotel)}>
-          <span>{hotel.id === "evara-exotica" ? "Coming soon" : "Explore hotel"}</span>
+          <span>{hotel.id === "evara-exotica" ? "Explore" : "Explore hotel"}</span>
           <i aria-hidden><ArrowRight /></i>
         </Button>
       </div>
