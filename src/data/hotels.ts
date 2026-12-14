@@ -1,7 +1,9 @@
 import hotelEvaraAsset from "@/assets/hotel-evara-hero.png.asset.json";
 const hotelEvara = hotelEvaraAsset.url;
-import hotelDallan from "@/assets/dalaan-resort-new.jpg";
-import hotelExotica from "@/assets/hotel-exotica.jpg";
+import dalaanHd from "@/assets/dalaan-resort-hd.png.asset.json";
+const hotelDallan = dalaanHd.url;
+import exoticaHd from "@/assets/evara-exotica-hd.png.asset.json";
+const hotelExotica = exoticaHd.url;
 import galleryVideoAsset from "@/assets/gallery-hotel-loop.mp4.asset.json";
 export const galleryLoopVideo = galleryVideoAsset.url;
 

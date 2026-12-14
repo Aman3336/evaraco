@@ -43,3 +43,6 @@
 - [ ] Verify custom section add/reorder/publish persistence and public hotel rendering.
 - [x] Apply matte emerald palette and refine small header, amenities labels and Step Into Evara.
 - [x] Arched destinations gallery, site-wide homepage header, instant hotel opening, hotel hero matching home, Step Into Evara amenity column.
+- [x] About Us, Gallery, Contact Us pages
+- [x] Enhanced Dalaan & Exotica photos
+- [ ] Real Dalaan/Exotica address, phone, email, room prices (waiting on owner)

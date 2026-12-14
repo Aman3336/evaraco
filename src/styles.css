@@ -2482,3 +2482,38 @@ body .dest-list { grid-auto-flow: row !important; grid-auto-columns: auto; paddi
 body .dest-card__copy { width: auto; max-width: none; margin-top: 0; border-radius: 0; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 body .dest-card__copy h3::after { background: hsl(var(--gold)); }
 body .dest-card__frame::after { height: auto; border-radius: 0; background: linear-gradient(180deg, transparent 30%, hsl(var(--deep) / .7) 55%, hsl(var(--deep) / .97) 80%); }
+/* About / Gallery / Contact pages */
+.info-page { background: hsl(var(--background)); color: hsl(var(--foreground)); min-height: 100vh; }
+.info-opening { position: relative; min-height: min(78vh, 46rem); display: grid; align-items: end; overflow: hidden; background: hsl(var(--deep)); }
+.info-opening__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.info-opening::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, hsl(var(--deep) / .35), transparent 35%, hsl(var(--deep) / .88)); }
+.info-opening__copy { position: relative; z-index: 1; max-width: 40rem; padding: 0 1.5rem 3.5rem; margin-inline: auto; text-align: center; color: hsl(var(--primary-foreground)); }
+.info-opening h1 { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin-top: .6rem; }
+.info-opening p { font-size: .9rem; line-height: 1.7; opacity: .9; }
+.info-eyebrow { display: block; font: 500 .65rem/1.4 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: hsl(var(--gold)); }
+.info-rule { display: block; width: 3rem; height: 1px; margin: 1rem auto; background: hsl(var(--gold)); }
+.info-section { padding: clamp(3.5rem, 8vw, 6rem) 1.25rem; max-width: 1180px; margin-inline: auto; }
+.info-about { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: center; border-top: 1px solid hsl(var(--gold) / .5); margin-top: 3rem; }
+.info-about h2 { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-top: .5rem; }
+.info-about p { line-height: 1.8; font-size: .95rem; }
+.info-dark { max-width: none; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); text-align: center; }
+.info-props { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); max-width: 1180px; margin: 2rem auto 0; }
+.info-prop { display: block; padding: .6rem .6rem 1.4rem; border: 1px solid hsl(var(--gold) / .45); transition: border-color .3s, transform .3s; }
+.info-prop:hover, .info-prop:focus-visible { border-color: hsl(var(--gold)); transform: translateY(-4px); }
+.info-prop img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.info-prop h3 { font-family: var(--font-editorial); font-size: 1.5rem; margin-top: 1rem; }
+.info-prop p { font-size: .8rem; opacity: .8; }
+.info-gallery { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); grid-auto-flow: dense; }
+.info-gallery figure { margin: 0; overflow: hidden; border: 1px solid hsl(var(--gold) / .4); padding: .35rem; background: hsl(var(--card)); }
+.info-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s; }
+.info-gallery figure:hover img { transform: scale(1.04); }
+@media (min-width: 700px) { .info-gallery__wide { grid-column: span 2; } }
+.info-contacts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.info-contact { padding: 2rem 1.5rem; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-top: 2px solid hsl(var(--gold)); }
+.info-contact h3 { font-family: var(--font-editorial); font-size: 1.6rem; margin-bottom: 1rem; }
+.info-contact p { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; line-height: 1.6; margin-top: .6rem; }
+.info-contact svg { width: 1rem; height: 1rem; flex: none; margin-top: .2rem; color: hsl(var(--primary)); }
+.info-contact a { text-decoration: underline; text-underline-offset: 3px; }
+.info-footer { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: 2rem 1.5rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-editorial); letter-spacing: .2em; }
+.info-footer em { color: hsl(var(--gold)); }
+.info-footer nav { display: flex; gap: 1.5rem; font: .75rem var(--font-body); letter-spacing: .15em; text-transform: uppercase; }

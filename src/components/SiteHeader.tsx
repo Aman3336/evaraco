@@ -8,7 +8,6 @@ type SiteHeaderProps = { property?: boolean; cinematic?: boolean; home?: boolean
 
 export default function SiteHeader({ property = false, cinematic = false, home = false, links = [] }: SiteHeaderProps) {
   const content = useSiteContent();
-  const email = content("site.contact.email", "info@hotelevara.in");
   const brand = content("site.brand", "Evara");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -37,7 +36,9 @@ export default function SiteHeader({ property = false, cinematic = false, home =
         <Link to="/" onClick={() => setOpen(false)}>Home</Link>
         {property && <Link to="/hotel/$id" params={{ id: "evara" }} onClick={() => setOpen(false)}>Hotel Evara</Link>}
         {links.map(({ label, href }) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a href={`mailto:${email}`} onClick={() => setOpen(false)}>Contact</a>
+        <Link to="/about" onClick={() => setOpen(false)}>About Us</Link>
+        <Link to="/gallery" onClick={() => setOpen(false)}>Gallery</Link>
+        <Link to="/contact" onClick={() => setOpen(false)}>Contact Us</Link>
       </nav>}
     </header>
   );
