@@ -20,6 +20,7 @@ export type Database = {
           email: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -42,6 +43,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hotel_id: string
@@ -78,6 +80,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           check_in: string
           check_out: string
@@ -119,6 +122,7 @@ export type Database = {
           single_price: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           display_price?: string | null
           double_price?: string | null
@@ -143,6 +147,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -160,7 +165,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_admin: { Args: never; Returns: boolean }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_admin: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
