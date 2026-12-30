@@ -8,6 +8,13 @@
       "when": 1791405712266,
       "tag": "0000_owner_codewitharrow",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798662000203,
+      "tag": "0001_restrict_hotel_media_direct_reads",
+      "breakpoints": true
     }
   ]
 }
