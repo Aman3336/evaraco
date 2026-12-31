@@ -1,114 +1,55 @@
-import { useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { hotels } from "@/data/hotels";
-import { useMediaUrl } from "@/hooks/useHotelMedia";
-import { Button } from "@/components/ui/button";
-import evaraFallback from "@/assets/hotel-evara.jpg";
-import BrandLogo from "@/components/BrandLogo";
+import { useEffect, useRef, useState } from "react";
+import { BedDouble, CalendarDays, ChevronLeft, ChevronRight, Heart, MapPin, UtensilsCrossed, Wifi } from "lucide-react";
+import { hotels, type HotelData } from "@/data/hotels";
+import { useMediaUrl, useRoomPrice } from "@/hooks/useHotelMedia";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import evaraFallback from "@/assets/hotel-evara.jpg";
+import dalaanFallback from "@/assets/dalaan-resort-new.jpg";
+import exoticaFallback from "@/assets/evara-exotica-new.png";
 
-type Hotel = (typeof hotels)[number];
+const fallback = [evaraFallback, dalaanFallback, exoticaFallback];
+type Props = { onClickHotel: (hotel: HotelData) => void; onPreload?: (hotel: HotelData) => void };
 
-// Minimal sentence-case hotel titles: first letter uppercase, rest lowercase.
-const minimalTitle = (value: string) => value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
-
-const presentation = [
-  { name: "The Evara", tagline: "A refined urban escape" },
-  { name: "The Dalaan Resort", tagline: "Nature meets luxury" },
-  { name: "Evara Exotica", tagline: "Where elegance lives" },
-];
-
-function HotelEditorialRow({
-  hotel,
-  index,
-  onClickHotel,
-  onPreload,
-}: {
-  hotel: Hotel;
-  index: number;
-  onClickHotel: (hotel: Hotel) => void;
-  onPreload?: (hotel: Hotel) => void;
-}) {
-  const content = useSiteContent();
-  const rowRef = useRef<HTMLElement>(null);
-  const inView = useInView(rowRef, { once: true, margin: "-12% 0px" });
-  const reducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: rowRef, offset: ["start end", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, 0] : [18, -18]);
-  const mediaUrl = useMediaUrl(hotel.id, "homepage-card", hotel.cardImage);
-  const [imageFailed, setImageFailed] = useState(false);
-  const [fallbackFailed, setFallbackFailed] = useState(false);
-  const localFallback = hotel.id === "evara" ? evaraFallback : hotel.cardImage;
-  const imageSrc = imageFailed && mediaUrl !== localFallback ? localFallback : mediaUrl;
-  const copy = presentation[index] ?? { name: hotel.name, tagline: hotel.tagline };
-  const name = content(`home.hotel.${hotel.id}.title`, copy.name);
-  const tagline = content(`home.hotel.${hotel.id}.tagline`, copy.tagline);
-  const description = content(`home.hotel.${hotel.id}.description`, hotel.description === "Opening Soon" ? "A new chapter of hospitality is on its way." : "A considered place for stays, dining and celebrations.");
-  void imageY;
-  const open = () => onClickHotel(hotel);
-
-  return (
-    <motion.article
-      ref={rowRef}
-      className={`dest-card ${index === 1 ? "dest-card--lifted" : ""}`}
-      initial={{ opacity: 0, y: reducedMotion ? 0 : 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div
-        role="button"
-        tabIndex={0}
-        className="dest-card__frame"
-        onClick={open}
-        onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } }}
-        aria-label={`Open ${name}`}
-      >
-        {!fallbackFailed ? (
-          <img
-            src={imageSrc}
-            alt={name}
-            onError={() => imageSrc === localFallback ? setFallbackFailed(true) : setImageFailed(true)}
-            loading={index === 0 ? "eager" : "lazy"}
-            decoding="async"
-          />
-        ) : (
-          <div className="hotel-editorial-placeholder" aria-label={`${copy.name} image unavailable`}><span aria-hidden>E</span><small>{copy.name}</small></div>
-        )}
-      </div>
-      <div className="dest-card__copy">
-        <span className="dest-card__eyebrow">{tagline}</span>
-        <h3>{minimalTitle(name)}</h3>
-        <p>{description}</p>
-        <Button type="button" variant="outline" className="dest-card__explore" onClick={open} onMouseEnter={() => onPreload?.(hotel)} onFocus={() => onPreload?.(hotel)}>
-          <span>{hotel.id === "evara-exotica" ? "Explore" : "Explore hotel"}</span>
-          <i aria-hidden><ArrowRight /></i>
-        </Button>
-      </div>
-    </motion.article>
-  );
+function StayCard({hotel,index,saved,toggle,onClickHotel,onPreload}: Props & {hotel: HotelData; index: number; saved: boolean; toggle: () => void}) {
+  const c = useSiteContent();
+  const image = useMediaUrl(hotel.id,"homepage-card",hotel.cardImage);
+  const deluxe = hotel.rooms.find(r=>r.key==="deluxe");
+  const price = useRoomPrice(hotel.id,"deluxe",{single:deluxe?.singlePrice,display:deluxe?.price});
+  const upcoming = hotel.id !== "evara";
+  const title = c(`home.hotel.${hotel.id}.title`,["The Evara","The Dalaan Resort","Evara Exotica"][index] || hotel.name);
+  const description = c(`home.hotel.${hotel.id}.description`,upcoming?"A new chapter of hospitality is on its way.":"A refined stay in the heart of Darbhanga.");
+  const [failed,setFailed] = useState<string[]>([]);
+  const [slide,setSlide] = useState(0);
+  const swipe = useRef<number|null>(null);
+  const gallery = [...new Set([image, hotel.cardImage, ...(upcoming ? [hotel.heroImage] : hotel.gallery), fallback[index]])].filter(s=>s && !failed.includes(s));
+  const current = gallery[slide % Math.max(1,gallery.length)];
+  const move = (n:number)=>setSlide(s=>(s+n+gallery.length)%Math.max(1,gallery.length));
+  return <article className="stay-card" onMouseEnter={()=>onPreload?.(hotel)}>
+    <div className="stay-photo" onTouchStart={e=>swipe.current=e.touches[0].clientX} onTouchEnd={e=>{if(swipe.current!==null){const d=swipe.current-e.changedTouches[0].clientX;if(Math.abs(d)>45)move(d>0?1:-1);swipe.current=null;}}}>
+      {current ? <img key={current} src={current} alt={`${title} — photo ${slide+1}`} loading={index===0?"eager":"lazy"} decoding="async" onError={()=>{setFailed(v=>[...v,current]);setSlide(0);}}/> : <div className="stay-photo-empty">{title}</div>}
+      <span className="stay-badge">{upcoming?"Coming soon":"Open for reservations"}</span>
+      <button className={`stay-heart ${saved?"is-saved":""}`} onClick={toggle} aria-pressed={saved} aria-label={saved?"Remove from saved hotels":"Save hotel"}><Heart size={21} fill={saved?"currentColor":"none"}/></button>
+      {gallery.length>1&&<><button className="stay-prev" onClick={()=>move(-1)} aria-label="Previous photograph"><ChevronLeft size={20}/></button><button className="stay-next" onClick={()=>move(1)} aria-label="Next photograph"><ChevronRight size={20}/></button><div className="stay-dots">{gallery.map((_,i)=><button key={i} onClick={()=>setSlide(i)} className={i===slide%gallery.length?"active":""} aria-label={`View photograph ${i+1}`}/>)}</div></>}
+      {!upcoming&&<a className="stay-calendar" href="/hotel/evara/rooms/deluxe#availability"><CalendarDays size={16}/> Check dates</a>}
+    </div>
+    <div className="stay-body">
+      <div className="stay-title"><h3>{title}</h3><span>{c(`home.hotel.${hotel.id}.tagline`,["A refined urban escape","Nature meets luxury","Where elegance lives"][index]||hotel.tagline)}</span></div>
+      {hotel.id!=="evara-exotica"&&<p className="stay-location"><MapPin size={15}/> Darbhanga, Bihar</p>}
+      <p className="stay-description">{description}</p>
+      {!upcoming&&<><div className="stay-price"><small>From </small><strong>{price.single||price.display}</strong><small> / night</small></div><div className="stay-amenities"><span><BedDouble/> Rooms</span><span><UtensilsCrossed/> Dining</span><span><Wifi/> Wi-Fi</span></div></>}
+      <button className="stay-action" onClick={()=>onClickHotel(hotel)} onFocus={()=>onPreload?.(hotel)}>{upcoming?"Discover property":"Explore hotel"}<ChevronRight size={17}/></button>
+    </div>
+  </article>;
 }
-
-export default function HotelShowcase({ onClickHotel, onPreload }: { onClickHotel: (hotel: Hotel) => void; onPreload?: (hotel: Hotel) => void }) {
-  const content = useSiteContent();
-  return (
-    <section id="properties" className="hotel-editorial-section">
-      <div className="hotel-editorial-intro">
-        <span><i aria-hidden />{content("home.destinations.eyebrow", "Our destinations")}<i aria-hidden /></span>
-        <h2>{content("home.destinations.title", "Three expressions of")} <em>{content("home.destinations.accent", "Evara")}</em></h2>
-        <p>{content("home.destinations.description", "City refinement, restorative nature, and a new chapter of modern hospitality.")}</p>
-      </div>
-      <div className="dest-list">
-        {hotels.map((hotel, index) => (
-          <HotelEditorialRow key={hotel.id} hotel={hotel} index={index} onClickHotel={onClickHotel} onPreload={onPreload} />
-        ))}
-      </div>
-      <div className="hotel-editorial-signature" aria-label="The Evara Group">
-        <BrandLogo symbolOnly className="hotel-editorial-signature-logo" />
-        <span><strong>The Evara Group</strong><small>Hotels · Resorts · Experiences</small></span>
-        <i aria-hidden />
-        <small>A brighter tomorrow</small>
-      </div>
-    </section>
-  );
+export default function HotelShowcase({onClickHotel,onPreload}:Props) {
+  const c=useSiteContent();
+  const [saved,setSaved]=useState<string[]>([]);
+  const [onlySaved,setOnlySaved]=useState(false);
+  useEffect(()=>{try{const stored=JSON.parse(localStorage.getItem("evara-saved-stays")||"[]");if(Array.isArray(stored))setSaved(stored);}catch{}},[]);
+  function toggle(id:string){setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];try{localStorage.setItem("evara-saved-stays",JSON.stringify(next));}catch{}return next;});}
+  return <section id="properties" className="app-destinations">
+    <div className="app-section-heading"><div><span>{c("home.destinations.eyebrow","Our destinations")}</span><h2>{c("home.destinations.title","Three expressions of")} {c("home.destinations.accent","Evara")}</h2><p>{c("home.destinations.description","City refinement, restorative nature, and a new chapter of modern hospitality.")}</p></div><div className="stay-filters"><button aria-pressed={!onlySaved} onClick={()=>setOnlySaved(false)}>All hotels</button><button aria-pressed={onlySaved} onClick={()=>setOnlySaved(true)}><Heart size={15}/> Saved {saved.length>0&&saved.length}</button></div></div>
+    <div className="stay-grid">{hotels.map((hotel,index)=>(!onlySaved||saved.includes(hotel.id))&&<StayCard key={hotel.id} hotel={hotel} index={index} saved={saved.includes(hotel.id)} toggle={()=>toggle(hotel.id)} onClickHotel={onClickHotel} onPreload={onPreload}/>)}</div>
+    {onlySaved&&saved.length===0&&<div className="stay-empty"><Heart size={30}/><p>Your favourite hotels will appear here.</p><button onClick={()=>setOnlySaved(false)}>Explore hotels</button></div>}
+  </section>;
 }

@@ -108,7 +108,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
   // ---- UI ----
   return (
     <motion.div
-      className="reserve-flow rounded-2xl bg-card overflow-hidden luxe-fog"
+      className="reserve-flow rounded-2xl bg-card overflow-hidden"
       style={{ border: "1px solid hsl(var(--border) / 0.4)", boxShadow: "0 10px 50px -20px hsl(var(--primary) / 0.12)" }}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -137,7 +137,7 @@ const ReserveFlow = ({ hotelId, hotelName, rooms, initialRoomKey, lockRoom = fal
                   {done ? <CheckCircle2 className="w-3.5 h-3.5" /> : i + 1}
                 </motion.div>
                 <span
-                  className="text-[9px] tracking-[0.25em] uppercase font-body hidden sm:inline"
+                  className="text-xs font-body inline"
                   style={{
                     fontWeight: 400,
                     color: active || done ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground) / 0.75)",

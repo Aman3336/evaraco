@@ -233,7 +233,7 @@ const HotelPage = () => {
     );
   }
 
-  const isComingSoon = false;
+  const isComingSoon = hotel.id !== "evara";
 
   if (isComingSoon) {
     return (
@@ -690,7 +690,7 @@ import { useTheme as useTheme_ } from "@/hooks/useTheme";
 
 const HotelPageWithTheme = () => {
   const [theme] = useTheme_();
-  return theme === "royal" ? <RoyalHotelPage /> : <HotelPage />;
+  return <HotelPage />;
 };
 
 export default HotelPageWithTheme;

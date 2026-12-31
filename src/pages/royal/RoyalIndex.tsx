@@ -1,3 +1,5 @@
+import CollectionOpening from "@/components/home/CollectionOpening";
+import HotelShowcase from "@/components/home/HotelShowcase";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
 import { useNavigate } from "@/lib/router-compat";
@@ -170,11 +172,6 @@ const RoyalIndex = () => {
     typeof window !== "undefined" && sessionStorage.getItem("evara-royal-intro") === "1"
   );
 
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
   const handleClick = useCallback((hotel: typeof hotels[0]) => {
     navigate(`/hotel/${hotel.id}`);
     window.scrollTo(0, 0);
@@ -183,19 +180,8 @@ const RoyalIndex = () => {
   return (
     <div ref={revealScope} className="relative min-h-screen text-foreground overflow-x-hidden royal-cinematic-page">
       <RoyalAtmosphere />
-      {!introDone && (
-        <CurtainIntro
-          onDone={() => {
-            sessionStorage.setItem("evara-royal-intro", "1");
-            setIntroDone(true);
-          }}
-        />
-      )}
-
-      <HangingChandelier />
-
       {/* Nav — palace parchment bar */}
-      <SiteHeader links={[{ label: "Destinations", href: "#palaces" }, { label: "Contact", href: "#correspondence" }]} />
+      <SiteHeader links={[{ label: "Destinations", href: "#properties" }, { label: "Contact", href: "#correspondence" }]} />
 
       <AnimatePresence>
         {menuOpen && (
@@ -212,60 +198,8 @@ const RoyalIndex = () => {
         )}
       </AnimatePresence>
 
-      {/* ————— HERO ————— */}
-      <section ref={heroRef} className="relative min-h-[100vh] flex items-center justify-center overflow-hidden">
-        {/* Parallax parchment layers */}
-        <motion.div
-          style={{ y: heroY, opacity: heroOpacity }}
-          className="absolute inset-0"
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary" />
-          {/* radiating gold sunburst */}
-          <svg viewBox="0 0 800 800" className="absolute inset-0 w-full h-full opacity-[0.08]">
-            {Array.from({ length: 48 }).map((_, i) => (
-              <line key={i} x1="400" y1="400" x2={400 + 500 * Math.cos((i * Math.PI) / 24)} y2={400 + 500 * Math.sin((i * Math.PI) / 24)} stroke="hsl(var(--gold))" strokeWidth="1" />
-            ))}
-          </svg>
-          {/* Fixed arch silhouette */}
-          <svg viewBox="0 0 800 600" className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[110%] opacity-[0.13]" preserveAspectRatio="xMidYMax slice">
-            <path d="M100 600 V300 Q400 60, 700 300 V600 Z" fill="none" stroke="hsl(var(--primary))" strokeWidth="2"/>
-            <path d="M200 600 V330 Q400 150, 600 330 V600 Z" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" opacity="0.6"/>
-            <path d="M380 600 V420 Q400 380, 420 420 V600 Z" fill="hsl(var(--primary))" opacity="0.3"/>
-          </svg>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 40 }}
-          transition={{ duration: 1.4, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-          className="relative z-10 text-center px-6 max-w-4xl"
-        >
-          <RoyalCrown className="w-28 h-14 mx-auto text-gold mb-8" />
-          <div className="text-[10px] tracking-[0.6em] uppercase text-gold-dark/80 mb-6 font-display">Anno · MMXXIV · Bihar</div>
-          <h1 className="font-display text-[15vw] md:text-[9vw] leading-[0.9] tracking-[0.02em] text-primary">
-            <span className="italic font-light">Maison</span>
-            <span className="block mt-2">EVARA</span>
-          </h1>
-          <div className="mt-8 max-w-xl mx-auto text-sm sm:text-base italic font-light text-muted-foreground leading-relaxed">
-            « Un héritage de grâce, sculpté dans la pierre et le velours —
-            hôtels de rêve dans le cœur de l'Inde royale. »
-          </div>
-          <RoyalDivider className="mt-10" />
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#palaces" className="btn-lux-forest">Découvrir les Palais</a>
-            <a href="#correspondence" className="btn-lux-bronze">Correspondance</a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-gold text-[10px] tracking-[0.5em] uppercase font-display"
-        >
-          Défilez ↓
-        </motion.div>
-      </section>
-
+      <CollectionOpening ready />
+      <HotelShowcase onClickHotel={handleClick} />
       {/* ————— CHAPTER I : LEGACY ————— */}
       <section id="chapters" data-royal-reveal className="relative py-32 sm:py-48 px-6 overflow-hidden bg-secondary/90">
         <VerticalMarquee text="Legatum · Gratia · Traditio" />
@@ -315,26 +249,6 @@ const RoyalIndex = () => {
             </div>
           </motion.div>
         </div>
-      </section>
-
-      {/* ————— CHAPTER II : PALACES (hotel portraits) ————— */}
-      <section id="palaces" data-royal-reveal className="relative py-32 sm:py-40 px-6 royal-palaces-section">
-        <div data-royal-content>
-        <div className="text-center mb-20">
-          <div className="text-gold-dark font-display text-xs tracking-[0.5em] uppercase mb-4">Chapitre II</div>
-          <h2 className="font-display text-4xl md:text-6xl text-primary leading-[1.05]">
-            The <span className="italic">Palaces</span>
-          </h2>
-          <RoyalDivider className="mt-8" />
-          <p className="mt-6 max-w-xl mx-auto text-sm text-muted-foreground italic">
-            Three residences, one lineage. Choose your chamber.
-          </p>
-        </div>
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {hotels.map((h, i) => (
-            <RoyalHotelPortrait key={h.id} hotel={h} index={i} onClick={handleClick} />
-          ))}
-        </div></div>
       </section>
 
       <StayMatcher />

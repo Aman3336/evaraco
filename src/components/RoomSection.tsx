@@ -24,80 +24,11 @@ const RoomSection = ({
     double: room.doublePrice,
     display: room.price,
   });
-  const reverse = index % 2 === 1;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-    >
-      <div className="flex items-baseline gap-4 mb-6">
-        <span className="text-3xl md:text-4xl font-display" style={{ color: "hsl(var(--gold))", fontWeight: 300 }}>
-          0{index + 1}
-        </span>
-        <div className="flex-1 min-w-0">
-          <span className="text-[10px] tracking-[0.45em] uppercase font-body text-muted-foreground" style={{ fontWeight: 400 }}>
-            Residence
-          </span>
-          <h3 className="text-2xl md:text-4xl font-display tracking-wide text-foreground" style={{ fontWeight: 400 }}>
-            <Link to="/hotel/$id/rooms/$roomKey" params={{ id: hotelId, roomKey: room.key }}>{room.name}</Link>
-          </h3>
-        </div>
-        <div className="hidden sm:block h-px flex-1 max-w-[120px]" style={{ background: "hsl(var(--gold) / 0.4)" }} />
-      </div>
-
-      <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
-        <div className="lg:col-span-7 relative">
-          <Link to="/hotel/$id/rooms/$roomKey" params={{ id: hotelId, roomKey: room.key }} className="relative block overflow-hidden rounded-2xl shadow-xl" aria-label={`View ${room.name}`}>
-            <img src={mainImage} alt={room.name} className="w-full aspect-[4/3] object-cover" loading="lazy" />
-            <span className="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold) / 0.7)" }} />
-            <span className="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 pointer-events-none" style={{ borderColor: "hsl(var(--gold) / 0.7)" }} />
-          </Link>
-        </div>
-        <div className="lg:col-span-5">
-          <div>
-            <span className="text-[9px] tracking-[0.4em] uppercase text-muted-foreground font-body">Amenities</span>
-            <div className="grid grid-cols-2 gap-3 mt-4">
-              {[BedDouble, Wind, Wifi, Coffee].map((Icon, i) => (
-                <span key={i} className="flex items-center gap-2 text-[11px] font-body text-foreground min-w-0">
-                  <Icon className="w-4 h-4 shrink-0 text-accent" strokeWidth={1.5} />
-                  <span>{room.amenities?.[i] || ["Comfortable bed", "Air conditioning", "Complimentary Wi-Fi", "Tea & coffee"][i]}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-7 grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-xl" style={{ background: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))" }}>
-              <span className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground font-body block">Single</span>
-              <span className="text-xl font-display text-foreground mt-1 block" style={{ fontWeight: 500 }}>
-                {price.single || price.display}
-              </span>
-              <span className="text-[9px] text-muted-foreground/75 font-body">/night</span>
-            </div>
-            <div className="p-4 rounded-xl" style={{ background: "hsl(var(--gold) / 0.08)", border: "1px solid hsl(var(--gold) / 0.3)" }}>
-              <span className="text-[9px] tracking-[0.3em] uppercase font-body block" style={{ color: "hsl(var(--gold))" }}>Double</span>
-              <span className="text-xl font-display mt-1 block" style={{ fontWeight: 500, color: "hsl(var(--gold))" }}>
-                {price.double || price.display}
-              </span>
-              <span className="text-[9px] text-muted-foreground/75 font-body">/night</span>
-            </div>
-          </div>
-
-          <Link
-            to="/hotel/$id/rooms/$roomKey"
-            params={{ id: hotelId, roomKey: room.key }}
-            className="luxe-shimmer mt-6 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 text-[10px] tracking-[0.28em] uppercase font-body"
-            style={{ background: "hsl(var(--gold))", color: "hsl(var(--background))", fontWeight: 400 }}
-          >
-            View {room.name} <ArrowRight className="w-3 h-3" />
-          </Link>
-        </div>
-      </div>
-
-    </motion.div>
-  );
+  return <article className="app-room-card">
+    <Link to="/hotel/$id/rooms/$roomKey" params={{id:hotelId,roomKey:room.key}}><img src={mainImage} alt={room.name} loading="lazy"/></Link>
+    <div className="app-room-content"><h3>{room.name}</h3><p>{room.description}</p><div className="stay-amenities">{[BedDouble,Wind,Wifi,Coffee].map((Icon,i)=><span key={i}><Icon/>{room.amenities?.[i]||["Bed","AC","Wi-Fi","Tea & coffee"][i]}</span>)}</div>
+    <div className="app-room-rates"><div><small>Single occupancy</small><strong>{price.single||price.display}</strong><small>per night</small></div><div><small>Double occupancy</small><strong>{price.double||price.display}</strong><small>per night</small></div></div>
+    <Link to="/hotel/$id/rooms/$roomKey" params={{id:hotelId,roomKey:room.key}} className="stay-action">View room</Link></div>
+  </article>;
 };
-
 export default RoomSection;

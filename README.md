@@ -24,3 +24,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy the Evara Android redesign
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel, Cloudflare, and the environment variable setup.

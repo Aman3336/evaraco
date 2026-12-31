@@ -17,6 +17,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { syncThemeFromServer } from "@/hooks/useTheme";
 import FogTransition from "@/components/FogTransition";
+import AppDock from "@/components/AppDock";
 
 function NotFoundComponent() {
   return (
@@ -105,13 +106,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      {
-        rel: "preload",
-        as: "video",
-        href: "/transitions/evara-transition-fast.mp4",
-        type: "video/mp4",
-      },
-      { rel: "preload", as: "image", href: "/transitions/evara-transition-poster.jpg" },
     ],
   }),
   shellComponent: RootShell,
@@ -141,25 +135,6 @@ function RootComponent() {
     // Apply the admin-selected site theme for every visitor.
     syncThemeFromServer();
 
-    // Prefetch the transition video into HTTP cache so navigation plays instantly.
-    const prefetch = () => {
-      try {
-        fetch("/transitions/evara-transition-fast.mp4", {
-          cache: "force-cache",
-          priority: "low" as RequestPriority,
-        }).catch(() => {});
-      } catch {
-        /* ignore */
-      }
-    };
-    if ("requestIdleCallback" in window) {
-      (window as unknown as { requestIdleCallback: (cb: () => void, o?: object) => void }).requestIdleCallback(
-        prefetch,
-        { timeout: 2000 },
-      );
-    } else {
-      setTimeout(prefetch, 800);
-    }
   }, []);
 
   return (
@@ -168,7 +143,8 @@ function RootComponent() {
         <Toaster />
         <Sonner />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <div className="app-shell"><Outlet /></div>
+        <AppDock />
         <FogTransition />
       </TooltipProvider>
     </QueryClientProvider>

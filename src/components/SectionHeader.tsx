@@ -33,11 +33,11 @@ const SectionHeader = ({
 
   return (
     <motion.div
-      className={`flex flex-col ${alignCls} ${className}`}
+      className={`app-section-header flex flex-col ${alignCls} ${className}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <span
         className="font-body uppercase mb-4"

@@ -95,17 +95,9 @@ const Index = () => {
       setIntroComplete(true);
       return;
     }
-    const timers = [
-      setTimeout(() => setIntroPhase(1), 200),
-      setTimeout(() => setIntroPhase(2), 600),
-      setTimeout(() => setIntroPhase(3), 1200),
-      setTimeout(() => setIntroPhase(4), 2000),
-      setTimeout(() => {
-        setIntroComplete(true);
-        sessionStorage.setItem("evara-intro-seen", "true");
-      }, 2800),
-    ];
-    return () => timers.forEach(clearTimeout);
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setIntroComplete(true);return;}
+    const timer=window.setTimeout(()=>{setIntroComplete(true);sessionStorage.setItem("evara-intro-seen","true");},550);
+    return ()=>window.clearTimeout(timer);
   }, []);
 
   const router = useRouter();
@@ -122,23 +114,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body overflow-x-hidden">
-      {/* ===== INTRO LOADER — split-curtain monogram reveal ===== */}
-      <AnimatePresence>
-        {!introComplete && (
-          <motion.div className="evara-loader" aria-hidden="true" exit={{ opacity: 1 }} transition={{ duration: 1.1 }}>
-            <motion.div className="evara-loader__panel evara-loader__panel--left" initial={{ x: 0 }} exit={{ x: "-100%" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} />
-            <motion.div className="evara-loader__panel evara-loader__panel--right" initial={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} />
-            <motion.div className="evara-loader__center" exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-              <motion.span className="evara-loader__line" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
-              <div className="evara-loader__word">
-                <motion.span initial={{ y: "110%" }} animate={introPhase >= 1 ? { y: 0 } : {}} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>EVARA</motion.span>
-              </div>
-              <motion.span className="evara-loader__sub" initial={{ opacity: 0, letterSpacing: "0.2em" }} animate={introPhase >= 2 ? { opacity: 1, letterSpacing: "0.55em" } : {}} transition={{ duration: 1 }}>Hotels · Resorts · Experiences</motion.span>
-              <span className="evara-loader__bar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1] }} /></span>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{!introComplete&&<motion.div className="app-launch" aria-hidden="true" exit={{opacity:0}} transition={{duration:.2}}><BrandLogo/><span>Hotels · Resorts · Experiences</span></motion.div>}</AnimatePresence>
 
       {/* ===== NAVIGATION — White theme, matching reference ===== */}
       <SiteHeader home cinematic links={[{ label: "Destinations", href: "#properties" }]} />
